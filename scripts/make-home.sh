@@ -11,15 +11,3 @@ kit=$(doc_kit) || { echo "make-home: no copy of the shared document kit (ops/ven
 out=$root/build/front
 rm -rf "$out"
 python3 "$kit/tools/home.py" --config "$root/ops/doc-src/doc.toml" --out build/front
-# CSS 의 주석에는 공개하지 않는 프로젝트의 이름이 있어 뺀다(웹판의 쪽도 주석 없이 싣는다).
-# 좁은 화면에서 긴 코드 한 줄이 단을 밀어내지 않게 한다.
-python3 - "$out/assets" <<'PY'
-import pathlib
-import re
-import sys
-for p in sorted(pathlib.Path(sys.argv[1]).glob("*.css")):
-    css = re.sub(r"/\*.*?\*/\s*", "", p.read_text(encoding="utf-8"), flags=re.S)
-    if p.name == "home.css":
-        css += ".feature { min-width: 0; }\n"
-    p.write_text(css, encoding="utf-8")
-PY
