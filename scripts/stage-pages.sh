@@ -19,13 +19,13 @@ ver=$(grep -m1 'Current:' VERSION.md | sed 's/.*\*\*\(v[0-9.]*\)\*\*.*/\1/')
 
 # 1. 빌드가 다 있는가
 for f in docs/ko/index.html docs/en/index.html docs/fonts docs/style-specimen.html docs/style-specimen.pdf \
-         ops/doc-src/site/index.html; do
+         build/front/index.html build/front/en.html; do
   [ -e "$f" ] || { echo "stage-pages: $f 가 없다 --- 먼저 빌드한다" >&2; exit 1; }
 done
 
 # 2. 이 판의 것인가: 웹판 두 판과 첫 쪽에 이 판 번호가 찍혀 있다
-for f in docs/ko/index.html docs/en/index.html ops/doc-src/site/index.html; do
-  grep -q "$ver" "$f" || { echo "stage-pages: $f 가 $ver 가 아니다 --- 다시 빌드하거나 sync-version.py 를 돌린다" >&2; exit 1; }
+for f in docs/ko/index.html docs/en/index.html build/front/index.html build/front/en.html; do
+  grep -q "$ver" "$f" || { echo "stage-pages: $f 가 $ver 가 아니다 --- 다시 빌드한다(sync-version.py → build-html.sh)" >&2; exit 1; }
 done
 
 # 3. 모은다
@@ -33,7 +33,7 @@ rm -rf "$out"
 mkdir -p "$out"
 cp -R docs/ko docs/en docs/fonts "$out/"
 cp docs/style-specimen.html docs/style-specimen.pdf "$out/"
-cp ops/doc-src/site/index.html "$out/index.html"
+cp -R build/front/. "$out/"
 : > "$out/.nojekyll"
 find "$out" -name __pycache__ -prune -exec rm -rf {} +
 
