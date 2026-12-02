@@ -1655,7 +1655,206 @@ def fig_class_records(L):
     return "".join(out)
 
 
+# ── 2장. 일상 말로 그려 본 가장 단순한 기계 (갑문 제어기) ──────────────
+def fig_simple_machine(L):
+    w, h = 800, 446
+    out = [HEAD.format(w=w, h=h, f=FONT), DEFS]
+    out.append(text(w / 2, 24, L["title"], 14, "bold"))
+
+    # 위: 똑딱이 (박자)
+    cx = 400
+    clk_w = fit_width(L["clock"], 11, bold=True, pad=22, minimum=124)
+    out.append(box(cx - clk_w / 2, 42, clk_w, 32, sw=1.6))
+    out.append(text(cx, 62, L["clock"], 11, "bold"))
+    out.append(arrow(cx, 74, cx, 96, sw=1.6))
+
+    # 가운데: 일꾼과 손안의 칸 (센서 칸 2 + 갑문 칸 1 + 다음 번호 칸 1)
+    next_w = fit_width(L["slot_next"], 10, bold=True, pad=18, minimum=112)
+    sw_left = fit_width([L["slot_hi"], L["slot_lo"]], 10, bold=True, pad=18, minimum=106)
+    sw_right = fit_width(L["slot_gate"], 10, bold=True, pad=18, minimum=92)
+    inner_gap = 14
+    inner_w = sw_left + inner_gap + sw_right
+    cpu_w = max(fit_width([L["worker"], L["worker_sub"], L["hand_head"]], 11, bold=True, pad=36, minimum=234),
+                next_w + 28, inner_w + 28)
+    cpu_x = cx - cpu_w / 2
+    cpu_y1, cpu_y2 = 98, 272
+    # 일꾼 바깥 테두리는 <path>로 그려 내부 칸 <rect> 측정과 겹치지 않게 한다
+    out.append(f'<path d="M{cpu_x},{cpu_y1} H{cpu_x + cpu_w} V{cpu_y2} H{cpu_x} Z" '
+               f'fill="none" stroke="#111" stroke-width="2.0"/>')
+    out.append(text(cx, 118, L["worker"], 13, "bold"))
+    out.append(text(cx, 134, L["worker_sub"], 9.5, fill="#444"))
+    out.append(text(cx, 152, L["hand_head"], 10, "bold"))
+
+    out.append(box(cx - next_w / 2, 160, next_w, 28, sw=1.4))
+    out.append(text(cx, 178, L["slot_next"], 10, "bold"))
+
+    lx = cx - inner_w / 2
+    rx_slot = lx + sw_left + inner_gap
+    out.append(box(lx, 198, sw_left, 28, sw=1.4))
+    out.append(text(lx + sw_left / 2, 216, L["slot_hi"], 10, "bold"))
+    out.append(box(lx, 234, sw_left, 28, sw=1.4))
+    out.append(text(lx + sw_left / 2, 252, L["slot_lo"], 10, "bold"))
+
+    out.append(box(rx_slot, 216, sw_right, 28, sw=1.4))
+    out.append(text(rx_slot + sw_right / 2, 234, L["slot_gate"], 10, "bold"))
+
+    # 왼쪽: 물탱크와 높이 다른 두 센서 (각 칸의 왼쪽 벽에 곧장 이어진다)
+    tx1, tx2, ty1, ty2 = 30, 118, 162, 266
+    out.append(text((tx1 + tx2) / 2, 150, L["tank"], 11, "bold"))
+    out.append(f'<path d="M{tx1 + 2},212 H{tx2 - 2} V{ty2 - 2} H{tx1 + 2} Z" '
+               f'fill="url(#hatch)" stroke="none"/>')
+    out.append(f'<path d="M{tx1},{ty1} V{ty2} H{tx2} V{ty1}" '
+               f'fill="none" stroke="#111" stroke-width="2.0"/>')
+    for sy, lab in ((212, L["sens_hi"]), (248, L["sens_lo"])):
+        out.append(f'<path d="M{tx2 - 5},{sy - 5} H{tx2 + 5} V{sy + 5} H{tx2 - 5} Z" '
+                   f'fill="#111" stroke="none"/>')
+        out.append(arrow(tx2 + 6, sy, lx - 2, sy, sw=1.5))
+        out.append(text((tx2 + 6 + cpu_x) / 2, sy - 8, lab, 10))
+
+    # 오른쪽: 갑문 칸과 곧장 이어진 갑문
+    gate_w = fit_width([L["gate"], L["gate_sub"]], 11, bold=True, pad=24, minimum=124)
+    gate_x = 770 - gate_w
+    out.append(arrow(rx_slot + sw_right, 230, gate_x - 2, 230, sw=1.6))
+    out.append(text((cpu_x + cpu_w + gate_x) / 2, 221, L["out_wire"], 10))
+    out.append(box(gate_x, 199, gate_w, 62, sw=1.8))
+    out.append(text(gate_x + gate_w / 2, 225, L["gate"], 12, "bold"))
+    out.append(text(gate_x + gate_w / 2, 245, L["gate_sub"], 9.5, fill="#444"))
+
+    # 일꾼 <-> 긴 종이띠 연결선
+    out.append(arrow(cx - 10, cpu_y2, cx - 10, 326, sw=1.5))
+    out.append(arrow(cx + 10, 326, cx + 10, cpu_y2, sw=1.5))
+    out.append(text(cx + 22, 300, L["mem_link"], 10, anchor="start"))
+
+    # 아래: 번호 붙은 긴 종이띠
+    cw = fit_width(L["cells"], 9.5, bold=True, pad=14, minimum=92)
+    tail_w = 46
+    sx = max(26, (w - (len(L["cells"]) * cw + tail_w)) / 2)
+    my = 330
+    ch = 48
+    out.append(text(sx, 314, L["mem_head"], 11, "bold", anchor="start"))
+    for i, cell in enumerate(L["cells"]):
+        x = sx + i * cw
+        out.append(box(x, my, cw, ch, sw=2.1 if i == 0 else 1.4))
+        if cell:
+            out.append(text(x + cw / 2, my + 29, cell, 9.5, "bold" if i == 0 else "normal"))
+        out.append(text(x + cw / 2, my + ch + 18, str(i), 10, fill="#444"))
+    rx = sx + len(L["cells"]) * cw
+    out.append(f'<line x1="{rx}" y1="{my}" x2="{rx + tail_w}" y2="{my}" '
+               f'stroke="#111" stroke-width="1.4" stroke-dasharray="4 3"/>')
+    out.append(f'<line x1="{rx}" y1="{my + ch}" x2="{rx + tail_w}" y2="{my + ch}" '
+               f'stroke="#111" stroke-width="1.4" stroke-dasharray="4 3"/>')
+    out.append(text(rx + tail_w / 2, my + 29, "…", 14, "bold"))
+
+    out.append(text(w / 2, h - 18, L["note"], 10))
+    out.append(TAIL)
+    return "".join(out)
+
+
+# ── 2장. 튜링 머신의 뼈대 ─────────────────────────────────────
+def fig_turing_machine(L):
+    w, h = 800, 326
+    out = [HEAD.format(w=w, h=h, f=FONT), DEFS]
+    out.append(text(w / 2, 24, L["title"], 14, "bold"))
+
+    # 위: 양쪽으로 끝없이 이어지는 테이프
+    cx = 400
+    out.append(text(cx, 54, L["tape_head"], 11, "bold"))
+    syms = ["0", "1", "1", "0", "□", "□", "□"]
+    cw, ch = 62, 46
+    sx = cx - (len(syms) * cw) / 2
+    ty = 66
+    tail_w = 54
+    out.append(f'<line x1="{sx - tail_w}" y1="{ty}" x2="{sx}" y2="{ty}" '
+               f'stroke="#111" stroke-width="1.4" stroke-dasharray="4 3"/>')
+    out.append(f'<line x1="{sx - tail_w}" y1="{ty + ch}" x2="{sx}" y2="{ty + ch}" '
+               f'stroke="#111" stroke-width="1.4" stroke-dasharray="4 3"/>')
+    out.append(text(sx - tail_w / 2, ty + 28, "…", 14, "bold"))
+    for i, sym in enumerate(syms):
+        x = sx + i * cw
+        active = i == 3
+        out.append(box(x, ty, cw, ch, sw=2.3 if active else 1.4))
+        out.append(text(x + cw / 2, ty + 29, sym, 13, "bold" if active else "normal"))
+    ex = sx + len(syms) * cw
+    out.append(f'<line x1="{ex}" y1="{ty}" x2="{ex + tail_w}" y2="{ty}" '
+               f'stroke="#111" stroke-width="1.4" stroke-dasharray="4 3"/>')
+    out.append(f'<line x1="{ex}" y1="{ty + ch}" x2="{ex + tail_w}" y2="{ty + ch}" '
+               f'stroke="#111" stroke-width="1.4" stroke-dasharray="4 3"/>')
+    out.append(text(ex + tail_w / 2, ty + 28, "…", 14, "bold"))
+
+    # 가운데: 읽기·쓰기 헤드 + 좌우 이동
+    out.append(f'<polygon points="{cx},{ty + ch + 3} {cx - 9},{ty + ch + 18} {cx + 9},{ty + ch + 18}" fill="#111"/>')
+    hw = fit_width(L["head"], 11, bold=True, pad=22, minimum=146)
+    hy = 132
+    out.append(box(cx - hw / 2, hy, hw, 40, sw=1.8))
+    out.append(text(cx, hy + 24, L["head"], 11, "bold"))
+    out.append(arrow(cx - hw / 2 - 10, hy + 20, cx - hw / 2 - 58, hy + 20, sw=1.4))
+    out.append(text(cx - hw / 2 - 64, hy + 24, L["move_l"], 10, anchor="end"))
+    out.append(arrow(cx + hw / 2 + 10, hy + 20, cx + hw / 2 + 58, hy + 20, sw=1.4))
+    out.append(text(cx + hw / 2 + 64, hy + 24, L["move_r"], 10, anchor="start"))
+
+    # 아래: 현재 상태 + 규칙표
+    st_w = fit_width([L["state_head"], L["state_val"]], 11, bold=True, pad=26, minimum=156)
+    rt_w = fit_width([L["rule_head"], L["rule_line"]], 10.5, bold=True, pad=28, minimum=330)
+    gap = 36
+    st_x = cx - (st_w + gap + rt_w) / 2
+    rt_x = st_x + st_w + gap
+    by = 204
+    out.append(f'<line x1="{cx}" y1="{hy + 40}" x2="{cx}" y2="{hy + 54}" stroke="#111" stroke-width="1.5"/>')
+    out.append(f'<line x1="{st_x + st_w / 2}" y1="{hy + 54}" x2="{rt_x + rt_w / 2}" y2="{hy + 54}" '
+               f'stroke="#111" stroke-width="1.5"/>')
+    out.append(arrow(st_x + st_w / 2, hy + 54, st_x + st_w / 2, by - 2, sw=1.5))
+    out.append(arrow(rt_x + rt_w / 2, hy + 54, rt_x + rt_w / 2, by - 2, sw=1.5))
+
+    out.append(box(st_x, by, st_w, 60, sw=1.6))
+    out.append(text(st_x + st_w / 2, by + 23, L["state_head"], 10.5, "bold"))
+    out.append(text(st_x + st_w / 2, by + 46, L["state_val"], 12, "bold"))
+
+    out.append(box(rt_x, by, rt_w, 60, sw=1.6))
+    out.append(text(rt_x + rt_w / 2, by + 23, L["rule_head"], 10.5, "bold"))
+    out.append(text(rt_x + rt_w / 2, by + 46, L["rule_line"], 10))
+
+    out.append(text(w / 2, h - 18, L["note"], 10.5))
+    out.append(TAIL)
+    return "".join(out)
+
+
 FIGS = {
+    "simple-machine": (fig_simple_machine, {
+        "ko": dict(title="일상 말로 그려 본 가장 단순한 기계 (갑문 제어기)",
+                   tank="물탱크", sens_hi="상단 센서 (0/1)", sens_lo="하단 센서 (0/1)",
+                   clock="똑딱이 (박자)", worker="일꾼", worker_sub="읽고 · 판단하고 · 적는다",
+                   hand_head="손안의 칸", slot_next="다음 번호: 0",
+                   slot_hi="상단 물: 1", slot_lo="하단 물: 1", slot_gate="갑문: 0",
+                   out_wire="그대로 연결", gate="갑문", gate_sub="1: 열림 · 0: 닫힘",
+                   mem_head="번호 붙은 긴 종이띠 — 오른쪽으로 계속 이어진다",
+                   mem_link="지시 가져오기 / 값 읽고 쓰기",
+                   cells=["상단=0 → 2번", "갑문 ← 1", "하단=1 → 0번", "갑문 ← 0", "0번으로", "", ""],
+                   note="센서가 손안의 칸 값을 직접 바꾸고, 갑문은 갑문 칸 값에 그대로 반응한다 — 전용 입출력 지시가 없다"),
+        "en": dict(title="The simplest machine in plain words (a sluice-gate controller)",
+                   tank="water tank", sens_hi="upper sensor (0/1)", sens_lo="lower sensor (0/1)",
+                   clock="metronome (tick)", worker="worker", worker_sub="read · decide · write",
+                   hand_head="hand slots", slot_next="next: 0",
+                   slot_hi="upper: 1", slot_lo="lower: 1", slot_gate="gate: 0",
+                   out_wire="wired directly", gate="sluice gate", gate_sub="1: open · 0: closed",
+                   mem_head="long numbered strip — stretching on to the right",
+                   mem_link="fetch instruction / read & write",
+                   cells=["if upper=0 → 2", "gate ← 1", "if lower=1 → 0", "gate ← 0", "goto 0", "", ""],
+                   note="Sensors directly set their slots and the gate reacts directly to its slot — no special I/O instructions"),
+    }),
+    "turing-machine": (fig_turing_machine, {
+        "ko": dict(title="튜링 머신의 뼈대 — 테이프, 헤드, 상태, 규칙표",
+                   tape_head="끝없이 이어지는 테이프 (한 칸에 기호 하나)",
+                   head="헤드 (읽기 · 쓰기)", move_l="← 한 칸", move_r="한 칸 →",
+                   state_head="현재 상태 (유한 개)", state_val="S1",
+                   rule_head="규칙표", rule_line="상태 + 읽은 기호 → 쓸 기호 · 이동 · 다음 상태",
+                   note="앞 그림의 종이띠(메모리) → 테이프, 손안의 칸(레지스터) → 상태, 지시 목록 → 규칙표에 대응한다"),
+        "en": dict(title="The skeleton of a Turing machine — tape, head, state, rule table",
+                   tape_head="endless tape (one symbol per cell)",
+                   head="head (read & write)", move_l="← 1 cell", move_r="1 cell →",
+                   state_head="current state (finite)", state_val="S1",
+                   rule_head="rule table", rule_line="state + symbol → write · move · next state",
+                   note="Paper strip (memory) → tape, hand slots (registers) → state, instruction list → rule table"),
+    }),
     "memory-order": (fig_memory_order, {
         "ko": dict(title="깃발이 보이면 데이터도 보이는가",
                    writer="쓰는 쪽", reader="읽는 쪽",
