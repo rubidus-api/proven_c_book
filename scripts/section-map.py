@@ -69,7 +69,10 @@ def parse_chapter(path):
         low = title
         kind = "explain"
         if any(k in low for k in ROUNDUP):
-            kind = "roundup"
+            # 장 첫머리(0–2번째 절)의 「한눈에」는 개요표다 --- 정리가 아니라 예고 지도
+            # (21 · 28 · 82장, RFC-0062 §3.5a).
+            only_glance = all(k == "한눈에" for k in ROUNDUP if k in low)
+            kind = "map" if only_glance and i <= 2 else "roundup"
         elif any(k in head for k in OPENING_MAP) and not head.endswith("가"):
             # 첫머리에 있으면 예고 지도(정상), 뒤쪽이면 정리로 본다
             kind = "map" if i <= 1 else "roundup"
@@ -140,7 +143,10 @@ def anomalies(chapters, sections):
     # ③ 난이도 역전 — 장 안에서 어려운 절이 쉬운 절보다 앞
     for n, secs in by_ch.items():
         for i, s in enumerate(secs[:-1]):
-            drop = [t for t in secs[i + 1:] if t["level"] <= s["level"] - 2]
+            # 시연 · 정리 절로 내려가는 것은 「본론 → 시연 → 마무리」 호흡이라 세지 않는다
+            # (RFC-0062 §3.5b).
+            drop = [t for t in secs[i + 1:] if t["level"] <= s["level"] - 2
+                    and t["kind"] not in ("demo", "roundup")]
             if s["level"] >= 2 and len(drop) >= 2:
                 out.append(("hard-first", s,
                             f"난이도 {s['level']} 절 뒤에 난이도 낮은 절 "

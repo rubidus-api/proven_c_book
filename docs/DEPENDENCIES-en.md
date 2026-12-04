@@ -8,15 +8,12 @@ Re-run it whenever the manuscript changes.
 ![Dependencies between chapters](dependency-graph-en.svg)
 
 - Chapters: **121**
-- Dependencies: **285**
+- Dependencies: **283**
 - Chapters leaning on nothing: 1
 
 ## Leaning on a later chapter
 
-Unusual in a book read linearly — worth checking whether it is intended.
-
-- Ch. 72 → Ch. 94 — listed as a prerequisite before it is reached
-- Ch. 72 → Ch. 95 — listed as a prerequisite before it is reached
+None. Every chapter leans only on chapters before it.
 
 ## The most leaned-on chapters — this book's pillars
 
