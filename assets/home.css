@@ -1,0 +1,37 @@
+/* SPDX-License-Identifier: MIT */
+/* home.css - a project home page (tools/home.py, doc-standard DS-G11), over doc.css and its colour tokens. */
+.home-main { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+/* Fit the window (the reading settings) */
+:root[data-measure="fit"] .home-main { max-width: none; }
+.home-main p { text-indent: 0; }
+.home-head { padding: 1rem 0 1.2rem; border-bottom: 1px solid var(--line); }
+.home-head h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .4rem; border: 0; padding: 0; }
+/* The project's icon beside the name ([home] icon) */
+/* As tall as the letters (1em), centred on them: the icon marks the name, it does not outweigh it */
+.home-head h1 .icon { display: inline-block; height: 1em; width: auto; max-width: 2em; margin: 0 .35em 0 0;
+  vertical-align: -.14em; border: 0; }
+.home-head h1 svg.icon { width: 1em; }
+.home-head .what { font-size: 1.2rem; font-weight: 700; margin: 0 0 .4rem; }
+.home-head .pitch { color: var(--muted); margin: 0 0 .9rem; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.links a { padding: .35rem .8rem; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--link);
+  text-decoration: none; }
+.links a.primary { font-weight: 700; color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.home-main section { margin-top: 1.6rem; }
+.home-main h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; }
+.feature h3 { font-size: 1.05rem; margin: .4rem 0 .2rem; }
+.feature p { margin: 0; }
+.feature img { display: block; width: auto; max-width: 100%; height: auto; max-height: 24rem;
+  border: 1px solid var(--line); }
+.feature.wide { grid-column: 1 / -1; }
+.feature .shots a.pic { display: block; }
+.feature .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .5rem;
+  align-items: start; }
+.feature pre.sample { margin: .5rem 0 0; padding: .6rem .8rem; overflow-x: auto; font-size: .88em; line-height: 1.45;
+  border: 1px solid var(--line); background: var(--code-bg, transparent); }
+.home-foot { margin-top: 2rem; padding-top: .8rem; border-top: 1px solid var(--line); color: var(--muted);
+  font-size: .92em; }
+:lang(ko) .home-main { word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 640px) { :root:not([data-layout="desktop"]) .features { grid-template-columns: minmax(0, 1fr); } }
+:root[data-layout="mobile"] .features { grid-template-columns: minmax(0, 1fr); }
