@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #include "proven/utf.h"
 #include "proven/align.h"
 #include "proven_internal_memrange.h"

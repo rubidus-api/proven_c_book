@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_FMT_H
 #define PROVEN_FMT_H
 

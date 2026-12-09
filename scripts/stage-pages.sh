@@ -9,6 +9,12 @@
 #     빌드(웹판 + 견본) → sh scripts/stage-pages.sh
 #       → 발행 도구가 build/pages/ 를 gh-pages 로 낸다(태그를 줄 때만)
 #
+#   주소는 언어가 먼저다(doc-standard DS-G12, 2026-12-09):
+#     index.html            언어 고르기          (make-home.sh)
+#     <lang>/index.html     그 언어의 홈          (make-home.sh)
+#     <lang>/book/          웹판                  (build-html.sh)
+#     <lang>.html · <lang>/<쪽>.html   옛 주소의 넘김 쪽 --- 낼 때마다 여기서 만든다(DS-G4)
+#
 #   여기서는 모으고 확인만 한다. 아무것도 올리지 않는다.
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -18,13 +24,13 @@ ver=$(grep -m1 'Current:' VERSION.md | sed 's/.*\*\*\(v[0-9.]*\)\*\*.*/\1/')
 [ -n "$ver" ] || { echo "stage-pages: VERSION.md 에서 판 번호를 읽지 못했다" >&2; exit 1; }
 
 # 1. 빌드가 다 있는가
-for f in docs/ko/index.html docs/en/index.html docs/fonts docs/style-specimen.html docs/style-specimen.pdf \
-         build/front/index.html build/front/en.html; do
+for f in docs/ko/book/index.html docs/en/book/index.html docs/fonts docs/style-specimen.html docs/style-specimen.pdf \
+         build/front/index.html build/front/ko/index.html build/front/en/index.html; do
   [ -e "$f" ] || { echo "stage-pages: $f 가 없다 --- 먼저 빌드한다" >&2; exit 1; }
 done
 
 # 2. 이 판의 것인가: 웹판 두 판과 첫 쪽에 이 판 번호가 찍혀 있다
-for f in docs/ko/index.html docs/en/index.html build/front/index.html build/front/en.html; do
+for f in docs/ko/book/index.html docs/en/book/index.html build/front/ko/index.html build/front/en/index.html; do
   grep -q "$ver" "$f" || { echo "stage-pages: $f 가 $ver 가 아니다 --- 다시 빌드한다(sync-version.py → build-html.sh)" >&2; exit 1; }
 done
 
@@ -32,9 +38,40 @@ done
 rm -rf "$out"
 mkdir -p "$out"
 cp -R docs/ko docs/en docs/fonts "$out/"
-cp docs/style-specimen.html docs/style-specimen.pdf "$out/"
+# 서식 견본은 한국어 쪽이라 ko/book/ 에 둔다(DS-G12). 글꼴은 뿌리의 fonts/ 이므로 두 단 위로 찾는다.
+# 뿌리의 옛 주소: style-specimen.html 은 넘김 쪽(4.), style-specimen.pdf 는 같은 파일을 남긴다.
+sed 's|url("fonts/|url("../../fonts/|g' docs/style-specimen.html > "$out/ko/book/style-specimen.html"
+cp docs/style-specimen.pdf "$out/ko/book/"
+cp docs/style-specimen.pdf "$out/"
 cp -R build/front/. "$out/"
 : > "$out/.nojekyll"
+
+# 4. 옛 주소: v0.111.1 까지 웹판 쪽은 <lang>/<쪽>.html 이었다. 그 자리에 새 쪽으로 넘기는 쪽을 둔다.
+#    <lang>/index.html 은 이제 그 언어의 홈이므로 건드리지 않는다.
+kit=$(. "$root/scripts/ws-tools.sh"; doc_kit)
+python3 - "$kit/tools" "$out" <<'PY'
+import pathlib, sys
+sys.path.insert(0, sys.argv[1])
+from build import redirect
+out = pathlib.Path(sys.argv[2])
+n = 0
+for lang in ("ko", "en"):
+    for page in sorted((out / lang / "book").glob("*.html")):
+        if page.name == "index.html":
+            continue
+        old = out / lang / page.name
+        if old.exists():
+            raise SystemExit(f"stage-pages: {old} 가 이미 있다 --- 넘김 쪽이 진짜 쪽을 덮을 뻔했다")
+        old.write_text(redirect(f"book/{page.name}"), encoding="utf-8")
+        n += 1
+(out / "style-specimen.html").write_text(redirect("ko/book/style-specimen.html"), encoding="utf-8")
+print(f"stage-pages: 옛 주소 넘김 쪽 {n + 1}개")
+PY
+
+# 5. 체계 검사(DS-G12): 언어 고르기 · 언어의 홈 · 웹판 자리 · 옛 주소가 살아 있는가
+python3 "$kit/tools/check_layout.py" "$out" --langs ko,en \
+  --old index.html --old en.html --old ko/ch16.html --old en/ch16.html --old ko/answers.html --old style-specimen.html >&2 \
+  || { echo "stage-pages: 체계 검사 실패" >&2; exit 1; }
 find "$out" -name __pycache__ -prune -exec rm -rf {} +
 
 n=$(find "$out" -type f | wc -l | tr -d ' ')

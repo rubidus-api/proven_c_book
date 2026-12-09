@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #include "proven/scan.h"
 #include "float_decimal.h"
 #include "../../platform/proven_sys_mem.h"

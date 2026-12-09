@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_PLATFORM_SYS_ENV_H
 #define PROVEN_PLATFORM_SYS_ENV_H
 

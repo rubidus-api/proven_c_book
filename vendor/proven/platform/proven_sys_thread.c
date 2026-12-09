@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #if !defined(_WIN32) && !defined(_WIN64)
 #ifndef _DEFAULT_SOURCE
 #define _DEFAULT_SOURCE

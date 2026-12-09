@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_FLOAT_DECIMAL_H
 #define PROVEN_FLOAT_DECIMAL_H
 

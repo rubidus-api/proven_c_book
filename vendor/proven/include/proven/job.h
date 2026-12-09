@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_JOB_H
 #define PROVEN_JOB_H
 

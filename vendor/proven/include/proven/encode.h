@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_ENCODE_H
 #define PROVEN_ENCODE_H
 

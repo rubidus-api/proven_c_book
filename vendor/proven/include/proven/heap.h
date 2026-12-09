@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_HEAP_H
 #define PROVEN_HEAP_H
 

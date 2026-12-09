@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_SYS_MATH_H
 #define PROVEN_SYS_MATH_H
 

@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_ALGORITHM_H
 #define PROVEN_ALGORITHM_H
 

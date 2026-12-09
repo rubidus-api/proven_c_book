@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_SCAN_H
 #define PROVEN_SCAN_H
 

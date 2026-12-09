@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_INTERNAL_JOBSEQ_H
 #define PROVEN_INTERNAL_JOBSEQ_H
 

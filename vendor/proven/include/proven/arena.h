@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_ARENA_H
 #define PROVEN_ARENA_H
 

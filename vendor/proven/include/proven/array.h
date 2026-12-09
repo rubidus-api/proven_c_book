@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_ARRAY_H
 #define PROVEN_ARRAY_H
 

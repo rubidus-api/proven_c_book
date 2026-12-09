@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #include "proven/url.h"
 #include "proven/utf.h"
 

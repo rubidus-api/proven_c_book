@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_RING_H
 #define PROVEN_RING_H
 

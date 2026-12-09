@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_POOL_H
 #define PROVEN_POOL_H
 

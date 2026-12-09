@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_FLOAT_FORMAT_H
 #define PROVEN_FLOAT_FORMAT_H
 

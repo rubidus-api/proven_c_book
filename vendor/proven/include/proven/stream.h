@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_STREAM_H
 #define PROVEN_STREAM_H
 

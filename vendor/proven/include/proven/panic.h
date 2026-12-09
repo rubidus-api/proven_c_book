@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_PANIC_H
 #define PROVEN_PANIC_H
 

@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_MEMORY_H
 #define PROVEN_MEMORY_H
 

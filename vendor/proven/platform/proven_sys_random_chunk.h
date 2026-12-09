@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_SYS_RANDOM_CHUNK_H
 #define PROVEN_SYS_RANDOM_CHUNK_H
 

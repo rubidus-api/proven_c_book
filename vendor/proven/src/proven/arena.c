@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #include "proven/arena.h"
 
 proven_result_mem_mut_t proven_arena_alloc_aligned(proven_arena_t *arena, proven_size_t size, proven_size_t align) {

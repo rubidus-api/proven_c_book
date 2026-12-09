@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_RANDOM_H
 #define PROVEN_RANDOM_H
 

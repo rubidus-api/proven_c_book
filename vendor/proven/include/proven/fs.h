@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_FS_H
 #define PROVEN_FS_H
 
@@ -571,6 +572,7 @@ typedef struct {
     unsigned long long ino;
     unsigned long long uid;   /* owner id: POSIX st_uid; 0 on Windows (no uid/gid) */
     unsigned long long gid;   /* group id: POSIX st_gid; 0 on Windows */
+    proven_u32 modified_ns;   /* nanoseconds past `modified_at`, 0 to 999,999,999, as fine as the file system keeps */
 } proven_fs_stat_t;
 
 /**
@@ -811,5 +813,81 @@ proven_err_t proven_fs_write_file_durable(proven_allocator_t scratch, proven_u8s
  */
 [[nodiscard]]
 bool proven_fs_is_staging_name(proven_u8str_view_t name);
+
+// -------------------------------------------------------------
+// Temporary files and directories (RFC-0062)
+// -------------------------------------------------------------
+
+/** @brief A temporary file: open to read and write, and its path, which is `alloc`'s. */
+typedef struct {
+    proven_file_t file;
+    proven_u8str_t path;
+    bool open;                 /**< `file` is open: from create until discard or keep */
+} proven_fs_temp_t;
+
+typedef struct {
+    proven_err_t err;
+    proven_fs_temp_t value;
+} proven_result_fs_temp_t;
+
+/**
+ * @brief Make a new file in `dir`, named `prefix` and 13 random characters (`0-9a-v`), and open it.
+ *
+ * The name is made with the file, exclusively: there is no moment at which another program could
+ * put its own file, or a link, at it. On POSIX only the owner may open it; on Windows it takes the
+ * access its directory gives to new files, so make it in a directory of the user's own.
+ *
+ * To replace a file with it, `dir` must be on that file's file system; for a file that will be
+ * thrown away, proven_fs_temp_dir says the usual place. It is never removed by itself: discard it
+ * or keep it, on every way out. One left by a killed program stays.
+ *
+ * @param prefix  May be empty; no separator, no NUL, at most 242 bytes (and on Windows none of
+ *                `<>:"|?*` and no control character); not one that would make a staging name.
+ * @return PROVEN_ERR_INVALID_ARG; PROVEN_ERR_NOT_FOUND for a directory that is not there;
+ *         PROVEN_ERR_PERMISSION; PROVEN_ERR_EXISTS after sixteen names that were taken;
+ *         PROVEN_ERR_IO, PROVEN_ERR_NOMEM.
+ */
+[[nodiscard]]
+proven_result_fs_temp_t proven_fs_temp_create(proven_allocator_t alloc, proven_u8str_view_t dir, proven_u8str_view_t prefix);
+
+/**
+ * @brief Close it (if open), remove it, free its path and zero it: all three, whatever fails.
+ *        A zeroed or discarded one is nothing to do. `alloc` is the one it was made with.
+ * @return the first failure. A file already renamed away is PROVEN_ERR_NOT_FOUND, or a file of
+ *         somebody else's made at the name since: after a rename call proven_fs_temp_forget.
+ */
+proven_err_t proven_fs_temp_discard(proven_allocator_t alloc, proven_fs_temp_t *temp);
+
+/** @brief Close it and leave it there: `path` is still yours, to rename, or to discard after all.
+ * @return what the close said, as proven_fs_close; PROVEN_ERR_INVALID_STATE when it is not open. */
+[[nodiscard]]
+proven_err_t proven_fs_temp_keep(proven_fs_temp_t *temp);
+
+/** @brief Free the path and zero it, touching no file: after its file was renamed. Closes it if open. */
+void proven_fs_temp_forget(proven_allocator_t alloc, proven_fs_temp_t *temp);
+
+/** @brief Make a new directory as proven_fs_temp_create makes a file, owner-only on POSIX. `*path` is
+ *         yours to destroy, and the directory yours to remove (proven_fs_rmdir). */
+[[nodiscard]]
+proven_result_u8str_t proven_fs_temp_dir_create(proven_allocator_t alloc, proven_u8str_view_t dir, proven_u8str_view_t prefix);
+
+/**
+ * @brief A new file in `dir` without a name, open to read and write: it is gone when it is closed with
+ *        proven_fs_close, or when the program ends, however it ends.
+ *
+ * Nobody else can open it. On Linux it never has a name; where the file system cannot do that, and on
+ * the other POSIX systems, it has one until this call removes it, and a program killed in between
+ * leaves it. On Windows it has a name until the close, and is removed by the system. A program started
+ * by this one does not get it.
+ *
+ * @return as proven_fs_temp_create. `scratch` is for the call only.
+ */
+[[nodiscard]]
+proven_result_file_t proven_fs_temp_unnamed(proven_allocator_t scratch, proven_u8str_view_t dir);
+
+/** @brief The usual place for temporary files: TMPDIR if it is set and absolute, else `/tmp`; on
+ *         Windows what GetTempPath2 says. Not made, and not checked. */
+[[nodiscard]]
+proven_result_u8str_t proven_fs_temp_dir(proven_allocator_t alloc);
 
 #endif /* PROVEN_FS_H */

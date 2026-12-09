@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #include "proven/pool.h"
 #include "proven/align.h"
 #include "proven/panic.h"

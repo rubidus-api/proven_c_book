@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_URL_H
 #define PROVEN_URL_H
 

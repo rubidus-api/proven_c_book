@@ -21,7 +21,7 @@
 
 ## 그 밖
 
-- `vendor/proven/`은 원저작물(proven C 라이브러리)의 라이선스를 따른다(MIT, [`vendor/proven/LICENSE`](vendor/proven/LICENSE)). 상류의 제3자 고지는 [`vendor/proven/THIRD_PARTY_NOTICES.md`](vendor/proven/THIRD_PARTY_NOTICES.md)에 그대로 두었다 --- 그중 Brotli 표는 이 스냅샷에 싣지 않았다.
+- `vendor/proven/`은 원저작물(proven C 라이브러리)의 라이선스를 따른다(MIT, [`vendor/proven/LICENSE`](vendor/proven/LICENSE)). 상류의 제3자 고지는 [`vendor/proven/THIRD_PARTY_NOTICES.md`](vendor/proven/THIRD_PARTY_NOTICES.md)에 그대로 두었다 --- 그중 Brotli 표 · CORE-MATH · CLDR · Umm al-Qura 달 길이는 이 스냅샷에 싣지 않았고, Unicode Character Database 에서 생성한 표(`vendor/proven/src/proven/unicode_tables.h`)는 실려 있어 그 고지(UNICODE LICENSE V3)를 따른다.
 - 본문에 인용된 표준 문서·서적·사건의 저작권은 각 권리자에게 있다.
 
 Copyright (c) 2026 rubidus <rubidus@gmail.com>

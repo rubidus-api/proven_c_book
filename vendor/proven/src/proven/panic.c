@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #include "proven/panic.h"
 #include <stdatomic.h>
 

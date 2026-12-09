@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #include "proven/utf.h"
 #include "proven/fmt.h"
 #include "float_decimal.h"

@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #include "proven/fs.h"
 #include "../../platform/proven_sys_fs.h"
 #include "../../platform/proven_sys_io.h"
@@ -1539,6 +1540,7 @@ static proven_err_t internal_stat_impl(proven_allocator_t scratch, proven_u8str_
      * The proven_fs_perms_t bits are laid out exactly as the POSIX low nine. */
     out_stat->perms = (proven_fs_perms_t)(se.mode & 0777u);
     out_stat->modified_at = se.mtime;
+    out_stat->modified_ns = se.mtime_ns;
     out_stat->created_at = 0; // standard stat doesn't provide birth time on all posix
     out_stat->dev = se.dev;
     out_stat->ino = se.ino;
@@ -1991,4 +1993,161 @@ void proven_fs_walk_close(proven_fs_walk_t *walk) {
     if (s->path) a.free_fn(a.ctx, s->path);
     a.free_fn(a.ctx, s);
     walk->internal = NULL;
+}
+
+// -------------------------------------------------------------
+// Temporary files and directories (RFC-0062)
+// -------------------------------------------------------------
+
+static bool internal_temp_prefix_ok(proven_u8str_view_t prefix) {
+    if (prefix.size > INTERNAL_NAME_MAX - INTERNAL_TMP_RAND_LEN) return false;
+    for (proven_size_t i = 0; i < prefix.size; ++i) {
+        const proven_byte_t c = prefix.ptr[i];
+        if (c == 0 || internal_is_separator(c)) return false;
+#if defined(_WIN32) || defined(_WIN64)
+        /* Not a name there; a colon would name a stream of another file. */
+        if (c < 32 || c == '<' || c == '>' || c == ':' || c == '"' || c == '|' || c == '?' || c == '*') return false;
+#endif
+    }
+    return true;
+}
+
+/* dir, a separator, prefix, and room for the random characters (zeros until internal_temp_name). */
+static proven_err_t internal_temp_path(proven_allocator_t alloc, proven_u8str_view_t dir, proven_u8str_view_t prefix, proven_u8str_t *path) {
+    if (!proven_alloc_is_valid(alloc) || !dir.ptr || dir.size == 0 || view_has_nul(dir) || (prefix.size > 0 && !prefix.ptr)) return PROVEN_ERR_INVALID_ARG;
+    if (!internal_temp_prefix_ok(prefix)) return PROVEN_ERR_INVALID_ARG;
+    const bool sep = !internal_is_separator(dir.ptr[dir.size - 1]);
+    proven_size_t n;
+    if (PROVEN_CKD_ADD(&n, dir.size, prefix.size + INTERNAL_TMP_RAND_LEN + (sep ? 1u : 0u))) return PROVEN_ERR_OVERFLOW;
+    proven_result_u8str_t r = proven_u8str_create(alloc, n);
+    if (!proven_is_ok(r.err)) return r.err;
+    static const proven_byte_t slash = (proven_byte_t)PROVEN_FS_PATH_SEP;
+    static const proven_byte_t zeros[INTERNAL_TMP_RAND_LEN] = { '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0' };
+    proven_err_t e = proven_u8str_append(&r.value, dir);
+    if (proven_is_ok(e) && sep) e = proven_u8str_append(&r.value, (proven_u8str_view_t){ .ptr = &slash, .size = 1 });
+    if (proven_is_ok(e)) e = proven_u8str_append(&r.value, prefix);
+    if (proven_is_ok(e)) e = proven_u8str_append(&r.value, (proven_u8str_view_t){ .ptr = zeros, .size = sizeof zeros });
+    /* A name a cleanup of the library's own leftovers would take for one. */
+    if (proven_is_ok(e) && proven_fs_is_staging_name(proven_u8str_as_view(&r.value))) e = PROVEN_ERR_INVALID_ARG;
+    if (!proven_is_ok(e)) { proven_u8str_destroy(alloc, &r.value); return e; }
+    *path = r.value;
+    return PROVEN_OK;
+}
+
+static void internal_temp_name(proven_u8str_t *path) {
+    proven_byte_t *s = path->internal.ptr + path->internal.len - INTERNAL_TMP_RAND_LEN;
+    proven_u64 bits = internal_tmp_bits(s);
+    for (proven_size_t i = 0; i < INTERNAL_TMP_RAND_LEN; ++i, bits >>= 5) s[i] = (proven_byte_t)internal_tmp_alphabet[bits & 31u];
+}
+
+proven_result_fs_temp_t proven_fs_temp_create(proven_allocator_t alloc, proven_u8str_view_t dir, proven_u8str_view_t prefix) {
+    proven_result_fs_temp_t r = { 0 };
+    r.err = internal_temp_path(alloc, dir, prefix, &r.value.path);
+    if (!proven_is_ok(r.err)) return r;
+    proven_result_file_t f = { .err = PROVEN_ERR_EXISTS };
+    /* As a staging name: only a name that is taken is worth another. */
+    for (int attempt = 0; attempt < INTERNAL_TMP_ATTEMPTS && f.err == PROVEN_ERR_EXISTS; ++attempt) {
+        internal_temp_name(&r.value.path);
+        f = internal_fs_open_with(alloc, proven_u8str_as_view(&r.value.path), (proven_fs_mode_t)(PROVEN_FS_READ | PROVEN_FS_WRITE | PROVEN_FS_CREATE_NEW), PROVEN_SYS_FS_PRIVATE);
+    }
+    if (!proven_is_ok(f.err)) {
+        proven_u8str_destroy(alloc, &r.value.path);
+        return (proven_result_fs_temp_t){ .err = f.err };
+    }
+    r.value.file = f.value;
+    r.value.open = true;
+    return r;
+}
+
+proven_result_file_t proven_fs_temp_unnamed(proven_allocator_t scratch, proven_u8str_view_t dir) {
+    proven_u8str_t path = { 0 };
+    proven_result_file_t r = { .err = internal_temp_path(scratch, dir, (proven_u8str_view_t){ 0 }, &path) };
+    if (!proven_is_ok(r.err)) return r;
+    proven_sys_fs_open_result_t why = PROVEN_SYS_FS_OPEN_ERROR;
+    bool unknown = true;
+    proven_internal_result_cstr_t c = internal_view_to_cstr(scratch, dir);
+    proven_sys_file_handle_t h = { 0 };
+    if (proven_is_ok(c.err)) {
+        h = proven_sys_fs_open_nameless(c.value, &why, &unknown);
+        internal_cstr_free(scratch, c.value);
+    }
+    if (proven_is_ok(c.err) && unknown) {
+        why = PROVEN_SYS_FS_OPEN_EXISTS;
+        for (int attempt = 0; attempt < INTERNAL_TMP_ATTEMPTS && why == PROVEN_SYS_FS_OPEN_EXISTS; ++attempt) {
+            internal_temp_name(&path);
+            c = internal_view_to_cstr(scratch, proven_u8str_as_view(&path));
+            if (!proven_is_ok(c.err)) break;
+            h = proven_sys_fs_open_vanishing(c.value, &why);
+            internal_cstr_free(scratch, c.value);
+        }
+    }
+    proven_u8str_destroy(scratch, &path);
+    if (!proven_is_ok(c.err)) { r.err = c.err; return r; }
+    r.err = internal_err_from_refusal(why);
+    if (!proven_is_ok(r.err)) return r;
+#if defined(_WIN32) || defined(_WIN64)
+    r.value.internal.ptr = h.handle;
+#else
+    r.value.internal.fd = h.fd;
+#endif
+    return r;
+}
+
+proven_err_t proven_fs_temp_discard(proven_allocator_t alloc, proven_fs_temp_t *temp) {
+    if (!temp) return PROVEN_ERR_INVALID_ARG;
+    proven_err_t e = PROVEN_OK;
+    if (temp->open) e = proven_fs_close(temp->file);
+    const proven_u8str_view_t path = proven_u8str_as_view(&temp->path);
+    if (path.size > 0) {
+        const proven_err_t r = proven_fs_remove(alloc, path);
+        if (proven_is_ok(e)) e = r;
+        proven_u8str_destroy(alloc, &temp->path);
+    }
+    *temp = (proven_fs_temp_t){ 0 };
+    return e;
+}
+
+proven_err_t proven_fs_temp_keep(proven_fs_temp_t *temp) {
+    if (!temp) return PROVEN_ERR_INVALID_ARG;
+    if (!temp->open) return PROVEN_ERR_INVALID_STATE;
+    temp->open = false;
+    return proven_fs_close(temp->file);
+}
+
+void proven_fs_temp_forget(proven_allocator_t alloc, proven_fs_temp_t *temp) {
+    if (!temp) return;
+    if (temp->open) (void)proven_fs_close(temp->file);
+    if (proven_u8str_as_view(&temp->path).size > 0) proven_u8str_destroy(alloc, &temp->path);
+    *temp = (proven_fs_temp_t){ 0 };
+}
+
+proven_result_u8str_t proven_fs_temp_dir_create(proven_allocator_t alloc, proven_u8str_view_t dir, proven_u8str_view_t prefix) {
+    proven_result_u8str_t r = { 0 };
+    r.err = internal_temp_path(alloc, dir, prefix, &r.value);
+    if (!proven_is_ok(r.err)) return r;
+    r.err = PROVEN_ERR_EXISTS;
+    for (int attempt = 0; attempt < INTERNAL_TMP_ATTEMPTS && r.err == PROVEN_ERR_EXISTS; ++attempt) {
+        internal_temp_name(&r.value);
+        proven_internal_result_cstr_t c = internal_view_to_cstr(alloc, proven_u8str_as_view(&r.value));
+        r.err = c.err;
+        if (!proven_is_ok(c.err)) break;
+        r.err = internal_err_from_refusal(proven_sys_fs_mkdir_private(c.value));
+        internal_cstr_free(alloc, c.value);
+    }
+    if (!proven_is_ok(r.err)) {
+        proven_u8str_destroy(alloc, &r.value);
+        r.value = (proven_u8str_t){ 0 };
+    }
+    return r;
+}
+
+proven_result_u8str_t proven_fs_temp_dir(proven_allocator_t alloc) {
+    proven_result_u8str_t r = { 0 };
+    if (!proven_alloc_is_valid(alloc)) { r.err = PROVEN_ERR_INVALID_ARG; return r; }
+    char buf[4096];
+    size_t n = 0;
+    if (!proven_sys_fs_temp_dir(buf, sizeof buf, &n)) { r.err = PROVEN_ERR_OUT_OF_BOUNDS; return r; }
+    const proven_u8str_view_t v = { .ptr = (const proven_byte_t *)buf, .size = n };
+    if (proven_utf8_validate(v, (proven_size_t *)0) != PROVEN_OK) { r.err = PROVEN_ERR_INVALID_ENCODING; return r; }
+    return proven_u8str_create_from_view(alloc, v);
 }

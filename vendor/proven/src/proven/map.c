@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #include "proven/map.h"
 #include "proven/hash.h"
 #ifndef PROVEN_FREESTANDING

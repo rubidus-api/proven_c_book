@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #include "proven/ring.h"
 #include "../../platform/proven_sys_mem.h"
 

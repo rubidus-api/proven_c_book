@@ -19,12 +19,15 @@
   docs/section-heat.svg       장×난이도·앞질러 참조 히트 그림
   (표준 출력) 요약과 이상 목록 — 리팩토링 판단의 근거
 
-사용법: python3 scripts/section-map.py [--json out.json]
+사용법: python3 scripts/section-map.py [--json out.json] [--check] [--self-test]
+  --check      검토할 자리나 낡은 허용 목록 줄이 있으면 1 로 끝난다
 """
 import json
 import pathlib
 import re
 import sys
+
+from chapters import IDS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KO = ROOT / "book" / "chapters"
@@ -161,7 +164,45 @@ def anomalies(chapters, sections):
     return out
 
 
-def build_md(chapters, sections, anom):
+# ── 사람이 확인한 자리 (RFC-0063 §3) ──────────────────────────
+# 낱말로 잰 난이도는 오탐을 낸다. 사람이 읽고 「이 순서가 맞다」고 판정한 자리는
+# 허용 목록에 장 id · 절 제목 · 까닭과 함께 적는다. 장 번호가 아니라 id 로 적는
+# 것은 장을 끼우면 번호가 움직이기 때문이다. 침묵시킨 검사는 사라진 검사이므로,
+# 목록에 있는데 더는 걸리지 않거나 제목이 사라진 줄은 *낡은 줄*로 신고한다.
+ALLOW = ROOT / "docs" / "section-order-allow.tsv"
+
+
+def load_allow(path=ALLOW):
+    """(갈래, 장 id, 절 제목, 까닭) 목록. `#` 줄과 빈 줄은 건너뛴다."""
+    rows = []
+    if not path.exists():
+        return rows
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        f = line.split("\t")
+        if len(f) >= 5:
+            rows.append((f[0], f[1], f[2], f[4]))
+    return rows
+
+
+def split_allowed(anom, allow, ids):
+    """검토 목록을 (아직 열린 것, 사람이 확인한 것, 낡은 목록 줄) 로 가른다."""
+    keys = {(k, cid, t): why for k, cid, t, why in allow}
+    used = set()
+    open_, ok = [], []
+    for kind, s, why in anom:
+        key = (kind, ids.get(s["chapter"], ""), s["title"])
+        if key in keys:
+            used.add(key)
+            ok.append((kind, s, keys[key]))
+        else:
+            open_.append((kind, s, why))
+    stale = [row for row in allow if row[:3] not in used]
+    return open_, ok, stale
+
+
+def build_md(chapters, sections, anom, ok=(), stale=()):
     by_ch = {}
     for s in sections:
         by_ch.setdefault(s["chapter"], []).append(s)
@@ -175,13 +216,25 @@ def build_md(chapters, sections, anom):
           "`scripts/section-map.py` 가 원고에서 생성한다.", "",
           f"- 장 {len(chapters)}개, 절 **{len(sections)}개**",
           "- 성격: " + ", ".join(f"{k} {v}" for k, v in sorted(kinds.items())),
-          f"- 검토가 필요한 자리 **{len(anom)}건** (아래)", "",
+          f"- 검토가 필요한 자리 **{len(anom)}건** · 사람이 확인한 자리 {len(ok)}건"
+          f"(`docs/section-order-allow.tsv`)" + (f" · **낡은 목록 줄 {len(stale)}건**" if stale else ""), "",
           "## 검토가 필요한 자리", "",
           "| 갈래 | 장 | 절 | 무엇이 걸렸나 |", "|---|---|---|---|"]
     label = {"forward": "앞질러 참조", "roundup-early": "정리가 앞에",
              "hard-first": "난이도 역전", "huge": "너무 큼"}
     for kind, s, why in sorted(anom, key=lambda a: (a[0], a[1]["chapter"])):
         md.append(f"| {label[kind]} | {s['chapter']} | {s['title']} | {why} |")
+    if stale:
+        md += ["", "## 낡은 목록 줄", "",
+               "허용 목록에 있는데 더는 걸리지 않거나 제목이 사라진 줄이다. 목록에서 지운다.", "",
+               "| 갈래 | 장 id | 절 |", "|---|---|---|"]
+        md += [f"| {label.get(k, k)} | {cid} | {t} |" for k, cid, t, _w in stale]
+    if ok:
+        md += ["", "## 사람이 확인한 자리", "",
+               "검사는 걸었지만 사람이 읽고 지금 순서가 맞다고 판정한 자리다(RFC-0063).", "",
+               "| 갈래 | 장 | 절 | 까닭 |", "|---|---|---|---|"]
+        for kind, s, why in sorted(ok, key=lambda a: (a[0], a[1]["chapter"])):
+            md.append(f"| {label[kind]} | {s['chapter']} | {s['title']} | {why} |")
 
     md += ["", "## 장별 절 목록", ""]
     for n in sorted(by_ch):
@@ -244,12 +297,36 @@ def build_svg(chapters, sections):
     return "".join(o)
 
 
+def self_test() -> int:
+    """허용 목록이 하는 일 셋 (RFC-0063 §3)."""
+    ids = {68: "function-pointers", 117: "practice"}
+    a = ("hard-first", dict(chapter=68, title="가"), "왜")
+    b = ("hard-first", dict(chapter=117, title="나"), "왜")
+    allow = [("hard-first", "function-pointers", "가", "판정 까닭"),
+             ("hard-first", "practice", "없는 제목", "판정 까닭")]
+    open_, ok, stale = split_allowed([a, b], allow, ids)
+    cases = [
+        ("목록에 있는 자리는 검토 목록에서 빠진다", [x[1]["title"] for x in ok] == ["가"]),
+        ("목록 밖의 자리는 그대로 남는다", [x[1]["title"] for x in open_] == ["나"]),
+        ("걸리지 않는 목록 줄은 낡은 줄이다", [x[2] for x in stale] == ["없는 제목"]),
+    ]
+    bad = [name for name, good in cases if not good]
+    for name in bad:
+        print(f"  self-test: {name} --- 실패")
+    print("section-map: self-test " + ("FAILED" if bad else "ok"))
+    return 1 if bad else 0
+
+
 def main() -> int:
+    if "--self-test" in sys.argv:
+        return self_test()
     chapters, sections = collect()
     anom = anomalies(chapters, sections)
+    ids = {i + 1: cid for i, cid in enumerate(IDS)}
+    anom, ok, stale = split_allowed(anom, load_allow(), ids)
     out = ROOT / "docs"
     out.mkdir(exist_ok=True)
-    (out / "SECTIONS.md").write_text(build_md(chapters, sections, anom), encoding="utf-8")
+    (out / "SECTIONS.md").write_text(build_md(chapters, sections, anom, ok, stale), encoding="utf-8")
     (out / "section-heat.svg").write_text(build_svg(chapters, sections), encoding="utf-8")
 
     if "--json" in sys.argv:
@@ -267,8 +344,12 @@ def main() -> int:
     for kind, _s, _w in anom:
         tally[kind] = tally.get(kind, 0) + 1
     print("  검토 대상:", ", ".join(f"{k} {v}" for k, v in sorted(tally.items())) or "없음")
+    print(f"  사람이 확인함: {len(ok)} · 낡은 목록 줄: {len(stale)}")
+    for k, cid, t, _w in stale:
+        print(f"  ⚠️  낡은 목록 줄: {k} {cid} 「{t}」")
     print("  → docs/SECTIONS.md, docs/section-heat.svg")
-    return 0
+    # --check: 열린 자리나 낡은 줄이 있으면 1 (게이트에는 아직 걸지 않았다)
+    return 1 if "--check" in sys.argv and (anom or stale) else 0
 
 
 if __name__ == "__main__":

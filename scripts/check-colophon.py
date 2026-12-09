@@ -40,9 +40,9 @@ def main():
         "book-en/main.typ": colophon_of_typst(ROOT / "book-en" / "main.typ"),
     }
     for lang in ("ko", "en"):
-        got = colophon_of_web(ROOT / "docs" / lang / "index.html")
+        got = colophon_of_web(ROOT / "docs" / lang / "book" / "index.html")
         if got is not None:
-            places[f"docs/{lang}/index.html"] = got
+            places[f"docs/{lang}/book/index.html"] = got
 
     bad = []
     for where, text in places.items():

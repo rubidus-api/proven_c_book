@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_U16STR_H
 #define PROVEN_U16STR_H
 

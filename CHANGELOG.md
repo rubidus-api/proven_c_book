@@ -6,6 +6,16 @@ This project follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [v0.112.0] - 2026-12-09
+
+### Changed
+- **웹 주소(Pages)** 언어가 먼저인 주소로 옮겼다(작업공간 문서 기준 DS-G12). 웹판은 `ko/book/` · `en/book/`, 언어의 첫 쪽은 `ko/` · `en/`, 사이트 뿌리는 언어 고르기다. 옛 주소(`ko/ch16.html` 같은 쪽, `en.html`, `style-specimen.html`)는 새 자리로 넘기는 쪽으로 남는다. 서식 견본은 `ko/book/style-specimen.html` 로 옮겼다. HTML판 묶음은 풀어서 `ko/book/index.html` · `en/book/index.html` 을 연다.
+- **68장 함수 포인터(두 판)** 「함수 포인터를 인쇄하는 법」을 장 끝의 선택 절 「더 깊이 보기」로 옮겼다. 본문은 「값으로서의 함수 → 디스패치 표 → 가상 함수 표」로 곧장 이어지고, 요약은 「정리」 절이 된다.
+- **117장 실전의 C(두 판)** 「업계의 규약 — MISRA C와 그 이웃들」을 「임베디드 — C의 본진」 바로 뒤로 옮겼다.
+- **8장 문자 집합(두 판)** 「C가 가르는 두 문자 집합」을 장 끝으로 옮겨, 세상의 문자 집합 이야기(보안 · 문자열 포함)를 마친 뒤 C 로 넘어간다.
+- 위 세 장은 절 번호와 웹판 절 고정 링크가 바뀌었다. 장 번호는 그대로다.
+- **벤더한 proven 을 v0.130.0 으로** `vendor/proven/` 의 `proven_base` 스냅샷을 v0.119.2 에서 v0.130.0 으로 바꿨다. 같은 판의 `crypto/` · `codec/` · `net/` 에 더해 새로 갈라진 `math/`(proven_math) · `locale/`(proven_locale) 도 뺀다. `VENDOR.md` · 107장(기본 라이브러리의 해시에 CRC-64) · 115장 · 참고문헌을 두 판 모두 맞췄다. proven 을 쓰는 예제의 출력은 GCC 에서 이전 판과 같다.
+
 ## [v0.111.1] - 2026-12-04
 
 ### Changed

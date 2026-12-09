@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_ALLOCATOR_H
 #define PROVEN_ALLOCATOR_H
 

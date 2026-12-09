@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_SYSIO_H
 #define PROVEN_SYSIO_H
 

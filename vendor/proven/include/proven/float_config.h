@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_FLOAT_CONFIG_H
 #define PROVEN_FLOAT_CONFIG_H
 
@@ -16,6 +17,18 @@
 
 #ifndef PROVEN_ENABLE_FLOAT_FORMAT_RYU
 #define PROVEN_ENABLE_FLOAT_FORMAT_RYU 0
+#endif
+
+/*
+ * PROVEN_FLOAT_DECIMAL_SMALL=1 leaves out the fast paths of decimal conversion (Grisu3 when
+ * printing the shortest form, Eisel-Lemire when parsing) and their tables. The exact big-integer
+ * path that stands behind them answers instead: the same digits and the same bits, slower. It is
+ * a setting of the library's build, and every translation unit of the library takes the same.
+ * With it a call that the fast paths used to answer needs the exact path's stack, and its answer
+ * depends on PROVEN_FLOAT_BIGINT_LIMBS being large enough; the default is.
+ */
+#ifndef PROVEN_FLOAT_DECIMAL_SMALL
+#define PROVEN_FLOAT_DECIMAL_SMALL 0
 #endif
 
 /*

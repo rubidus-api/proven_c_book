@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #if !defined(_WIN32) && !defined(_WIN64)
 #ifndef _DEFAULT_SOURCE
 #define _DEFAULT_SOURCE
@@ -36,6 +37,14 @@ unsigned long long proven_sys_time_monotonic_ns(void) {
     return (c / f) * 1000000000ULL + ((c % f) * 1000000000ULL) / f;
 }
 
+long long proven_sys_time_process_ns(void) {
+    FILETIME made, ended, kernel, user;
+    if (!GetProcessTimes(GetCurrentProcess(), &made, &ended, &kernel, &user)) return -1;
+    const unsigned long long k = ((unsigned long long)kernel.dwHighDateTime << 32) | kernel.dwLowDateTime;
+    const unsigned long long u = ((unsigned long long)user.dwHighDateTime << 32) | user.dwLowDateTime;
+    return (long long)((k + u) * 100);
+}
+
 void proven_sys_time_now_local(proven_sys_datetime_t *out_dt) {
     SYSTEMTIME st;
     GetLocalTime(&st);
@@ -66,6 +75,12 @@ unsigned long long proven_sys_time_monotonic_ns(void) {
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
     return (unsigned long long)ts.tv_sec * 1000000000ULL + (unsigned long long)ts.tv_nsec;
+}
+
+long long proven_sys_time_process_ns(void) {
+    struct timespec ts;
+    if (clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &ts) != 0) return -1;
+    return (long long)ts.tv_sec * 1000000000 + ts.tv_nsec;
 }
 
 void proven_sys_time_now_local(proven_sys_datetime_t *out_dt) {

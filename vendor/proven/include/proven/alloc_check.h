@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_ALLOC_CHECK_H
 #define PROVEN_ALLOC_CHECK_H
 

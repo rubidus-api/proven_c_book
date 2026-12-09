@@ -1,4 +1,4 @@
-[한국어](README.md) | **English** — **Proven C Book v0.111.1** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.111.1/proven_c_book-v0.111.1-en.pdf) · [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.111.1/proven_c_book-v0.111.1-ko.pdf) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.111.1/proven_c_book-v0.111.1-en-html.zip) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.111.1/proven_c_book-v0.111.1-ko-html.zip) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/)
+[한국어](README.md) | **English** — **Proven C Book v0.112.0** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-en.pdf) · [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-ko.pdf) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-en-html.zip) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-ko-html.zip) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/)
 
 # Proven C Book — An Introduction to Modern C with the Proven C Library
 
@@ -15,16 +15,16 @@ foundation to memory management, error handling, libraries and project structure
 > [proven C library](https://github.com/rubidus-api/proven_c_lib) and comparative
 > examples to show **how those rules inform program design**.
 
-- **Current edition**: v0.111.1 — **draft**
-- **Download the PDF** — [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.111.1/proven_c_book-v0.111.1-en.pdf) · [Korean PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.111.1/proven_c_book-v0.111.1-ko.pdf) (GitHub release)
-- **HTML edition (zip)** — [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.111.1/proven_c_book-v0.111.1-en-html.zip) · [Korean](https://github.com/rubidus-api/proven_c_book/releases/download/v0.111.1/proven_c_book-v0.111.1-ko-html.zip) (web edition, fonts, licences; unzip and open `en/index.html` or `ko/index.html`)
+- **Current edition**: v0.112.0 — **draft**
+- **Download the PDF** — [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-en.pdf) · [Korean PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-ko.pdf) (GitHub release)
+- **HTML edition (zip)** — [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-en-html.zip) · [Korean](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-ko-html.zip) (web edition, fonts, licences; unzip and open `en/book/index.html` or `ko/book/index.html`)
 - **Read on the web** — [English](https://rubidus-api.github.io/proven_c_book/en/) · [한국어](https://rubidus-api.github.io/proven_c_book/ko/)
 - **Style specimen** — every device the book uses, gathered in one place, with each
   element labelled by its own name (CSS selector on the web, function name in the
   typeset edition). Updated with the web edition at each release:
-  [web](https://rubidus-api.github.io/proven_c_book/style-specimen.html) ·
-  [PDF](https://rubidus-api.github.io/proven_c_book/style-specimen.pdf)
-- 15 parts, 121 chapters, appendices A–Q and an index — 1,587 pages in English, 1,478 in Korean
+  [web](https://rubidus-api.github.io/proven_c_book/ko/book/style-specimen.html) ·
+  [PDF](https://rubidus-api.github.io/proven_c_book/ko/book/style-specimen.pdf)
+- 15 parts, 121 chapters, appendices A–Q and an index — 1,587 pages in English, 1,479 in Korean
 - The change log lives in [CHANGELOG.md](CHANGELOG.md).
 
 ## Beyond the first C textbook
@@ -42,8 +42,8 @@ input conditions, its result and its promises when it fails.
 | Who allocates memory, and who frees it? | Lifetimes, ownership, allocators and arenas that group allocations with a shared lifetime |
 | How do strings and arrays keep track of their size? | Length and capacity, views that refer to data without copying it, and containers |
 | What remains when a function fails? | Returning errors as values and preserving the original state on failure |
-| What changes when the same problem is designed differently? | [Three small JSON implementations](https://rubidus-api.github.io/proven_c_book/en/ch116.html): plain C, proven, and an explicit stack for nesting |
-| How do separate files become a maintainable project? | [Builds and tests](https://rubidus-api.github.io/proven_c_book/en/ch118.html): headers, dependencies, public and internal boundaries, and regression tests |
+| What changes when the same problem is designed differently? | [Three small JSON implementations](https://rubidus-api.github.io/proven_c_book/en/book/ch116.html): plain C, proven, and an explicit stack for nesting |
+| How do separate files become a maintainable project? | [Builds and tests](https://rubidus-api.github.io/proven_c_book/en/book/ch118.html): headers, dependencies, public and internal boundaries, and regression tests |
 
 For readers who want to keep developing in C, these connections provide a next
 step. C++ is a separate language to choose according to a project's needs and
@@ -53,10 +53,10 @@ memory management, error handling and modules within C.
 ## Who it is for, and how to read it
 
 - **New to programming:** read from the beginning. The first two parts introduce
-  the machine and its representations; [Hello world](https://rubidus-api.github.io/proven_c_book/en/ch16.html) in Part III
+  the machine and its representations; [Hello world](https://rubidus-api.github.io/proven_c_book/en/book/ch16.html) in Part III
   introduces the first program.
 - **Finished a first C book:** revisit pointers, lifetimes and conversions, then
-  move to [the plain-C `sumcsv` project](https://rubidus-api.github.io/proven_c_book/en/ch100.html), library design in Part XIV and [project structure](https://rubidus-api.github.io/proven_c_book/en/ch118.html).
+  move to [the plain-C `sumcsv` project](https://rubidus-api.github.io/proven_c_book/en/book/ch100.html), library design in Part XIV and [project structure](https://rubidus-api.github.io/proven_c_book/en/book/ch118.html).
   Each chapter states its prerequisites.
 - **Already using C:** look up a rule or a design choice you want to understand
   better. The dependency map and glossary help you find the background you need.
@@ -97,8 +97,8 @@ one library's API.
 
 proven cannot prevent every lifetime violation or use of the wrong allocator.
 The verification scope of the bundled snapshot and considerations for adoption
-are covered in [the introduction to proven](https://rubidus-api.github.io/proven_c_book/en/ch107.html) and
-[the library's boundaries](https://rubidus-api.github.io/proven_c_book/en/ch115.html).
+are covered in [the introduction to proven](https://rubidus-api.github.io/proven_c_book/en/book/ch107.html) and
+[the library's boundaries](https://rubidus-api.github.io/proven_c_book/en/book/ch115.html).
 
 ## What is inside
 

@@ -1,6 +1,7 @@
+/* SPDX-License-Identifier: MIT */
 #include "float_decimal.h"
-#include "float_decimal_tables.h"
 #include "proven/float_config.h"
+#include "float_decimal_tables.h"
 #if !defined(PROVEN_FREESTANDING)
 #include <string.h>
 #else
@@ -354,6 +355,7 @@ static void proven_float_bigint_from_u64(proven_float_bigint_t *value, proven_u6
     }
 }
 
+#if !PROVEN_FLOAT_DECIMAL_SMALL
 static void proven_float_bigint_from_u128_parts(proven_float_bigint_t *value, proven_u128_parts_t u128) {
     if (!value) {
         return;
@@ -367,6 +369,7 @@ static void proven_float_bigint_from_u128_parts(proven_float_bigint_t *value, pr
         value->limbs[value->len++] = u128.hi;
     }
 }
+#endif
 
 static void proven_float_bigint_set_u64(proven_float_bigint_t *value, proven_u64 u64) {
     if (u64 != 0u) {
@@ -1211,6 +1214,7 @@ static bool proven_float_bigint_build_pow5_cached(proven_i64 exp10, proven_float
     q = (proven_size_t)exp10;
     out->len = 0u;
 
+#if !PROVEN_FLOAT_DECIMAL_SMALL
     if (q <= PROVEN_FLOAT_CACHED_POW5_U128_MAX_Q) {
         proven_float_bigint_from_u128_parts(out, (proven_u128_parts_t){
             .lo = proven_float_cached_pow5_u128[q].lo,
@@ -1218,6 +1222,7 @@ static bool proven_float_bigint_build_pow5_cached(proven_i64 exp10, proven_float
         });
         return true;
     }
+#endif
 
     /*
      * Everything above the exact table is built by multiplication, not looked up.
@@ -1582,6 +1587,7 @@ int proven_float_scaled_round_sig_digits(double value, int sig_digits, char *out
  * pass, no re-parsing.
  */
 
+#if !PROVEN_FLOAT_DECIMAL_SMALL
 /* ---- Grisu3 fast shortest path (Loitsch / double-conversion fast-dtoa) ---- */
 
 typedef struct {
@@ -1773,6 +1779,7 @@ static int proven_float_shortest_digits_grisu(proven_u64 f, proven_i64 e, proven
     *decimal_exp = (proven_i64)(-mk + kappa) + (proven_i64)(length - 1);
     return length;
 }
+#endif /* !PROVEN_FLOAT_DECIMAL_SMALL */
 
 static int proven_float_shortest_digits_core(proven_u64 f, proven_i64 e, proven_u64 pow2_boundary,
                                              proven_i64 min_e, char *out, proven_size_t out_cap,
@@ -1981,7 +1988,11 @@ int proven_float_shortest_digits(double value, char *out, proven_size_t out_cap,
     proven_float_f64_to_scaled(bits, &f, &e);
     /* boundary significand 2^52, minimum exponent -1074 for binary64. */
     {
-        int g = proven_float_shortest_digits_grisu(f, e, 1ull << 52, -1074, out, out_cap, decimal_exp);
+#if PROVEN_FLOAT_DECIMAL_SMALL
+        const int g = -1;
+#else
+        const int g = proven_float_shortest_digits_grisu(f, e, 1ull << 52, -1074, out, out_cap, decimal_exp);
+#endif
         n = (g >= 0) ? g
                      : proven_float_shortest_digits_core(f, e, 1ull << 52, -1074, out, out_cap, decimal_exp);
     }
@@ -2008,7 +2019,11 @@ int proven_float_shortest_digits_f32(float value, char *out, proven_size_t out_c
     }
     /* boundary significand 2^23, minimum exponent -149 for binary32. */
     {
-        int g = proven_float_shortest_digits_grisu(f, e, 1u << 23, -149, out, out_cap, decimal_exp);
+#if PROVEN_FLOAT_DECIMAL_SMALL
+        const int g = -1;
+#else
+        const int g = proven_float_shortest_digits_grisu(f, e, 1u << 23, -149, out, out_cap, decimal_exp);
+#endif
         n = (g >= 0) ? g
                      : proven_float_shortest_digits_core(f, e, 1u << 23, -149, out, out_cap, decimal_exp);
     }
@@ -2314,6 +2329,7 @@ static bool proven_float_prepare_exact_compare_state(const proven_float_decimal_
     return true;
 }
 
+#if !PROVEN_FLOAT_DECIMAL_SMALL
 [[maybe_unused]]
 static bool proven_float_prepare_eisel_validate_state(const proven_float_decimal_number_t *decimal,
                                                       proven_float_eisel_validate_state_t *state) {
@@ -2473,6 +2489,7 @@ static int proven_float_compare_mantissa_to_midpoint(const proven_float_decimal_
 
     return proven_float_compare_mantissa_to_scaled_with_state(decimal, state, &midpoint_num, lower_exp2);
 }
+#endif /* !PROVEN_FLOAT_DECIMAL_SMALL */
 
 static int proven_float_compare_decimal_to_scaled_legacy(const proven_float_decimal_number_t *decimal,
                                                          const proven_float_bigint_t *rhs_int, proven_i64 rhs_exp2) {
@@ -2606,6 +2623,7 @@ static int proven_float_compare_decimal_to_midpoint(const proven_float_decimal_n
     return proven_float_compare_decimal_to_scaled(decimal, state, &midpoint_num, lower_exp2);
 }
 
+#if !PROVEN_FLOAT_DECIMAL_SMALL
 [[maybe_unused]]
 static proven_float_fast_path_result_t proven_float_validate_eisel_lemire_candidate(
     const proven_float_decimal_number_t *decimal,
@@ -2650,6 +2668,7 @@ static proven_float_fast_path_result_t proven_float_validate_eisel_lemire_candid
     }
     return PROVEN_FLOAT_FAST_PATH_UNCERTAIN;
 }
+#endif /* !PROVEN_FLOAT_DECIMAL_SMALL */
 
 /* Defined unconditionally: it needs no 128-bit integers and is used by both the
  * Eisel-Lemire fast path and the estimate path (which is always compiled). */
@@ -2701,6 +2720,7 @@ static proven_float_fast_path_result_t proven_float_pack_binary64_candidate(
     return PROVEN_FLOAT_FAST_PATH_SUCCESS;
 }
 
+#if !PROVEN_FLOAT_DECIMAL_SMALL
 [[maybe_unused]]
 static proven_float_fast_path_result_t proven_float_finalize_eisel_lemire_candidate_bits(
     const proven_float_decimal_number_t *decimal,
@@ -2736,6 +2756,7 @@ static proven_float_fast_path_result_t proven_float_finalize_eisel_lemire_signif
 
     return proven_float_finalize_eisel_lemire_candidate_bits(decimal, state, candidate_bits, bits_out);
 }
+#endif /* !PROVEN_FLOAT_DECIMAL_SMALL */
 
 static proven_err_t proven_float_try_clinger(const proven_float_decimal_number_t *decimal, double *out) {
     static const double pow10_exact[] = {
@@ -2761,6 +2782,7 @@ static proven_err_t proven_float_try_clinger(const proven_float_decimal_number_t
     return PROVEN_OK;
 }
 
+#if !PROVEN_FLOAT_DECIMAL_SMALL
 typedef struct proven_u256_parts_t {
     proven_u64 limb0;
     proven_u64 limb1;
@@ -3073,6 +3095,7 @@ static proven_float_fast_path_result_t proven_float_try_eisel_lemire(const prove
 
     return proven_float_try_eisel_lemire_with_state(decimal, &state, bits_out, stats);
 }
+#endif /* !PROVEN_FLOAT_DECIMAL_SMALL */
 
 /*
  * Pull a normal positive double back into [0.5, 1) and fold the binary exponent
@@ -3172,6 +3195,7 @@ static bool proven_float_estimate_value_bits(const proven_float_decimal_number_t
     return true;
 }
 
+#if !PROVEN_FLOAT_DECIMAL_SMALL
 /*
  * Direct Eisel-Lemire: the decimal w * 10^q (w exact, at most 19 digits) as one 64x128-bit
  * product with a truncated 128-bit 5^q, and a certainty test on the product's low bits instead
@@ -3280,6 +3304,7 @@ static proven_float_fast_path_result_t proven_float_try_eisel_lemire_truncated(c
     *bits_out = lo_bits;
     return PROVEN_FLOAT_FAST_PATH_SUCCESS;
 }
+#endif /* !PROVEN_FLOAT_DECIMAL_SMALL */
 
 static proven_err_t proven_float_convert_decimal_impl(const proven_u8 *input, proven_size_t len, double *out,
                                                        proven_float_decimal_stats_t *stats) {
@@ -3289,7 +3314,9 @@ static proven_err_t proven_float_convert_decimal_impl(const proven_u8 *input, pr
     proven_u64 floor_bits = 0;
     proven_u64 upper_bits = 0;
     proven_u64 rounded_bits = 0;
+#if !PROVEN_FLOAT_DECIMAL_SMALL
     proven_u64 eisel_lemire_bits = 0;
+#endif
     double fast = 0.0;
 
     if (!input || len == 0 || !out) {
@@ -3318,6 +3345,7 @@ static proven_err_t proven_float_convert_decimal_impl(const proven_u8 *input, pr
         *out = fast;
         return PROVEN_OK;
     }
+#if !PROVEN_FLOAT_DECIMAL_SMALL
     if (proven_float_try_eisel_lemire_direct(&decimal, &eisel_lemire_bits) == PROVEN_FLOAT_FAST_PATH_SUCCESS ||
         proven_float_try_eisel_lemire_truncated(&decimal, &eisel_lemire_bits) == PROVEN_FLOAT_FAST_PATH_SUCCESS) {
         if (stats != 0) {
@@ -3338,6 +3366,7 @@ static proven_err_t proven_float_convert_decimal_impl(const proven_u8 *input, pr
             return PROVEN_OK;
         }
     }
+#endif
 
     if (stats != 0) {
         ++stats->exact_fallback_hits;

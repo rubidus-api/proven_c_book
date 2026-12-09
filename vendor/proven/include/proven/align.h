@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_ALIGN_H
 #define PROVEN_ALIGN_H
 

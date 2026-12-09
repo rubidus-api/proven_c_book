@@ -1,6 +1,13 @@
+/* SPDX-License-Identifier: MIT */
 #if !defined(_WIN32) && !defined(_WIN64)
+#if defined(__linux__) && !defined(_GNU_SOURCE)
+#define _GNU_SOURCE                    /* O_TMPFILE */
+#endif
 #ifndef _DEFAULT_SOURCE
 #define _DEFAULT_SOURCE
+#endif
+#if defined(__APPLE__) && !defined(_DARWIN_C_SOURCE)
+#define _DARWIN_C_SOURCE               /* st_mtimespec */
 #endif
 #ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L
@@ -26,6 +33,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <errno.h>
+#include <string.h>
 #endif
 
 // Internal helper for UTF-8 to Wide conversion on Windows
@@ -101,6 +109,25 @@ static wchar_t *utf8_to_wide_alloc(const char *src) {
 }
 #endif
 
+/* Why an open failed, from the system's number. */
+#if defined(_WIN32) || defined(_WIN64)
+static proven_sys_fs_open_result_t open_reason(DWORD e) {
+    if (e == ERROR_FILE_NOT_FOUND || e == ERROR_PATH_NOT_FOUND) return PROVEN_SYS_FS_OPEN_NOT_FOUND;
+    if (e == ERROR_ACCESS_DENIED) return PROVEN_SYS_FS_OPEN_DENIED;
+    if (e == ERROR_SHARING_VIOLATION || e == ERROR_LOCK_VIOLATION) return PROVEN_SYS_FS_OPEN_BUSY;
+    if (e == ERROR_FILE_EXISTS || e == ERROR_ALREADY_EXISTS) return PROVEN_SYS_FS_OPEN_EXISTS;
+    return PROVEN_SYS_FS_OPEN_ERROR;
+}
+#else
+static proven_sys_fs_open_result_t open_reason(int e) {
+    if (e == ENOENT || e == ENOTDIR) return PROVEN_SYS_FS_OPEN_NOT_FOUND;
+    if (e == EACCES || e == EPERM || e == EROFS) return PROVEN_SYS_FS_OPEN_DENIED;
+    if (e == EBUSY || e == ETXTBSY) return PROVEN_SYS_FS_OPEN_BUSY;
+    if (e == EEXIST) return PROVEN_SYS_FS_OPEN_EXISTS;
+    return PROVEN_SYS_FS_OPEN_ERROR;
+}
+#endif
+
 proven_sys_file_handle_t proven_sys_fs_open_checked(const char *path, int flags,
                                                     proven_sys_fs_open_result_t *out_reason) {
     proven_sys_fs_open_result_t reason = PROVEN_SYS_FS_OPEN_OK;
@@ -143,17 +170,7 @@ proven_sys_file_handle_t proven_sys_fs_open_checked(const char *path, int flags,
     DWORD open_error = (h == INVALID_HANDLE_VALUE) ? GetLastError() : 0;
     HeapFree(GetProcessHeap(), 0, wpath);
     if (h == INVALID_HANDLE_VALUE) {
-        if (open_error == ERROR_FILE_NOT_FOUND || open_error == ERROR_PATH_NOT_FOUND) {
-            reason = PROVEN_SYS_FS_OPEN_NOT_FOUND;
-        } else if (open_error == ERROR_ACCESS_DENIED) {
-            reason = PROVEN_SYS_FS_OPEN_DENIED;
-        } else if (open_error == ERROR_SHARING_VIOLATION || open_error == ERROR_LOCK_VIOLATION) {
-            reason = PROVEN_SYS_FS_OPEN_BUSY;
-        } else if (open_error == ERROR_FILE_EXISTS || open_error == ERROR_ALREADY_EXISTS) {
-            reason = PROVEN_SYS_FS_OPEN_EXISTS;
-        } else {
-            reason = PROVEN_SYS_FS_OPEN_ERROR;
-        }
+        reason = open_reason(open_error);
         if (out_reason) *out_reason = reason;
         SetLastError(open_error);
         return (proven_sys_file_handle_t){ .handle = NULL };
@@ -185,15 +202,66 @@ proven_sys_file_handle_t proven_sys_fs_open_checked(const char *path, int flags,
     const int create_mode = (flags & PROVEN_SYS_FS_PRIVATE) ? 0600 : 0666;
     int fd = open(path, o_flags, create_mode);
     if (fd < 0) {
-        if (errno == ENOENT || errno == ENOTDIR) reason = PROVEN_SYS_FS_OPEN_NOT_FOUND;
-        else if (errno == EACCES || errno == EPERM || errno == EROFS) reason = PROVEN_SYS_FS_OPEN_DENIED;
-        else if (errno == EBUSY || errno == ETXTBSY) reason = PROVEN_SYS_FS_OPEN_BUSY;
-        else if (errno == EEXIST) reason = PROVEN_SYS_FS_OPEN_EXISTS;
-        else reason = PROVEN_SYS_FS_OPEN_ERROR;
+        reason = open_reason(errno);
         if (out_reason) *out_reason = reason;
         return (proven_sys_file_handle_t){ .fd = -1 };
     }
     if (out_reason) *out_reason = PROVEN_SYS_FS_OPEN_OK;
+    return (proven_sys_file_handle_t){ .fd = fd };
+#endif
+}
+
+proven_sys_file_handle_t proven_sys_fs_open_nameless(const char *dir, proven_sys_fs_open_result_t *reason, bool *unknown) {
+    *unknown = true;
+    *reason = PROVEN_SYS_FS_OPEN_ERROR;
+#if defined(_WIN32) || defined(_WIN64)
+    (void)dir;
+    return (proven_sys_file_handle_t){ .handle = NULL };
+#else
+#if defined(O_TMPFILE)
+    /* O_EXCL: it can never be linked into the file system. */
+    const int fd = open(dir, O_TMPFILE | O_RDWR | O_EXCL | O_CLOEXEC, 0600);
+    if (fd >= 0) {
+        *unknown = false;
+        *reason = PROVEN_SYS_FS_OPEN_OK;
+        return (proven_sys_file_handle_t){ .fd = fd };
+    }
+    /* EOPNOTSUPP: the file system; EISDIR, ENOENT or EINVAL: a kernel from before it. The other way, which
+     * is tried then, says what else it may be. */
+    if (errno != EOPNOTSUPP && errno != EISDIR && errno != EINVAL && errno != ENOENT) {
+        *unknown = false;
+        *reason = open_reason(errno);
+    }
+#else
+    (void)dir;
+#endif
+    return (proven_sys_file_handle_t){ .fd = -1 };
+#endif
+}
+
+proven_sys_file_handle_t proven_sys_fs_open_vanishing(const char *path, proven_sys_fs_open_result_t *reason) {
+    *reason = PROVEN_SYS_FS_OPEN_ERROR;
+#if defined(_WIN32) || defined(_WIN64)
+    wchar_t *wpath = utf8_to_wide_alloc(path);
+    if (!wpath) return (proven_sys_file_handle_t){ .handle = NULL };
+    const HANDLE h = CreateFileW(wpath, GENERIC_READ | GENERIC_WRITE | DELETE, 0, NULL, CREATE_NEW, FILE_ATTRIBUTE_TEMPORARY | FILE_FLAG_DELETE_ON_CLOSE, NULL);
+    const DWORD open_error = h == INVALID_HANDLE_VALUE ? GetLastError() : 0;
+    HeapFree(GetProcessHeap(), 0, wpath);
+    *reason = h == INVALID_HANDLE_VALUE ? open_reason(open_error) : PROVEN_SYS_FS_OPEN_OK;
+    return (proven_sys_file_handle_t){ .handle = h == INVALID_HANDLE_VALUE ? NULL : (void *)h };
+#else
+    const int fd = open(path, O_RDWR | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
+    if (fd < 0) {
+        *reason = open_reason(errno);
+        return (proven_sys_file_handle_t){ .fd = -1 };
+    }
+    if (unlink(path) != 0) {
+        *reason = open_reason(errno);
+        if (*reason == PROVEN_SYS_FS_OPEN_EXISTS) *reason = PROVEN_SYS_FS_OPEN_ERROR;
+        (void)close(fd);
+        return (proven_sys_file_handle_t){ .fd = -1 };
+    }
+    *reason = PROVEN_SYS_FS_OPEN_OK;
     return (proven_sys_file_handle_t){ .fd = fd };
 #endif
 }
@@ -566,6 +634,41 @@ proven_sys_fs_open_result_t proven_sys_fs_mkdir_checked(const char *path) {
 #else
     if (mkdir(path, 0755) == 0) return PROVEN_SYS_FS_OPEN_OK;
     return path_refusal(errno);
+#endif
+}
+
+proven_sys_fs_open_result_t proven_sys_fs_mkdir_private(const char *path) {
+#if defined(_WIN32) || defined(_WIN64)
+    return proven_sys_fs_mkdir_checked(path);
+#else
+    if (mkdir(path, 0700) == 0) return PROVEN_SYS_FS_OPEN_OK;
+    return path_refusal(errno);
+#endif
+}
+
+bool proven_sys_fs_temp_dir(char *out, size_t cap, size_t *len) {
+#if defined(_WIN32) || defined(_WIN64)
+    /* GetTempPath2W (Windows 10 20348, 11) differs for services; looked up, as it may not be there. */
+    typedef DWORD (WINAPI *temp_path_fn)(DWORD, LPWSTR);
+    wchar_t w[MAX_PATH + 2];
+    const HMODULE k = GetModuleHandleW(L"kernel32.dll");
+    union { FARPROC raw; temp_path_fn fn; } two = { .raw = k ? GetProcAddress(k, "GetTempPath2W") : NULL };
+    DWORD n = two.raw ? two.fn((DWORD)(sizeof w / sizeof w[0]), w) : GetTempPathW((DWORD)(sizeof w / sizeof w[0]), w);
+    if (n == 0 || n >= sizeof w / sizeof w[0]) return false;
+    while (n > 3 && (w[n - 1] == L'\\' || w[n - 1] == L'/')) --n;
+    const int k8 = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, w, (int)n, out, (int)(cap > 0x7fffffff ? 0x7fffffff : cap), NULL, NULL);
+    if (k8 <= 0) return false;
+    *len = (size_t)k8;
+    return true;
+#else
+    const char *d = getenv("TMPDIR");
+    if (!d || d[0] != '/') d = "/tmp";
+    size_t n = strlen(d);
+    while (n > 1 && d[n - 1] == '/') --n;
+    if (n > cap) return false;
+    memcpy(out, d, n);
+    *len = n;
+    return true;
 #endif
 }
 
@@ -977,6 +1080,8 @@ proven_sys_fs_stat_result_t proven_sys_fs_stat_checked(const char *path, proven_
     } else {
         out_stat->mtime = (long long)((ull.QuadPart - 116444736000000000ULL) / 10000000ULL);
     }
+    /* 1970 is a whole second of FILETIME: the part below one is the same on both sides of it. */
+    out_stat->mtime_ns = (unsigned int)(ull.QuadPart % 10000000ULL) * 100u;
 
     out_stat->dev = (unsigned long long)info.dwVolumeSerialNumber;
     out_stat->ino = ((unsigned long long)info.nFileIndexHigh << 32) | (unsigned long long)info.nFileIndexLow;
@@ -1004,6 +1109,11 @@ proven_sys_fs_stat_result_t proven_sys_fs_stat_checked(const char *path, proven_
     out_stat->is_regular = S_ISREG(st.st_mode) != 0;
     out_stat->mode = (unsigned int)st.st_mode;
     out_stat->mtime = (long long)st.st_mtime;
+#if defined(__APPLE__)
+    out_stat->mtime_ns = (unsigned int)st.st_mtimespec.tv_nsec;
+#else
+    out_stat->mtime_ns = (unsigned int)st.st_mtim.tv_nsec;
+#endif
     out_stat->dev = (unsigned long long)st.st_dev;
     out_stat->ino = (unsigned long long)st.st_ino;
     out_stat->uid = (unsigned long long)st.st_uid;

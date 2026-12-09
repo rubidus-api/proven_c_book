@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_PLATFORM_SYS_FS_H
 #define PROVEN_PLATFORM_SYS_FS_H
 
@@ -64,6 +65,18 @@ typedef enum {
 [[nodiscard]]
 proven_sys_file_handle_t proven_sys_fs_open_checked(const char *path, int flags,
                                                     proven_sys_fs_open_result_t *out_reason);
+
+/**
+ * @brief A new file without a name in `dir`, owner-only, read and write, not inherited. OPEN_ERROR with
+ *        `*unknown` set: this system or file system does not do it, and nothing was made.
+ */
+[[nodiscard]]
+proven_sys_file_handle_t proven_sys_fs_open_nameless(const char *dir, proven_sys_fs_open_result_t *reason, bool *unknown);
+
+/** @brief A new file at `path`, exclusively, as above, removed by the time it is closed: at once on
+ *         POSIX, by the system at the close on Windows. */
+[[nodiscard]]
+proven_sys_file_handle_t proven_sys_fs_open_vanishing(const char *path, proven_sys_fs_open_result_t *reason);
 
 /** @brief Convenience wrapper over proven_sys_fs_open_checked; it cannot say why. */
 [[nodiscard]]
@@ -154,6 +167,15 @@ bool proven_sys_fs_remove(const char *path);
  */
 [[nodiscard]]
 proven_sys_fs_open_result_t proven_sys_fs_mkdir_checked(const char *path);
+
+/** @brief The same, owner-only on POSIX (0700 on the creating call); on Windows the directory's own. */
+[[nodiscard]]
+proven_sys_fs_open_result_t proven_sys_fs_mkdir_private(const char *path);
+
+/** @brief The usual place for temporary files, without a final separator unless it is the root; false
+ *         when it does not fit in `cap`. */
+[[nodiscard]]
+bool proven_sys_fs_temp_dir(char *out, size_t cap, size_t *len);
 
 /** @brief Convenience wrapper over proven_sys_fs_mkdir_checked; it cannot say why. */
 [[nodiscard]]
@@ -284,7 +306,8 @@ typedef struct {
     bool is_dir;
     bool is_regular;
     unsigned int mode;
-    long long mtime;
+    long long mtime;          /* seconds, rounded down */
+    unsigned int mtime_ns;    /* and the rest */
     unsigned long long dev;
     unsigned long long ino;
     unsigned long long uid;   /* owner id (POSIX st_uid; 0 on Windows) */

@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_TIME_H
 #define PROVEN_TIME_H
 
@@ -95,10 +96,70 @@ proven_time_t proven_time_now(void);
 proven_time_t proven_time_monotonic_now(void);
 
 /**
+ * @brief The processor time this process has used, in nanoseconds: all its threads, and what the
+ *        system did for it. -1 when the system does not say, and in a freestanding build.
+ *
+ * It stands still while the process waits. Windows counts it in steps of a timer tick, about 15 ms.
+ */
+[[nodiscard]]
+proven_time_t proven_time_process_cpu(void);
+
+/**
  * @brief Convert nanoseconds since epoch to broken-down UTC time.
  */
 [[nodiscard]]
 proven_datetime_t proven_time_breakdown(proven_time_t time_ns);
+
+/**
+ * @brief A UTC date to nanoseconds since the epoch: proven_time_breakdown's inverse (C's timegm, but
+ *        a field out of range is an error and is never carried into the next).
+ *
+ * Proleptic Gregorian. `weekday` is not read. A second of 60 is allowed at 23:59 only, a leap
+ * second, and is the second after it. What proven_time_t holds runs from
+ * 1677-09-21T00:12:43.145224192Z to 2262-04-11T23:47:16.854775807Z.
+ *
+ * @return PROVEN_ERR_INVALID_ARG for NULL or a field out of range (30 February, hour 24, 1,000 ms);
+ *         PROVEN_ERR_OVERFLOW for a date proven_time_t cannot hold. `*out` is then unchanged.
+ */
+[[nodiscard]]
+proven_err_t proven_time_from_datetime(const proven_datetime_t *utc, proven_time_t *out);
+
+/** @brief `t` + `ns`. @return PROVEN_ERR_OVERFLOW, `*out` unchanged; PROVEN_ERR_INVALID_ARG for a NULL `out`. */
+[[nodiscard]]
+proven_err_t proven_time_add(proven_time_t t, proven_time_t ns, proven_time_t *out);
+
+/** @brief `a` - `b`, the nanoseconds from `b` to `a`. @return as proven_time_add. */
+[[nodiscard]]
+proven_err_t proven_time_diff(proven_time_t a, proven_time_t b, proven_time_t *out);
+
+/** @brief Room for the longest RFC 3339 text proven_time_rfc3339_format writes, and a NUL. */
+#define PROVEN_TIME_RFC3339_SIZE ((proven_size_t)36)
+
+/**
+ * @brief Write a time as RFC 3339, `2026-11-30T09:15:00.250Z`, and a NUL.
+ *
+ * @param offset_min  Minutes east of UTC to write it in, -1439 to 1439; 0 writes `Z`.
+ * @param digits      Digits of the second's fraction, 0 to 9: cut, not rounded.
+ * @param len         Out, may be NULL: the length without the NUL.
+ * @return PROVEN_ERR_INVALID_ARG; PROVEN_ERR_OUT_OF_BOUNDS when `cap` is too small, nothing
+ *         written. PROVEN_TIME_RFC3339_SIZE is always enough.
+ */
+[[nodiscard]]
+proven_err_t proven_time_rfc3339_format(proven_time_t t, int offset_min, int digits, proven_byte_t *out, proven_size_t cap, proven_size_t *len);
+
+/**
+ * @brief Read a whole RFC 3339 text: `T` or `t`, `Z` or `z` or an offset, a fraction of any length
+ *        (past nine digits cut). A space for the `T`, no offset, and ISO 8601's other forms are
+ *        refused. 23:59:60 UTC, a leap second, reads as the second after it; 60 anywhere else is
+ *        refused.
+ *
+ * @param offset_min  Out, may be NULL: the offset written, in minutes east; `-00:00` (the local
+ *                    offset unknown) reads as 0.
+ * @return PROVEN_ERR_INVALID_FORMAT; PROVEN_ERR_OVERFLOW for a well-formed time proven_time_t cannot
+ *         hold; PROVEN_ERR_INVALID_ARG for NULL. Nothing is then written.
+ */
+[[nodiscard]]
+proven_err_t proven_time_rfc3339_parse(proven_u8str_view_t text, proven_time_t *out, int *offset_min);
 
 /**
  * @brief Get the current local time as broken-down structure.

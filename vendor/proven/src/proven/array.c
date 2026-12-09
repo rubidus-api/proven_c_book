@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #include "proven/array.h"
 #include "proven_internal_memrange.h"
 #include "../../platform/proven_sys_mem.h"

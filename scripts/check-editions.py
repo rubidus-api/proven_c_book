@@ -86,7 +86,7 @@ def main() -> int:
         for n in sorted(tr - en):
             problems.append(f"translated 목록의 {n} 장 원고가 없다")
 
-    for edition, web in (("book", "ko"), ("book-en", "en")):
+    for edition, web in (("book", "ko/book"), ("book-en", "en/book")):
         if not (ROOT / "docs" / web).exists():
             continue
         src, out, pages = float_counts(edition, web)
@@ -102,7 +102,7 @@ def main() -> int:
     #   부 구성을 읽던 정규식이 헛돌자 표지·상세 차례에서 98개 장이 통째로
     #   사라졌는데 --- 장 파일은 멀쩡했으므로 위의 검사들이 전부 통과했다.
     #   그래서 「차례에서 각 장으로 가는 길이 있는가」를 따로 묻는다.
-    for web, n_ch in (("docs/ko", len(ko)), ("docs/en", len(en))):
+    for web, n_ch in (("docs/ko/book", len(ko)), ("docs/en/book", len(en))):
         idx = ROOT / web / "index.html"
         if not idx.exists():
             continue
@@ -119,7 +119,7 @@ def main() -> int:
     #   있으므로 끊긴 링크 검사로는 안 잡힌다. 그래서 「그 쪽에 같은 id 가 있는데
     #   다른 쪽의 같은 id 로 보내는 링크」를 센다.
     xref_rx = re.compile(r'href="([a-z0-9_-]+\.html)#([^"]+)"')
-    for web in ("docs/ko", "docs/en"):
+    for web in ("docs/ko/book", "docs/en/book"):
         d = ROOT / web
         if not d.exists():
             continue
@@ -133,12 +133,12 @@ def main() -> int:
                                 f"{len(stray)}개 (예: {stray[0]})")
 
     # 영어판 HTML·원고에 숫자/장참조 뒤 프라임 소유격(′s)이나 직선 아포스트로피('s)가 남지 않게 막는다
-    en_html_dir = ROOT / "docs" / "en"
+    en_html_dir = ROOT / "docs" / "en" / "book"
     if en_html_dir.exists():
         for hp in sorted(en_html_dir.glob("*.html")):
             c = hp.read_text(encoding="utf-8").count("\u2032s")
             if c:
-                problems.append(f"docs/en/{hp.name}: 프라임 소유격(′s) {c}곳 발견")
+                problems.append(f"docs/en/book/{hp.name}: 프라임 소유격(′s) {c}곳 발견")
     straight_rx = re.compile(r"(?:\d\*?|#ch(?:ref|refs|range)\([^)]*\)|\*[^*\n]*\d\*)'s\b")
     code_split_rx = re.compile(r"(```.*?```|`[^`\n]*`)", re.S)
     for p in sorted((ROOT / "book-en").rglob("*.typ")):

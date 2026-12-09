@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 #ifndef PROVEN_BUFFER_H
 #define PROVEN_BUFFER_H
 
