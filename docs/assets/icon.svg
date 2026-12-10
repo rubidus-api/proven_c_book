@@ -1,23 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
 <rect width="256" height="256" fill="#9b1b30"/>
-<g transform="translate(0 -3.0)">
-<path d="M121,204 L121,236 L128,229 L135,236 L135,204 Z" fill="#e4a3ae"/>
-<path d="M169.7,57.7 A58,58 0 1 0 169.7,138.3" fill="none" stroke="#ffffff" stroke-width="27" stroke-linecap="round"/>
-<g transform="translate(128 0) scale(0.86 1) translate(-128 0)">
-<path d="M128,183 C102,161 52,159 18,175 C21,191 23,203 26,215 C56,201 100,205 128,221 Z" fill="#c96478" stroke="#c96478" stroke-width="7" stroke-linejoin="round"/>
-<path d="M128,183 C154,161 204,159 238,175 C235,191 233,203 230,215 C200,201 156,205 128,221 Z" fill="#c96478" stroke="#c96478" stroke-width="7" stroke-linejoin="round"/>
-<path d="M128,177.6 C102,155.6 54.8,153.6 20.799999999999997,169.6 C23.799999999999997,185.6 25.799999999999997,197.6 28.799999999999997,209.6 C58.8,195.6 100,199.6 128,215.6 Z" fill="#ecd8b2" stroke="#e4a3ae" stroke-width="3" stroke-linejoin="round"/>
-<path d="M128,177.6 C154,155.6 201.2,153.6 235.2,169.6 C232.2,185.6 230.2,197.6 227.2,209.6 C197.2,195.6 156,199.6 128,215.6 Z" fill="#ecd8b2" stroke="#e4a3ae" stroke-width="3" stroke-linejoin="round"/>
-<path d="M128,172.4 C102,150.4 57.2,148.4 23.200000000000003,164.4 C26.200000000000003,180.4 28.200000000000003,192.4 31.200000000000003,204.4 C61.2,190.4 100,194.4 128,210.4 Z" fill="#ecd8b2" stroke="#e4a3ae" stroke-width="3" stroke-linejoin="round"/>
-<path d="M128,172.4 C154,150.4 198.8,148.4 232.8,164.4 C229.8,180.4 227.8,192.4 224.8,204.4 C194.8,190.4 156,194.4 128,210.4 Z" fill="#ecd8b2" stroke="#e4a3ae" stroke-width="3" stroke-linejoin="round"/>
-<path d="M128,167.2 C102,145.2 59.599999999999994,143.2 25.599999999999994,159.2 C28.599999999999994,175.2 30.599999999999994,187.2 33.599999999999994,199.2 C63.599999999999994,185.2 100,189.2 128,205.2 Z" fill="#ecd8b2" stroke="#e4a3ae" stroke-width="3" stroke-linejoin="round"/>
-<path d="M128,167.2 C154,145.2 196.4,143.2 230.4,159.2 C227.4,175.2 225.4,187.2 222.4,199.2 C192.4,185.2 156,189.2 128,205.2 Z" fill="#ecd8b2" stroke="#e4a3ae" stroke-width="3" stroke-linejoin="round"/>
-<path d="M128,162.0 C102,140.0 62.0,138.0 28.0,154.0 C31.0,170.0 33.0,182.0 36.0,194.0 C66.0,180.0 100,184.0 128,200.0 Z" fill="#e4a3ae" stroke="#ecd8b2" stroke-width="6" stroke-linejoin="round"/>
-<path d="M128,162.0 C154,140.0 194.0,138.0 228.0,154.0 C225.0,170.0 223.0,182.0 220.0,194.0 C190.0,180.0 156,184.0 128,200.0 Z" fill="#e4a3ae" stroke="#ecd8b2" stroke-width="6" stroke-linejoin="round"/>
-<path d="M114,175 C92,159 66,159 48,167" fill="none" stroke="#ecd8b2" stroke-width="4.2" stroke-linecap="round"/>
-<path d="M114,165 C92,150 66,150 48,157" fill="none" stroke="#ecd8b2" stroke-width="4.2" stroke-linecap="round"/>
-<path d="M142,175 C164,159 190,159 208,167" fill="none" stroke="#ecd8b2" stroke-width="4.2" stroke-linecap="round"/>
-<path d="M142,165 C164,150 190,150 208,157" fill="none" stroke="#ecd8b2" stroke-width="4.2" stroke-linecap="round"/>
-<path d="M128,162 L128,202" stroke="#ecd8b2" stroke-width="6" stroke-linecap="round"/>
-</g>
+<g transform="translate(0.0 -4.5) rotate(-14 128 128)">
+<path d="M130.9,186.0 l0,48 l7,-7 l7,7 l0,-48 Z" fill="#e4a3ae"/>
+<rect x="81.0" y="64.0" width="116" height="150" rx="10" fill="#c96478"/>
+<rect x="76.6" y="59.6" width="113" height="147" rx="8" fill="#ecd8b2"/>
+<path d="M178.8,64.8 L178.8,188.8 Q178.8,195.8 167.8,195.8 L81.8,195.8" fill="none" stroke="#c96478" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M183.2,69.2 L183.2,193.2 Q183.2,200.2 172.2,200.2 L86.2,200.2" fill="none" stroke="#c96478" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M187.6,73.6 L187.6,197.6 Q187.6,204.6 176.6,204.6 L90.6,204.6" fill="none" stroke="#c96478" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="59.0" y="42.0" width="116" height="150" rx="10" fill="#ffffff"/>
+<path d="M74.0,48.0 L74.0,186.0" stroke="#ecd8b2" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M143.2,94.0 A32,32 0 1 0 143.2,140.0" fill="none" stroke="#9b1b30" stroke-width="19" stroke-linecap="round"/>
 </g></svg>
