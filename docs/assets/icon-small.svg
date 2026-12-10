@@ -1,7 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
 <rect width="256" height="256" fill="#9b1b30"/>
+<g transform="translate(0 14.5)">
 <path d="M172.6,48.9 A62,62 0 1 0 172.6,135.1" fill="none" stroke="#ffffff" stroke-width="40" stroke-linecap="round"/>
-<path d="M128,168 C102,146 62,144 28,160 C31,176 33,188 36,200 C66,186 100,190 128,206 Z" fill="#ecd8b2" stroke="#ecd8b2" stroke-width="12" stroke-linejoin="round"/>
-<path d="M128,168 C154,146 194,144 228,160 C225,176 223,188 220,200 C190,186 156,190 128,206 Z" fill="#ecd8b2" stroke="#ecd8b2" stroke-width="12" stroke-linejoin="round"/>
-<path d="M128,176 L128,210" stroke="#9b1b30" stroke-width="9" stroke-linecap="butt"/>
-</svg>
+<g transform="translate(128 0) scale(0.92 1) translate(-128 0)">
+<path d="M128,174 C102,152 56,150 22,166 C25,182 27,194 30,206 C60,192 100,196 128,212 Z" fill="#c96478" stroke="#c96478" stroke-width="10" stroke-linejoin="round"/>
+<path d="M128,174 C154,152 200,150 234,166 C231,182 229,194 226,206 C196,192 156,196 128,212 Z" fill="#c96478" stroke="#c96478" stroke-width="10" stroke-linejoin="round"/>
+<path d="M128,162.0 C102,140.0 62.0,138.0 28.0,154.0 C31.0,170.0 33.0,182.0 36.0,194.0 C66.0,180.0 100,184.0 128,200.0 Z" fill="#ecd8b2" stroke="#ecd8b2" stroke-width="12" stroke-linejoin="round"/>
+<path d="M128,162.0 C154,140.0 194.0,138.0 228.0,154.0 C225.0,170.0 223.0,182.0 220.0,194.0 C190.0,180.0 156,184.0 128,200.0 Z" fill="#ecd8b2" stroke="#ecd8b2" stroke-width="12" stroke-linejoin="round"/>
+<path d="M128,170 L128,204" stroke="#9b1b30" stroke-width="9" stroke-linecap="butt"/>
+</g>
+</g></svg>
