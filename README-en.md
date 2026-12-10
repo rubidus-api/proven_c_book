@@ -1,6 +1,8 @@
-[한국어](README.md) | **English** — **Proven C Book v0.112.0** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-en.pdf) · [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-ko.pdf) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-en-html.zip) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-ko-html.zip) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/)
+[한국어](README.md) | **English** — **Proven C Book v0.112.1** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-en.pdf) · [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-ko.pdf) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-en-html.zip) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-ko-html.zip) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/)
 
 # Proven C Book — An Introduction to Modern C with the Proven C Library
+
+<img src="docs/assets/icon.svg" alt="" width="112" align="right">
 
 **Learn how C works, then use that understanding to design C programs.**
 For a first-time programmer, the book builds a foundation in the machine and the
@@ -15,9 +17,9 @@ foundation to memory management, error handling, libraries and project structure
 > [proven C library](https://github.com/rubidus-api/proven_c_lib) and comparative
 > examples to show **how those rules inform program design**.
 
-- **Current edition**: v0.112.0 — **draft**
-- **Download the PDF** — [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-en.pdf) · [Korean PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-ko.pdf) (GitHub release)
-- **HTML edition (zip)** — [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-en-html.zip) · [Korean](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-ko-html.zip) (web edition, fonts, licences; unzip and open `en/book/index.html` or `ko/book/index.html`)
+- **Current edition**: v0.112.1 — **draft**
+- **Download the PDF** — [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-en.pdf) · [Korean PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-ko.pdf) (GitHub release)
+- **HTML edition (zip)** — [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-en-html.zip) · [Korean](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-ko-html.zip) (web edition, fonts, licences; unzip and open `en/book/index.html` or `ko/book/index.html`)
 - **Read on the web** — [English](https://rubidus-api.github.io/proven_c_book/en/) · [한국어](https://rubidus-api.github.io/proven_c_book/ko/)
 - **Style specimen** — every device the book uses, gathered in one place, with each
   element labelled by its own name (CSS selector on the web, function name in the
@@ -26,6 +28,16 @@ foundation to memory management, error handling, libraries and project structure
   [PDF](https://rubidus-api.github.io/proven_c_book/ko/book/style-specimen.pdf)
 - 15 parts, 121 chapters, appendices A–Q and an index — 1,587 pages in English, 1,479 in Korean
 - The change log lives in [CHANGELOG.md](CHANGELOG.md).
+
+## Why this book
+
+C, and the computers it runs on, have changed a great deal over the past decades. After C99 the standard went through C11, C17 and C23, gaining tools such as `bool`, `nullptr` and overflow-checked arithmetic in `<stdckdint.h>`; machines gained multi-level caches and multiple cores, and the demand for safety grew. Yet a good number of books still teach C99 or earlier standards and conventions. A textbook built on the current standard and today's machines seemed worth writing.
+
+The step after the introduction is hard too. There are many introductions to C, but finishing one leaves the reader with no clear next step. The fields where C is used most (operating systems, databases, cryptographic and compression algorithms, embedded systems) demand long experience and deep knowledge, and an introductory book alone does not get a reader through the door. Even the small GUI or web program a reader might want to try next is hard in C. The standard library has no windows and no networking, so outside libraries must be learned first; and because the language has almost no safety checks, the same string, memory and error-handling code is written by hand again and again. On the web, where input cannot be trusted, a small mistake in that code becomes a security hole. Some readers move to another language at this point; some give up programming altogether.
+
+The Proven C Book is a C textbook for readers learning C for the first time and for readers who have finished an introductory book. It takes the current standard, C23 (ISO/IEC 9899:2024), as its default, builds a solid foundation, and carries on to writing real programs and organizing projects: building one small tool in plain C from start to finish, solving the same problem with three designs and comparing them, and splitting a program into files and testing it. It is not a field-specific guide to finishing a GUI or web application; it lays the foundation such programs stand on: memory management, error handling, building and testing.
+
+One aim runs through the whole book: to give readers the footing to use C more safely, to state their intent clearly in code, and to draw the line between safety and performance for themselves. The proven C library, introduced in the later part of the book (Part 14), starts from the same aim. It carries conventions that recent systems languages have established into C23: errors returned as values, allocators passed as arguments, and functions that skip a check marked with `_unchecked` in their names. That shared aim is why the two appear in one book. The conventions apply equally to code that does not use proven.
 
 ## Beyond the first C textbook
 
@@ -70,10 +82,6 @@ conditions of a rule and what changes when those conditions are broken.
 fifteen chapters of background before the first program. Readers who prefer to see
 code first can start with Hello world and return to earlier chapters for unfamiliar
 concepts.
-
-It is not a project course for building a complete game, GUI application or server.
-It covers the foundations those projects need in memory management, error handling,
-builds and tests; domain-specific tools and experience building programs come next.
 
 ## Design habits illustrated with proven
 

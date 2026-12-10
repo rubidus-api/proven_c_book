@@ -1,6 +1,8 @@
-**한국어** | [English](README-en.md) — **Proven C Book v0.112.0** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-ko.pdf) · [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-en.pdf) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-ko-html.zip) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-en-html.zip) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/)
+**한국어** | [English](README-en.md) — **Proven C Book v0.112.1** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-ko.pdf) · [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-en.pdf) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-ko-html.zip) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-en-html.zip) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/)
 
 # Proven C Book — 프로븐 C 라이브러리와 함께하는 현대적 C 입문
+
+<img src="docs/assets/icon.svg" alt="" width="112" align="right">
 
 **C의 원리를 배우고, C로 프로그램을 설계하는 데까지 이어지는 책이다.**
 처음 배우는 독자에게는 기계와 언어의 바탕을, 입문서를 마친 독자에게는
@@ -13,9 +15,9 @@
 > 기계의 표현과 C의 규칙을 연결하고, [proven](https://github.com/rubidus-api/proven_c_lib)
 > C 라이브러리와 비교 예제로 **그 규칙을 프로그램 설계에 옮기는 과정**을 보여 준다.
 
-- **현재 판**: v0.112.0 — **초안(draft)**
-- **PDF 바로 받기** — [한국어 PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-ko.pdf) · [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-en.pdf) (GitHub 릴리스)
-- **HTML판 묶음(zip)** — [한국어](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-ko-html.zip) · [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.0/proven_c_book-v0.112.0-en-html.zip) (웹판 · 글꼴 · 라이선스. 풀어서 `ko/book/index.html` · `en/book/index.html` 을 연다)
+- **현재 판**: v0.112.1 — **초안(draft)**
+- **PDF 바로 받기** — [한국어 PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-ko.pdf) · [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-en.pdf) (GitHub 릴리스)
+- **HTML판 묶음(zip)** — [한국어](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-ko-html.zip) · [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.1/proven_c_book-v0.112.1-en-html.zip) (웹판 · 글꼴 · 라이선스. 풀어서 `ko/book/index.html` · `en/book/index.html` 을 연다)
 - **웹으로 읽기** — [한국어](https://rubidus-api.github.io/proven_c_book/ko/) · [English](https://rubidus-api.github.io/proven_c_book/en/)
 - **서식 예시(style specimen)** — 책에 쓰이는 모든 장치를 한자리에 모아 둔 견본이다.
   각 요소 옆에 그 이름(웹은 CSS 선택자, 텍스트 판은 함수 이름)이 붙어 있다.
@@ -24,6 +26,16 @@
   [PDF](https://rubidus-api.github.io/proven_c_book/ko/book/style-specimen.pdf)
 - 15부 121장 + 부록 A~Q + 찾아보기 — 한국어판 1,479쪽, 영어판 1,587쪽
 - 갱신 내역은 [CHANGELOG.md](CHANGELOG.md)에 있다.
+
+## 이 책을 쓴 까닭
+
+C 언어와 C가 도는 컴퓨팅 환경은 지난 수십 년 동안 크게 바뀌었다. 표준은 C99 뒤로 C11, C17, C23을 거치며 `bool`과 `nullptr`, 넘침을 검사하는 `<stdckdint.h>` 같은 도구를 갖추었고, 기계에는 여러 층의 캐시와 여러 코어가 들어섰으며, 안전에 대한 요구도 커졌다. 그런데 지금도 C99나 그 이전의 표준과 관습을 바탕으로 쓰인 책이 적지 않다. 바뀐 표준과 환경을 바탕으로 C를 가르치는 교과서가 필요하다고 보았다.
+
+입문 다음 단계도 어렵다. C 입문서는 많지만, 다 읽고 나서 어디로 나아갈지는 막막하다. C가 주로 쓰이는 운영체제, 데이터베이스, 암호와 압축 알고리즘, 임베디드는 오랜 경험과 깊은 지식을 요구하는 분야라서 입문서만으로는 그 문턱을 넘기 어렵다. 입문서를 뗀 독자가 해 볼 만한 작은 GUI 프로그램이나 웹 프로그램도 C로는 쉽지 않다. 표준 라이브러리에 화면과 네트워크가 없어 외부 라이브러리를 따로 익혀야 하고, 언어에 안전장치가 거의 없어 문자열과 메모리와 오류를 손으로 다루는 코드가 같은 모양으로 되풀이된다. 입력을 믿을 수 없는 웹에서는 그 코드의 작은 실수가 곧 보안 구멍이 된다. 이 벽 앞에서 다른 언어로 옮겨 가거나 프로그래밍을 그만두는 사람도 있다.
+
+Proven C Book은 C를 처음 배우는 독자부터 입문서를 마친 독자까지를 위한 C 교과서다. 현행 표준인 C23(ISO/IEC 9899:2024)을 기본으로 삼아 기초를 단단히 세우고, 그 위에서 실제 프로그램을 짓고 프로젝트를 꾸리는 데까지 이어 간다. 순수 C로 작은 도구 하나를 끝까지 지어 보고, 같은 문제를 세 가지 설계로 풀어 견주고, 파일을 나누고 시험하는 법을 다룬다. GUI나 웹 프로그램을 완성하는 분야별 제작 교재는 아니지만, 그런 프로그램이 딛고 설 메모리 관리, 오류 처리, 빌드와 시험의 바탕을 다진다.
+
+이 책이 처음부터 끝까지 겨누는 목표는 하나다. C를 더 안전하게 쓰고, 의도한 바를 코드에 분명하게 드러내고, 안전과 성능 사이의 선을 스스로 그을 수 있는 바탕을 독자에게 주는 것이다. 책의 뒷부분(제14부)에서 소개하는 proven C 라이브러리도 같은 목표에서 출발했다. 오류를 값으로 돌려주고, 할당기를 인자로 받고, 검사를 생략하는 함수에는 이름에 `_unchecked`를 붙이는 것처럼, 최근 시스템 프로그래밍 언어들이 자리 잡게 한 관습을 C23으로 옮겨 본 라이브러리다. 그래서 둘을 한 책에서 함께 다룬다. 이 관습은 proven을 쓰지 않는 코드에도 그대로 쓸 수 있다.
 
 ## 입문 다음의 질문까지
 
@@ -62,10 +74,6 @@ C++는 목적과 도구에 따라 선택하는 다른 언어이며, C 학습의 
 **부마다 연습문제가 있고, 책 끝에 해답이 있다.** 처음부터 읽는다면 첫 프로그램 앞에
 열다섯 장의 배경 설명이 있다. 코드부터 보고 싶다면 헬로 월드를 먼저 살펴보고,
 낯선 개념은 앞 장으로 돌아가 읽어도 좋다.
-
-게임·GUI·서버를 완성하는 분야별 제작 교재는 아니다. 그런 프로그램에 필요한
-메모리 관리와 오류 처리, 빌드·시험의 기반을 다루며, 분야별 도구와 직접 만드는 경험은
-그다음에 더해야 한다.
 
 ## proven으로 배우는 설계 습관
 
