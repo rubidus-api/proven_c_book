@@ -1,0 +1,451 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1420" viewBox="0 0 1240 1420" font-family="Noto Sans CJK KR, Noto Sans, sans-serif">
+<rect width="1240" height="1420" fill="#ffffff"/>
+<text x="20" y="34" font-size="20" font-weight="bold" fill="#111">책의 구조 --- 15부 121장, 그리고 그 사이의 의존</text>
+<text x="20" y="58" font-size="12" fill="#555">칸 하나가 장 하나(번호 · 제목 · 절의 수). 짙은 칸은 다른 장이 가장 많이 기대는 기둥 12장. 왼쪽 호는 뒤 부의 장이 앞 부의 장에 기대는 선언의 수(3건 이상, 굵을수록 많고 6건 이상은 수를 적었다).</text>
+<path d="M 188 183.0 C 146.4 183.0, 146.4 295.0, 188 295.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 295.0 C 164.2 295.0, 164.2 341.0, 188 341.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 183.0 C 110.9 183.0, 110.9 407.0, 188 407.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 183.0 C 75.3 183.0, 75.3 559.0, 188 559.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 407.0 C 128.7 407.0, 128.7 625.0, 188 625.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 183.0 C 57.6 183.0, 57.6 625.0, 188 625.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 295.0 C 75.3 295.0, 75.3 731.0, 188 731.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 249.0 C 57.6 249.0, 57.6 731.0, 188 731.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 493.0 C 128.7 493.0, 128.7 731.0, 188 731.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 625.0 C 146.4 625.0, 146.4 837.0, 188 837.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 559.0 C 128.7 559.0, 128.7 837.0, 188 837.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 407.0 C 75.3 407.0, 75.3 983.0, 188 983.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 731.0 C 146.4 731.0, 146.4 983.0, 188 983.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 625.0 C 110.9 625.0, 110.9 1129.0, 188 1129.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 249.0 C 22.0 249.0, 22.0 1321.0, 188 1321.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 341.0 C 164.2 341.0, 164.2 407.0, 188 407.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.8"><title>4</title></path>
+<path d="M 188 183.0 C 93.1 183.0, 93.1 493.0, 188 493.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.8"><title>4</title></path>
+<path d="M 188 493.0 C 146.4 493.0, 146.4 625.0, 188 625.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.8"><title>4</title></path>
+<path d="M 188 341.0 C 93.1 341.0, 93.1 731.0, 188 731.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.8"><title>4</title></path>
+<path d="M 188 493.0 C 75.3 493.0, 75.3 1129.0, 188 1129.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.8"><title>4</title></path>
+<path d="M 188 625.0 C 75.3 625.0, 75.3 1321.0, 188 1321.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.8"><title>4</title></path>
+<path d="M 188 117.0 C 75.3 117.0, 75.3 493.0, 188 493.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="4.5"><title>5</title></path>
+<path d="M 188 625.0 C 128.7 625.0, 128.7 983.0, 188 983.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="4.5"><title>5</title></path>
+<path d="M 188 731.0 C 164.2 731.0, 164.2 837.0, 188 837.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="5.2"><title>6</title></path>
+<text x="166.7" y="788.0" font-size="10" fill="#2f5d8a" text-anchor="end">6</text>
+<path d="M 188 493.0 C 57.6 493.0, 57.6 1235.0, 188 1235.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="5.2"><title>6</title></path>
+<text x="86.7" y="868.0" font-size="10" fill="#2f5d8a" text-anchor="end">6</text>
+<path d="M 188 983.0 C 164.2 983.0, 164.2 1129.0, 188 1129.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="5.9"><title>7</title></path>
+<text x="166.7" y="1060.0" font-size="10" fill="#2f5d8a" text-anchor="end">7</text>
+<path d="M 188 983.0 C 146.4 983.0, 146.4 1235.0, 188 1235.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="5.9"><title>7</title></path>
+<text x="153.3" y="1113.0" font-size="10" fill="#2f5d8a" text-anchor="end">7</text>
+<path d="M 188 117.0 C 164.2 117.0, 164.2 183.0, 188 183.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="6.6"><title>8</title></path>
+<text x="166.7" y="154.0" font-size="10" fill="#2f5d8a" text-anchor="end">8</text>
+<path d="M 188 183.0 C 22.0 183.0, 22.0 983.0, 188 983.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="6.6"><title>8</title></path>
+<text x="60.0" y="587.0" font-size="10" fill="#2f5d8a" text-anchor="end">8</text>
+<path d="M 188 493.0 C 93.1 493.0, 93.1 983.0, 188 983.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="8.0"><title>10</title></path>
+<text x="113.3" y="742.0" font-size="10" fill="#2f5d8a" text-anchor="end">10</text>
+<rect x="190" y="100" width="1040" height="34" rx="6" fill="#f4f6f9"/>
+<text x="200" y="115" font-size="12" font-weight="bold" fill="#222">제1부</text>
+<text x="200" y="130" font-size="11" fill="#444">바탕: 기계와 기억</text>
+<rect x="360.0" y="100" width="101.4" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="115" font-size="12" fill="#222"><tspan font-weight="bold">1</tspan> 배경설명</text>
+<text x="366.0" y="129" font-size="10" fill="#777">5 절</text>
+<rect x="467.4" y="100" width="150.9" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="473.4" y="115" font-size="12" fill="#ffffff"><tspan font-weight="bold">2</tspan> 단순한 기계 모델</text>
+<text x="473.4" y="129" font-size="10" fill="#d8e4f0">3 절</text>
+<rect x="624.3" y="100" width="120.2" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="630.3" y="115" font-size="12" fill="#ffffff"><tspan font-weight="bold">3</tspan> 워드와 주소</text>
+<text x="630.3" y="129" font-size="10" fill="#d8e4f0">5 절</text>
+<rect x="750.5" y="100" width="150.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="756.5" y="115" font-size="12" fill="#222"><tspan font-weight="bold">4</tspan> 주소의 특수 지식</text>
+<text x="756.5" y="129" font-size="10" fill="#777">4 절</text>
+<rect x="907.4" y="100" width="132.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="913.4" y="115" font-size="12" fill="#222"><tspan font-weight="bold">5</tspan> 기억의 구역들</text>
+<text x="913.4" y="129" font-size="10" fill="#777">5 절</text>
+<rect x="190" y="146" width="1040" height="74" rx="6" fill="#eef1f5"/>
+<text x="200" y="161" font-size="12" font-weight="bold" fill="#222">제2부</text>
+<text x="200" y="176" font-size="11" fill="#444">기계의 진짜 모습: 표현과…</text>
+<rect x="360.0" y="146" width="120.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="161" font-size="12" fill="#222"><tspan font-weight="bold">6</tspan> 정수의 표현</text>
+<text x="366.0" y="175" font-size="10" fill="#777">6 절</text>
+<rect x="486.2" y="146" width="108.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="492.2" y="161" font-size="12" fill="#222"><tspan font-weight="bold">7</tspan> 수의 표현</text>
+<text x="492.2" y="175" font-size="10" fill="#777">6 절</text>
+<rect x="600.3" y="146" width="132.2" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="606.3" y="161" font-size="12" fill="#ffffff"><tspan font-weight="bold">8</tspan> 문자와 텍스트</text>
+<text x="606.3" y="175" font-size="10" fill="#d8e4f0">8 절</text>
+<rect x="738.5" y="146" width="132.2" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="744.5" y="161" font-size="12" fill="#ffffff"><tspan font-weight="bold">9</tspan> 스트림의 기원</text>
+<text x="744.5" y="175" font-size="10" fill="#d8e4f0">6 절</text>
+<rect x="876.6" y="146" width="174.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="882.6" y="161" font-size="12" fill="#222"><tspan font-weight="bold">10</tspan> 프로그램과 프로세스</text>
+<text x="882.6" y="175" font-size="10" fill="#777">4 절</text>
+<rect x="360.0" y="186" width="186.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="201" font-size="12" fill="#222"><tspan font-weight="bold">11</tspan> 멀티태스킹과 인터럽트</text>
+<text x="366.0" y="215" font-size="10" fill="#777">10 절</text>
+<rect x="552.9" y="186" width="126.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="558.9" y="201" font-size="12" fill="#222"><tspan font-weight="bold">12</tspan> 기억의 분화</text>
+<text x="558.9" y="215" font-size="10" fill="#777">7 절</text>
+<rect x="685.8" y="186" width="150.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="691.8" y="201" font-size="12" fill="#222"><tspan font-weight="bold">13</tspan> 속도의 기계장치</text>
+<text x="691.8" y="215" font-size="10" fill="#777">7 절</text>
+<rect x="842.6" y="186" width="150.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="848.6" y="201" font-size="12" fill="#222"><tspan font-weight="bold">14</tspan> 컴파일러 최적화</text>
+<text x="848.6" y="215" font-size="10" fill="#777">5 절</text>
+<rect x="999.5" y="186" width="219.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="1005.5" y="201" font-size="12" fill="#222"><tspan font-weight="bold">15</tspan> 그래서 C는 추상적인 언어다</text>
+<text x="1005.5" y="215" font-size="10" fill="#777">4 절</text>
+<rect x="190" y="232" width="1040" height="34" rx="6" fill="#f4f6f9"/>
+<text x="200" y="247" font-size="12" font-weight="bold" fill="#222">제3부</text>
+<text x="200" y="262" font-size="11" fill="#444">첫 프로그램</text>
+<rect x="360.0" y="232" width="114.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="247" font-size="12" fill="#222"><tspan font-weight="bold">16</tspan> 헬로 월드</text>
+<text x="366.0" y="261" font-size="10" fill="#777">6 절</text>
+<rect x="480.9" y="232" width="230.0" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="486.9" y="247" font-size="12" fill="#ffffff"><tspan font-weight="bold">17</tspan> 일반적인 컴파일 과정(compilati…</text>
+<text x="486.9" y="261" font-size="10" fill="#d8e4f0">6 절</text>
+<rect x="716.9" y="232" width="138.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="722.9" y="247" font-size="12" fill="#222"><tspan font-weight="bold">18</tspan> 개발환경 구축</text>
+<text x="722.9" y="261" font-size="10" fill="#777">11 절</text>
+<rect x="861.8" y="232" width="150.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="867.8" y="247" font-size="12" fill="#222"><tspan font-weight="bold">19</tspan> 컴파일러의 지형</text>
+<text x="867.8" y="261" font-size="10" fill="#777">6 절</text>
+<rect x="190" y="278" width="1040" height="34" rx="6" fill="#eef1f5"/>
+<text x="200" y="293" font-size="12" font-weight="bold" fill="#222">제4부</text>
+<text x="200" y="308" font-size="11" fill="#444">최소한의 도구 상자</text>
+<rect x="360.0" y="278" width="150.9" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="366.0" y="293" font-size="12" fill="#ffffff"><tspan font-weight="bold">20</tspan> 프로그램의 구조</text>
+<text x="366.0" y="307" font-size="10" fill="#d8e4f0">5 절</text>
+<rect x="516.9" y="278" width="126.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="522.9" y="293" font-size="12" fill="#222"><tspan font-weight="bold">21</tspan> 수식과 상수</text>
+<text x="522.9" y="307" font-size="10" fill="#777">13 절</text>
+<rect x="649.8" y="278" width="114.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="655.8" y="293" font-size="12" fill="#222"><tspan font-weight="bold">22</tspan> 함수 사용</text>
+<text x="655.8" y="307" font-size="10" fill="#777">3 절</text>
+<rect x="770.6" y="278" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="776.6" y="293" font-size="12" fill="#222"><tspan font-weight="bold">23</tspan> 출력</text>
+<text x="776.6" y="307" font-size="10" fill="#777">7 절</text>
+<rect x="190" y="324" width="1040" height="34" rx="6" fill="#f4f6f9"/>
+<text x="200" y="339" font-size="12" font-weight="bold" fill="#222">제5부</text>
+<text x="200" y="354" font-size="11" fill="#444">선언: 이름을 만드는 법</text>
+<rect x="360.0" y="324" width="114.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="339" font-size="12" fill="#222"><tspan font-weight="bold">24</tspan> 변수 선언</text>
+<text x="366.0" y="353" font-size="10" fill="#777">4 절</text>
+<rect x="480.9" y="324" width="157.6" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="486.9" y="339" font-size="12" fill="#ffffff"><tspan font-weight="bold">25</tspan> 함수 선언과 정의</text>
+<text x="486.9" y="353" font-size="10" fill="#d8e4f0">6 절</text>
+<rect x="644.5" y="324" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="650.5" y="339" font-size="12" fill="#222"><tspan font-weight="bold">26</tspan> 입력</text>
+<text x="650.5" y="353" font-size="10" fill="#777">6 절</text>
+<rect x="190" y="370" width="1040" height="74" rx="6" fill="#eef1f5"/>
+<text x="200" y="385" font-size="12" font-weight="bold" fill="#222">제6부</text>
+<text x="200" y="400" font-size="11" fill="#444">값과 제어</text>
+<rect x="360.0" y="370" width="126.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="385" font-size="12" fill="#222"><tspan font-weight="bold">27</tspan> 타입의 갈래</text>
+<text x="366.0" y="399" font-size="10" fill="#777">8 절</text>
+<rect x="492.9" y="370" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="498.9" y="385" font-size="12" fill="#222"><tspan font-weight="bold">28</tspan> 정수</text>
+<text x="498.9" y="399" font-size="10" fill="#777">5 절</text>
+<rect x="590.9" y="370" width="126.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="596.9" y="385" font-size="12" fill="#222"><tspan font-weight="bold">29</tspan> 정수의 연산</text>
+<text x="596.9" y="399" font-size="10" fill="#777">4 절</text>
+<rect x="723.8" y="370" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="729.8" y="385" font-size="12" fill="#222"><tspan font-weight="bold">30</tspan> 암묵적 변환(implicit conversi…</text>
+<text x="729.8" y="399" font-size="10" fill="#777">3 절</text>
+<rect x="959.8" y="370" width="138.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="965.8" y="385" font-size="12" fill="#222"><tspan font-weight="bold">31</tspan> 불리언과 비교</text>
+<text x="965.8" y="399" font-size="10" fill="#777">3 절</text>
+<rect x="1104.6" y="370" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="1110.6" y="385" font-size="12" fill="#222"><tspan font-weight="bold">32</tspan> 결정</text>
+<text x="1110.6" y="399" font-size="10" fill="#777">3 절</text>
+<rect x="360.0" y="410" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="425" font-size="12" fill="#222"><tspan font-weight="bold">33</tspan> 반복</text>
+<text x="366.0" y="439" font-size="10" fill="#777">8 절</text>
+<rect x="458.0" y="410" width="126.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="464.0" y="425" font-size="12" fill="#222"><tspan font-weight="bold">34</tspan> 함수의 의미</text>
+<text x="464.0" y="439" font-size="10" fill="#777">6 절</text>
+<rect x="590.9" y="410" width="150.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="596.9" y="425" font-size="12" fill="#222"><tspan font-weight="bold">35</tspan> 대입과 부수효과</text>
+<text x="596.9" y="439" font-size="10" fill="#777">6 절</text>
+<rect x="190" y="456" width="1040" height="74" rx="6" fill="#f4f6f9"/>
+<text x="200" y="471" font-size="12" font-weight="bold" fill="#222">제7부</text>
+<text x="200" y="486" font-size="11" fill="#444">기억</text>
+<rect x="360.0" y="456" width="171.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="471" font-size="12" fill="#222"><tspan font-weight="bold">36</tspan> 객체, 주소, 포인터</text>
+<text x="366.0" y="485" font-size="10" fill="#777">6 절</text>
+<rect x="537.0" y="456" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="543.0" y="471" font-size="12" fill="#222"><tspan font-weight="bold">37</tspan> 널</text>
+<text x="543.0" y="485" font-size="10" fill="#777">4 절</text>
+<rect x="635.0" y="456" width="138.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="641.0" y="471" font-size="12" fill="#222"><tspan font-weight="bold">38</tspan> 포인터의 규칙</text>
+<text x="641.0" y="485" font-size="10" fill="#777">2 절</text>
+<rect x="779.9" y="456" width="92.0" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="785.9" y="471" font-size="12" fill="#ffffff"><tspan font-weight="bold">39</tspan> 배열</text>
+<text x="785.9" y="485" font-size="10" fill="#d8e4f0">14 절</text>
+<rect x="877.9" y="456" width="126.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="883.9" y="471" font-size="12" fill="#222"><tspan font-weight="bold">40</tspan> 다차원 배열</text>
+<text x="883.9" y="485" font-size="10" fill="#777">8 절</text>
+<rect x="1010.8" y="456" width="138.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="1016.8" y="471" font-size="12" fill="#222"><tspan font-weight="bold">41</tspan> 배열과 포인터</text>
+<text x="1016.8" y="485" font-size="10" fill="#777">12 절</text>
+<rect x="360.0" y="496" width="126.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="511" font-size="12" fill="#222"><tspan font-weight="bold">42</tspan> 반복의 기법</text>
+<text x="366.0" y="525" font-size="10" fill="#777">5 절</text>
+<rect x="492.9" y="496" width="96.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="498.9" y="511" font-size="12" fill="#222"><tspan font-weight="bold">43</tspan> 문자열</text>
+<text x="498.9" y="525" font-size="10" fill="#777">6 절</text>
+<rect x="595.0" y="496" width="126.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="601.0" y="511" font-size="12" fill="#222"><tspan font-weight="bold">44</tspan> 안전한 입력</text>
+<text x="601.0" y="525" font-size="10" fill="#777">4 절</text>
+<rect x="727.9" y="496" width="157.6" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="733.9" y="511" font-size="12" fill="#ffffff"><tspan font-weight="bold">45</tspan> 수명과 저장 기간</text>
+<text x="733.9" y="525" font-size="10" fill="#d8e4f0">4 절</text>
+<rect x="891.5" y="496" width="126.9" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="897.5" y="511" font-size="12" fill="#ffffff"><tspan font-weight="bold">46</tspan> 동적 메모리</text>
+<text x="897.5" y="525" font-size="10" fill="#d8e4f0">8 절</text>
+<rect x="190" y="542" width="1040" height="34" rx="6" fill="#eef1f5"/>
+<text x="200" y="557" font-size="12" font-weight="bold" fill="#222">제8부</text>
+<text x="200" y="572" font-size="11" fill="#444">자료의 모양</text>
+<rect x="360.0" y="542" width="96.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="557" font-size="12" fill="#222"><tspan font-weight="bold">47</tspan> 구조체</text>
+<text x="366.0" y="571" font-size="10" fill="#777">7 절</text>
+<rect x="462.2" y="542" width="169.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="468.2" y="557" font-size="12" fill="#222"><tspan font-weight="bold">48</tspan> 구조체를 부리는 법</text>
+<text x="468.2" y="571" font-size="10" fill="#777">8 절</text>
+<rect x="637.8" y="542" width="138.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="643.8" y="557" font-size="12" fill="#222"><tspan font-weight="bold">49</tspan> 공용체와 표현</text>
+<text x="643.8" y="571" font-size="10" fill="#777">7 절</text>
+<rect x="782.6" y="542" width="96.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="788.6" y="557" font-size="12" fill="#222"><tspan font-weight="bold">50</tspan> 직렬화</text>
+<text x="788.6" y="571" font-size="10" fill="#777">9 절</text>
+<rect x="884.8" y="542" width="157.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="890.8" y="557" font-size="12" fill="#222"><tspan font-weight="bold">51</tspan> 자료 배치와 캐시</text>
+<text x="890.8" y="571" font-size="10" fill="#777">11 절</text>
+<rect x="190" y="588" width="1040" height="74" rx="6" fill="#f4f6f9"/>
+<text x="200" y="603" font-size="12" font-weight="bold" fill="#222">제9부</text>
+<text x="200" y="618" font-size="11" fill="#444">깊은 구석들</text>
+<rect x="360.0" y="588" width="138.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="603" font-size="12" fill="#222"><tspan font-weight="bold">52</tspan> 수식과 연산자</text>
+<text x="366.0" y="617" font-size="10" fill="#777">18 절</text>
+<rect x="504.9" y="588" width="157.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="510.9" y="603" font-size="12" fill="#222"><tspan font-weight="bold">53</tspan> 비트를 다루는 법</text>
+<text x="510.9" y="617" font-size="10" fill="#777">9 절</text>
+<rect x="668.5" y="588" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="674.5" y="603" font-size="12" fill="#222"><tspan font-weight="bold">54</tspan> 실수</text>
+<text x="674.5" y="617" font-size="10" fill="#777">5 절</text>
+<rect x="766.5" y="588" width="126.9" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="772.5" y="603" font-size="12" fill="#ffffff"><tspan font-weight="bold">55</tspan> 오류와 계약</text>
+<text x="772.5" y="617" font-size="10" fill="#d8e4f0">3 절</text>
+<rect x="899.4" y="588" width="169.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="905.4" y="603" font-size="12" fill="#222"><tspan font-weight="bold">56</tspan> 정의되지 않은 동작</text>
+<text x="905.4" y="617" font-size="10" fill="#777">8 절</text>
+<rect x="360.0" y="628" width="157.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="643" font-size="12" fill="#222"><tspan font-weight="bold">57</tspan> 메모리 사고 도감</text>
+<text x="366.0" y="657" font-size="10" fill="#777">8 절</text>
+<rect x="523.6" y="628" width="181.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="529.6" y="643" font-size="12" fill="#222"><tspan font-weight="bold">58</tspan> 메모리를 다스리는 법</text>
+<text x="529.6" y="657" font-size="10" fill="#777">10 절</text>
+<rect x="190" y="674" width="1040" height="114" rx="6" fill="#eef1f5"/>
+<text x="200" y="689" font-size="12" font-weight="bold" fill="#222">제10부</text>
+<text x="200" y="704" font-size="11" fill="#444">구성과 연결: 파일에서 선언…</text>
+<rect x="360.0" y="674" width="148.5" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="689" font-size="12" fill="#222"><tspan font-weight="bold">59</tspan> main의 세 얼굴</text>
+<text x="366.0" y="703" font-size="10" fill="#777">4 절</text>
+<rect x="514.5" y="674" width="200.3" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="520.5" y="689" font-size="12" fill="#ffffff"><tspan font-weight="bold">60</tspan> 여러 파일로 나누어 짓기</text>
+<text x="520.5" y="703" font-size="10" fill="#d8e4f0">2 절</text>
+<rect x="720.8" y="674" width="123.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="726.8" y="689" font-size="12" fill="#222"><tspan font-weight="bold">61</tspan> 링크와 ABI</text>
+<text x="726.8" y="703" font-size="10" fill="#777">7 절</text>
+<rect x="849.8" y="674" width="207.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="855.8" y="689" font-size="12" fill="#222"><tspan font-weight="bold">62</tspan> 이름이 쓰일 수 있는 범위</text>
+<text x="855.8" y="703" font-size="10" fill="#777">6 절</text>
+<rect x="1062.9" y="674" width="126.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="1068.9" y="689" font-size="12" fill="#222"><tspan font-weight="bold">63</tspan> 이름의 세계</text>
+<text x="1068.9" y="703" font-size="10" fill="#777">7 절</text>
+<rect x="360.0" y="714" width="188.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="729" font-size="12" fill="#222"><tspan font-weight="bold">64</tspan> 이름 충돌을 다루는 법</text>
+<text x="366.0" y="743" font-size="10" fill="#777">7 절</text>
+<rect x="554.3" y="714" width="181.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="560.3" y="729" font-size="12" fill="#222"><tspan font-weight="bold">65</tspan> 전처리기와 번역 단계</text>
+<text x="560.3" y="743" font-size="10" fill="#777">8 절</text>
+<rect x="741.9" y="714" width="169.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="747.9" y="729" font-size="12" fill="#222"><tspan font-weight="bold">66</tspan> 함수 선언과 호출식</text>
+<text x="747.9" y="743" font-size="10" fill="#777">10 절</text>
+<rect x="917.5" y="714" width="145.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="923.5" y="729" font-size="12" fill="#222"><tspan font-weight="bold">67</tspan> 가변 인자 함수</text>
+<text x="923.5" y="743" font-size="10" fill="#777">7 절</text>
+<rect x="1069.1" y="714" width="138.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="1075.1" y="729" font-size="12" fill="#222"><tspan font-weight="bold">68</tspan> 함수를 값으로</text>
+<text x="1075.1" y="743" font-size="10" fill="#777">8 절</text>
+<rect x="360.0" y="754" width="145.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="769" font-size="12" fill="#222"><tspan font-weight="bold">69</tspan> 선언을 읽는 법</text>
+<text x="366.0" y="783" font-size="10" fill="#777">7 절</text>
+<rect x="190" y="800" width="1040" height="74" rx="6" fill="#f4f6f9"/>
+<text x="200" y="815" font-size="12" font-weight="bold" fill="#222">제11부</text>
+<text x="200" y="830" font-size="11" fill="#444">C 로 흉내 내는 객체 지향…</text>
+<rect x="360.0" y="800" width="188.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="815" font-size="12" fill="#222"><tspan font-weight="bold">70</tspan> 객체 지향을 흉내 내기</text>
+<text x="366.0" y="829" font-size="10" fill="#777">8 절</text>
+<rect x="554.3" y="800" width="133.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="560.3" y="815" font-size="12" fill="#222"><tspan font-weight="bold">71</tspan> 표를 짓는 법</text>
+<text x="560.3" y="829" font-size="10" fill="#777">6 절</text>
+<rect x="693.9" y="800" width="157.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="699.9" y="815" font-size="12" fill="#222"><tspan font-weight="bold">72</tspan> 동적 가상 테이블</text>
+<text x="699.9" y="829" font-size="10" fill="#777">8 절</text>
+<rect x="857.5" y="800" width="157.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="863.5" y="815" font-size="12" fill="#222"><tspan font-weight="bold">73</tspan> 간접 호출의 비용</text>
+<text x="863.5" y="829" font-size="10" fill="#777">9 절</text>
+<rect x="1021.1" y="800" width="159.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="1027.1" y="815" font-size="12" fill="#222"><tspan font-weight="bold">74</tspan> C 로 지은 객체들</text>
+<text x="1027.1" y="829" font-size="10" fill="#777">12 절</text>
+<rect x="360.0" y="840" width="176.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="855" font-size="12" fill="#222"><tspan font-weight="bold">75</tspan> 한계와 쓰지 않을 때</text>
+<text x="366.0" y="869" font-size="10" fill="#777">9 절</text>
+<rect x="190" y="886" width="1040" height="194" rx="6" fill="#eef1f5"/>
+<text x="200" y="901" font-size="12" font-weight="bold" fill="#222">제12부</text>
+<text x="200" y="916" font-size="11" fill="#444">표준 라이브러리 정독</text>
+<rect x="360.0" y="886" width="193.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="901" font-size="12" fill="#222"><tspan font-weight="bold">76</tspan> 표준 라이브러리의 지형</text>
+<text x="366.0" y="915" font-size="10" fill="#777">5 절</text>
+<rect x="559.6" y="886" width="224.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="565.6" y="901" font-size="12" fill="#222"><tspan font-weight="bold">77</tspan> 표준 라이브러리 한눈에 보기</text>
+<text x="565.6" y="915" font-size="10" fill="#777">2 절</text>
+<rect x="789.9" y="886" width="138.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="795.9" y="901" font-size="12" fill="#222"><tspan font-weight="bold">78</tspan> 스트림의 실제</text>
+<text x="795.9" y="915" font-size="10" fill="#777">5 절</text>
+<rect x="934.8" y="886" width="157.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="940.8" y="901" font-size="12" fill="#222"><tspan font-weight="bold">79</tspan> 읽고 쓰기의 함정</text>
+<text x="940.8" y="915" font-size="10" fill="#777">4 절</text>
+<rect x="360.0" y="926" width="138.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="941" font-size="12" fill="#222"><tspan font-weight="bold">80</tspan> 문자열과 기억</text>
+<text x="366.0" y="955" font-size="10" fill="#777">5 절</text>
+<rect x="504.9" y="926" width="138.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="510.9" y="941" font-size="12" fill="#222"><tspan font-weight="bold">81</tspan> 잡동사니 서랍</text>
+<text x="510.9" y="955" font-size="10" fill="#777">6 절</text>
+<rect x="649.8" y="926" width="114.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="655.8" y="941" font-size="12" fill="#222"><tspan font-weight="bold">82</tspan> 문자 분류</text>
+<text x="655.8" y="955" font-size="10" fill="#777">5 절</text>
+<rect x="770.6" y="926" width="109.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="776.6" y="941" font-size="12" fill="#222"><tspan font-weight="bold">83</tspan> 로케일 ①</text>
+<text x="776.6" y="955" font-size="10" fill="#777">7 절</text>
+<rect x="886.2" y="926" width="109.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="892.2" y="941" font-size="12" fill="#222"><tspan font-weight="bold">84</tspan> 로케일 ②</text>
+<text x="892.2" y="955" font-size="10" fill="#777">6 절</text>
+<rect x="1001.8" y="926" width="140.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="1007.8" y="941" font-size="12" fill="#222"><tspan font-weight="bold">85</tspan> 와이드 문자 ①</text>
+<text x="1007.8" y="955" font-size="10" fill="#777">5 절</text>
+<rect x="360.0" y="966" width="140.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="981" font-size="12" fill="#222"><tspan font-weight="bold">86</tspan> 와이드 문자 ②</text>
+<text x="366.0" y="995" font-size="10" fill="#777">6 절</text>
+<rect x="506.3" y="966" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="512.3" y="981" font-size="12" fill="#222"><tspan font-weight="bold">87</tspan> 실무</text>
+<text x="512.3" y="995" font-size="10" fill="#777">7 절</text>
+<rect x="604.3" y="966" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="610.3" y="981" font-size="12" fill="#222"><tspan font-weight="bold">88</tspan> 수</text>
+<text x="610.3" y="995" font-size="10" fill="#777">4 절</text>
+<rect x="702.3" y="966" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="708.3" y="981" font-size="12" fill="#222"><tspan font-weight="bold">89</tspan> 시간</text>
+<text x="708.3" y="995" font-size="10" fill="#777">5 절</text>
+<rect x="800.3" y="966" width="126.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="806.3" y="981" font-size="12" fill="#222"><tspan font-weight="bold">90</tspan> 진단과 제어</text>
+<text x="806.3" y="995" font-size="10" fill="#777">4 절</text>
+<rect x="933.2" y="966" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="939.2" y="981" font-size="12" fill="#222"><tspan font-weight="bold">91</tspan> 신호</text>
+<text x="939.2" y="995" font-size="10" fill="#777">8 절</text>
+<rect x="1031.2" y="966" width="126.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="1037.2" y="981" font-size="12" fill="#222"><tspan font-weight="bold">92</tspan> 비지역 점프</text>
+<text x="1037.2" y="995" font-size="10" fill="#777">8 절</text>
+<rect x="360.0" y="1006" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1021" font-size="12" fill="#222"><tspan font-weight="bold">93</tspan> 새 표준이 보탠 것과 *_s 논쟁</text>
+<text x="366.0" y="1035" font-size="10" fill="#777">5 절</text>
+<rect x="596.0" y="1006" width="181.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="602.0" y="1021" font-size="12" fill="#222"><tspan font-weight="bold">94</tspan> 갈래를 나누어 돌리기</text>
+<text x="602.0" y="1035" font-size="10" fill="#777">9 절</text>
+<rect x="783.6" y="1006" width="169.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="789.6" y="1021" font-size="12" fill="#222"><tspan font-weight="bold">95</tspan> 쪼개지지 않는 연산</text>
+<text x="789.6" y="1035" font-size="10" fill="#777">7 절</text>
+<rect x="959.2" y="1006" width="145.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="965.2" y="1021" font-size="12" fill="#222"><tspan font-weight="bold">96</tspan> 넘침을 묻는 법</text>
+<text x="965.2" y="1035" font-size="10" fill="#777">4 절</text>
+<rect x="360.0" y="1046" width="174.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1061" font-size="12" fill="#222"><tspan font-weight="bold">97</tspan> 매크로에서 키워드로</text>
+<text x="366.0" y="1075" font-size="10" fill="#777">6 절</text>
+<rect x="540.9" y="1046" width="181.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="546.9" y="1061" font-size="12" fill="#222"><tspan font-weight="bold">98</tspan> 프로그램의 기억 배치</text>
+<text x="546.9" y="1075" font-size="10" fill="#777">4 절</text>
+<rect x="728.5" y="1046" width="126.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="734.5" y="1061" font-size="12" fill="#222"><tspan font-weight="bold">99</tspan> 할당자의 속</text>
+<text x="734.5" y="1075" font-size="10" fill="#777">7 절</text>
+<rect x="190" y="1092" width="1040" height="74" rx="6" fill="#f4f6f9"/>
+<text x="200" y="1107" font-size="12" font-weight="bold" fill="#222">제13부</text>
+<text x="200" y="1122" font-size="11" fill="#444">순수 C 로 끝까지 짓기: su…</text>
+<rect x="360.0" y="1092" width="176.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1107" font-size="12" fill="#222"><tspan font-weight="bold">100</tspan> 무엇을 만들 것인가</text>
+<text x="366.0" y="1121" font-size="10" fill="#777">3 절</text>
+<rect x="542.3" y="1092" width="207.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="548.3" y="1107" font-size="12" fill="#222"><tspan font-weight="bold">101</tspan> 한 줄을 정확히 해석하기</text>
+<text x="548.3" y="1121" font-size="10" fill="#777">2 절</text>
+<rect x="755.4" y="1092" width="152.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="761.4" y="1107" font-size="12" fill="#222"><tspan font-weight="bold">102</tspan> 넘침 없는 합산</text>
+<text x="761.4" y="1121" font-size="10" fill="#777">2 절</text>
+<rect x="913.7" y="1092" width="145.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="919.7" y="1107" font-size="12" fill="#222"><tspan font-weight="bold">103</tspan> 입출력의 경계</text>
+<text x="919.7" y="1121" font-size="10" fill="#777">2 절</text>
+<rect x="360.0" y="1132" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1147" font-size="12" fill="#222"><tspan font-weight="bold">104</tspan> 파일 나누기, 빌드, 골든 시험과…</text>
+<text x="366.0" y="1161" font-size="10" fill="#777">3 절</text>
+<rect x="596.0" y="1132" width="152.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="602.0" y="1147" font-size="12" fill="#222"><tspan font-weight="bold">105</tspan> 요구가 자랄 때</text>
+<text x="602.0" y="1161" font-size="10" fill="#777">2 절</text>
+<rect x="190" y="1178" width="1040" height="114" rx="6" fill="#eef1f5"/>
+<text x="200" y="1193" font-size="12" font-weight="bold" fill="#222">제14부</text>
+<text x="200" y="1208" font-size="11" fill="#444">proven — 새로운 안정적인…</text>
+<rect x="360.0" y="1178" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1193" font-size="12" fill="#222"><tspan font-weight="bold">106</tspan> 50년째 출하되는 다섯 가지 버그</text>
+<text x="366.0" y="1207" font-size="10" fill="#777">6 절</text>
+<rect x="596.0" y="1178" width="185.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="602.0" y="1193" font-size="12" fill="#222"><tspan font-weight="bold">107</tspan> proven이란 무엇인가</text>
+<text x="602.0" y="1207" font-size="10" fill="#777">12 절</text>
+<rect x="787.9" y="1178" width="145.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="793.9" y="1193" font-size="12" fill="#222"><tspan font-weight="bold">108</tspan> 에러는 값이다</text>
+<text x="793.9" y="1207" font-size="10" fill="#777">5 절</text>
+<rect x="939.5" y="1178" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="945.5" y="1193" font-size="12" fill="#222"><tspan font-weight="bold">109</tspan> 기반</text>
+<text x="945.5" y="1207" font-size="10" fill="#777">5 절</text>
+<rect x="1037.5" y="1178" width="169.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="1043.5" y="1193" font-size="12" fill="#222"><tspan font-weight="bold">110</tspan> 할당은 매개변수다</text>
+<text x="1043.5" y="1207" font-size="10" fill="#777">5 절</text>
+<rect x="360.0" y="1218" width="157.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1233" font-size="12" fill="#222"><tspan font-weight="bold">111</tspan> 문자열과 텍스트</text>
+<text x="366.0" y="1247" font-size="10" fill="#777">6 절</text>
+<rect x="523.6" y="1218" width="145.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="529.6" y="1233" font-size="12" fill="#222"><tspan font-weight="bold">112</tspan> 형식화와 파싱</text>
+<text x="529.6" y="1247" font-size="10" fill="#777">3 절</text>
+<rect x="675.2" y="1218" width="181.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="681.2" y="1233" font-size="12" fill="#222"><tspan font-weight="bold">113</tspan> 컨테이너와 알고리즘</text>
+<text x="681.2" y="1247" font-size="10" fill="#777">7 절</text>
+<rect x="862.8" y="1218" width="121.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="868.8" y="1233" font-size="12" fill="#222"><tspan font-weight="bold">114</tspan> 바깥 세계</text>
+<text x="868.8" y="1247" font-size="10" fill="#777">5 절</text>
+<rect x="990.4" y="1218" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="996.4" y="1233" font-size="12" fill="#222"><tspan font-weight="bold">115</tspan> 경계</text>
+<text x="996.4" y="1247" font-size="10" fill="#777">6 절</text>
+<rect x="360.0" y="1258" width="171.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1273" font-size="12" fill="#222"><tspan font-weight="bold">116</tspan> 세 판으로 짜 보기</text>
+<text x="366.0" y="1287" font-size="10" fill="#777">5 절</text>
+<rect x="190" y="1304" width="1040" height="34" rx="6" fill="#f4f6f9"/>
+<text x="200" y="1319" font-size="12" font-weight="bold" fill="#222">제15부</text>
+<text x="200" y="1334" font-size="11" fill="#444">닫으며</text>
+<rect x="360.0" y="1304" width="116.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1319" font-size="12" fill="#222"><tspan font-weight="bold">117</tspan> 실전의 C</text>
+<text x="366.0" y="1333" font-size="10" fill="#777">11 절</text>
+<rect x="482.3" y="1304" width="133.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="488.3" y="1319" font-size="12" fill="#222"><tspan font-weight="bold">118</tspan> 빌드와 시험</text>
+<text x="488.3" y="1333" font-size="10" fill="#777">9 절</text>
+<rect x="621.9" y="1304" width="176.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="627.9" y="1319" font-size="12" fill="#222"><tspan font-weight="bold">119</tspan> 일이 굴러가는 방식</text>
+<text x="627.9" y="1333" font-size="10" fill="#777">8 절</text>
+<rect x="804.2" y="1304" width="188.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="810.2" y="1319" font-size="12" fill="#222"><tspan font-weight="bold">120</tspan> 임베디드의 도구 상자</text>
+<text x="810.2" y="1333" font-size="10" fill="#777">2 절</text>
+<rect x="998.6" y="1304" width="147.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="1004.6" y="1319" font-size="12" fill="#222"><tspan font-weight="bold">121</tspan> 모던 C 총정리</text>
+<text x="1004.6" y="1333" font-size="10" fill="#777">5 절</text>
+<text x="20" y="1396" font-size="11" fill="#777">generated by scripts/make-structure-map.py from book/registry.typ and #prereq</text>
+</svg>

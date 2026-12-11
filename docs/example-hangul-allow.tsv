@@ -18,3 +18,5 @@ wchar2/surrogate.c	UTF-16 서러게이트 쌍과 세 가지 길이 세기의 표
 unicode/graphemes.c	완성형·조합형과 그래핌 클러스터 시연 --- "가" 두 표기가 핵심이다
 unicode/legacy_lead.c	선행/후행 바이트 사고 시연 --- EUC-KR 경로 이름이 표본이다
 unicode/utf8_scan.c	UTF-8 자기동기화 시연 --- "a한글b" 의 바이트를 하나씩 짚는다
+exercises/p12/utf8_count.c	UTF-8 바이트 수와 와이드 문자 수를 비교하는 표본 --- "한글"과 U+1F600 의 바이트 길이가 문제의 답이다
+exercises/p14/utf8cut.c	UTF-8 경계에서 자르기의 표본 --- 한 글자가 3바이트라서 바이트 한도가 글자 중간에 떨어지는 것을 보인다

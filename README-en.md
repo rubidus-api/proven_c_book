@@ -1,4 +1,4 @@
-[한국어](README.md) | **English** — **Proven C Book v0.112.3** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-en.pdf) · [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-ko.pdf) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-en-html.zip) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-ko-html.zip) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/)
+[한국어](README.md) | **English** — **Proven C Book v0.113.0** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-en.pdf) · [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-ko.pdf) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-en-html.zip) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-ko-html.zip) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/)
 
 # Proven C Book — An Introduction to Modern C with the Proven C Library
 
@@ -17,16 +17,16 @@ foundation to memory management, error handling, libraries and project structure
 > [proven C library](https://github.com/rubidus-api/proven_c_lib) and comparative
 > examples to show **how those rules inform program design**.
 
-- **Current edition**: v0.112.3 — **draft**
-- **Download the PDF** — [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-en.pdf) · [Korean PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-ko.pdf) (GitHub release)
-- **HTML edition (zip)** — [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-en-html.zip) · [Korean](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-ko-html.zip) (web edition, fonts, licences; unzip and open `en/book/index.html` or `ko/book/index.html`)
+- **Current edition**: v0.113.0 — **draft**
+- **Download the PDF** — [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-en.pdf) · [Korean PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-ko.pdf) (GitHub release)
+- **HTML edition (zip)** — [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-en-html.zip) · [Korean](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-ko-html.zip) (web edition, fonts, licences; unzip and open `en/book/index.html` or `ko/book/index.html`)
 - **Read on the web** — [English](https://rubidus-api.github.io/proven_c_book/en/) · [한국어](https://rubidus-api.github.io/proven_c_book/ko/)
 - **Style specimen** — every device the book uses, gathered in one place, with each
   element labelled by its own name (CSS selector on the web, function name in the
   typeset edition). Updated with the web edition at each release:
   [web](https://rubidus-api.github.io/proven_c_book/ko/book/style-specimen.html) ·
   [PDF](https://rubidus-api.github.io/proven_c_book/ko/book/style-specimen.pdf)
-- 15 parts, 121 chapters, appendices A–Q and an index — 1,587 pages in English, 1,479 in Korean
+- 15 parts, 121 chapters, appendices A–Q and an index — 1,830 pages in English, 1,697 in Korean
 - The change log lives in [CHANGELOG.md](CHANGELOG.md).
 
 ## Why this book
@@ -37,7 +37,7 @@ The step after the introduction is hard too. There are many introductions to C, 
 
 The Proven C Book is a C textbook for readers learning C for the first time and for readers who have finished an introductory book. It takes the current standard, C23 (ISO/IEC 9899:2024), as its default, builds a solid foundation, and carries on to writing real programs and organizing projects: building one small tool in plain C from start to finish, solving the same problem with three designs and comparing them, and splitting a program into files and testing it. It is not a field-specific guide to finishing a GUI or web application; it lays the foundation such programs stand on: memory management, error handling, building and testing.
 
-One aim runs through the whole book: to give readers the footing to use C more safely, to state their intent clearly in code, and to draw the line between safety and performance for themselves. The proven C library, introduced in the later part of the book (Part 14), starts from the same aim. It carries conventions that recent systems languages have established into C23: errors returned as values, allocators passed as arguments, and functions that skip a check marked with `_unchecked` in their names. That shared aim is why the two appear in one book. The conventions apply equally to code that does not use proven.
+One aim runs through the whole book: to give readers the footing to use C more safely, to state their intent clearly in code, and to draw the line between safety and performance for themselves. The proven C library, introduced in the later part of the book (Part 14), starts from the same aim. It carries conventions that recent systems languages have established into C23, adopting C23 wholeheartedly to do so: allocators passed explicitly, strings and views that carry their length, errors returned as values, and checked integer arithmetic. That shared aim is why the two appear in one book. The conventions apply equally to code that does not use proven.
 
 ## Beyond the first C textbook
 
@@ -78,7 +78,9 @@ questions it will answer. Explanations are interspersed with questions and answe
 common misconceptions, real cases and counter-examples, so readers see both the
 conditions of a rule and what changes when those conditions are broken.
 
-**Each part has exercises, with answers at the end of the book.** Reading in order means
+**Each part has exercises, with answers at the end of the book.** There are 672 in all --- 251 concept, 277 applied and
+144 write; 258 ★, 312 ★★ and 102 ★★★ --- and each part ends with "Mixed practice", which does not name the chapter. The
+reference answers to the write problems are built and run examples in `examples-en/exercises/`. Reading in order means
 fifteen chapters of background before the first program. Readers who prefer to see
 code first can start with Hello world and return to earlier chapters for unfamiliar
 concepts.
@@ -86,18 +88,28 @@ concepts.
 ## Design habits illustrated with proven
 
 Part XIV uses the [proven C library](https://github.com/rubidus-api/proven_c_lib) to
-show how recurring C problems can be handled through a common API. Alongside C23
-features, it explores **making memory origins, value lifetimes and the state left
-after failure explicit in code**.
+show how recurring C problems can be handled through a common API. The library's
+backbone is five ideas.
 
-- **Make allocators explicit.** Pass one to a function or store it in an object to
-  specify where memory comes from.
-- **Distinguish ownership from borrowing.** Use length-carrying views to reduce
-  copying, and explain how long the original data must remain alive.
-- **Separate failure policies.** Give callers distinct APIs for rejecting an
-  operation at fixed capacity, processing part of it or growing the buffer.
-- **Compare the same problem.** The JSON examples show how bounds checks, error
-  handling and copying change, and which lifetime obligations take their place.
+- **Allocators passed explicitly.** Only functions that take memory receive an
+  allocator. The heap, an arena, a pool or a fixed buffer can be swapped in, and a
+  failing allocator tests the out-of-memory paths.
+- **Strings and views that carry their length.** Pointer and length travel as one
+  value, and owned strings and borrowed views are different types. Slicing and
+  appending check bounds.
+- **Errors returned as values.** Instead of `errno`, functions return an error code
+  or an `{err, value}` bundle, and `[[nodiscard]]` makes the compiler report a
+  discarded result.
+- **Checked integer arithmetic.** Size and index calculations go through C23's
+  `ckd_add` family (or compiler built-ins), returning an error instead of a wrapped
+  value.
+- **A wholehearted adoption of C23.** It stands on attributes and `<stdckdint.h>`,
+  and stops rather than builds on a compiler that cannot check for overflow.
+
+On top of these five, the part separates failure policies in the API (refuse,
+truncate or grow at fixed capacity), and the JSON examples write the same problem in
+plain C side by side, showing how bounds checks, error handling and copying change
+and which lifetime obligations take their place.
 
 These habits also apply to code that does not use proven. The aim is to help readers
 define the contracts of their own functions and data structures, beyond learning
@@ -132,7 +144,7 @@ layout, measurements and memory-management hardware.
 
 ## What makes it different
 
-- **Output comes from the examples.** All 281 listings have their execution output
+- **Output comes from the examples.** All 377 listings have their execution output
   captured by verification scripts. The book records full verification under GCC 14
   and cross-checks under Clang 22.1, with reasons for the 5 cross-check skips in
   [the skip list](docs/example-cross-skip.tsv).
@@ -161,24 +173,20 @@ layout, measurements and memory-management hardware.
 > sources; the verified scope and the limits of the bundled proven library are
 > discussed in the introduction and boundaries chapters linked above.
 
-## Dependencies between chapters
+## The structure of the book
 
-Each chapter opens with "What to know first", which is itself a declaration of
-dependency, so those entries are extracted and drawn as a graph. It is not a
-hand-drawn picture but one *generated from the manuscript* and regenerated when its
-dependency declarations change.
+One picture shows how the parts, chapters and sections are laid out and lean on each other. It is
+*generated from the manuscript* (the part layout in `book/registry.typ`, each chapter's "What to know
+first", and each chapter's sections) and regenerated when the manuscript changes.
 
-[![Dependencies between chapters](docs/dependency-graph-en.svg)](docs/DEPENDENCIES-en.md)
+[![The structure of the book](docs/structure-map-en.svg)](docs/structure-map-en.svg)
 
-The horizontal axis places the chapters in order, and each arc is one dependency —
-from the chapter leaned on (left) to the chapter itself (right). The longer the arc,
-the further back it reaches; the bigger the dot, the more chapters lean on it. Any
-chapter leaning on a later one shows up as a red dashed arc.
-
-- As tables — [DEPENDENCIES-en.md](docs/DEPENDENCIES-en.md) · [한국어](docs/DEPENDENCIES.md)
-- A finer grain — [the section map](docs/SECTIONS.md): forward references, difficulty, kind and size by section
-- Terms — [the Korean–English glossary](docs/TERMS.md): concept terms and where each is defined
-- To regenerate — `python3 scripts/make-depgraph.py`, `scripts/section-map.py`, `scripts/check-terms.py`
+- One row per part, one box per chapter --- its number, a short title, and how many sections it has.
+- The twelve dark boxes are the *pillars* other chapters most often lean on in "What to know first". When stuck, go back to these.
+- The arcs on the left gather, for each pair of parts, the declarations by which a later part's chapters lean on an earlier part's (3 or more; thicker is more).
+- As tables --- [dependencies by chapter](docs/DEPENDENCIES-en.md) · [한국어](docs/DEPENDENCIES.md),
+  [the section map](docs/SECTIONS.md) (forward references, difficulty, kind and size by section), [the Korean–English glossary](docs/TERMS.md)
+- To regenerate --- `python3 scripts/make-structure-map.py`, `scripts/make-depgraph.py`, `scripts/section-map.py`
 
 ## Running the listings yourself
 

@@ -48,12 +48,56 @@ HEAD = ("#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n"
 AVR_WORDS = re.compile(r"\b__(?:flash|flashx|memx)\b")
 
 
+# 연습문제와 해답의 조각은 안정 키를 쓴다 --- `파일@문제id#k`(그 문제 · 해답 안의 순번).
+# 순번 키(`파일#i`)는 문제 하나를 끼우면 뒤의 키가 모두 밀려 `--write` 가 새 실패까지 삼킨다
+# (RFC-0065 §6.2).
+OWNER = re.compile(r'^#(?:exercise|answer)\("([^"]+)"', re.M)
+# 조판에 나오지 않는 맥락 한 줄: 문제가 준 선언에 기대는 해답 조각에 쓴다.
+#   // snippet-context: struct buf { … }; bool grow(struct buf *, size_t);
+# 맥락에 닫히지 않은 `{` 가 있으면(함수 머리) 조각 뒤에 그만큼 `}` 를 붙인다.
+HEADER_NAME = re.compile(r'/\* ([\w.-]+\.h) \*/\n')
+LOCAL_INCLUDE = re.compile(r'^#include "([\w.-]+\.h)"$', re.M)
+CONTEXT = re.compile(r'^// snippet-context: (.*)\n\Z', re.M)
+# 해답 조각에는 표준 머리를 더 넓게 준다 --- 해답은 컴파일되어야 하므로.
+ANSWER_HEAD = ("#include <stdckdint.h>\n#include <stdarg.h>\n#include <ctype.h>\n"
+               "#include <errno.h>\n#include <time.h>\n#include <threads.h>\n"
+               "#include <stdatomic.h>\n#include <signal.h>\n#include <setjmp.h>\n"
+               "#include <locale.h>\n#include <wchar.h>\n#include <uchar.h>\n"
+               "#include <assert.h>\n#include <stdbit.h>\n#include <stdalign.h>\n")
+
+
+def is_answer(name):
+    return "/back/answers.typ@" in name
+
+
 def snippets():
     for base in ("book", "book-en"):
         for f in [p for p in sorted((ROOT / base).rglob("*.typ")) if not is_draft(p)]:
             text = f.read_text(encoding="utf-8")
+            rel = f.relative_to(ROOT)
+            stable = "exercises" in rel.parts or rel.name == "answers.typ"
+            per_owner = {}
+            headers = {}                                # (owner, "util.h") -> 본문
             for i, m in enumerate(BLOCK.finditer(text)):
-                yield f"{f.relative_to(ROOT)}#{i + 1}", m.group(1)
+                code = m.group(1)
+                owners = OWNER.findall(text[:m.start()]) if stable else []
+                owner = owners[-1] if owners else "head"
+                # 여러 파일로 된 해답: `/* util.h */` 로 시작하는 조각을 기억했다가,
+                # 같은 문제의 뒤 조각이 `#include "util.h"` 하면 그 자리에 풀어 넣는다.
+                first = HEADER_NAME.match(code)
+                if first:
+                    headers[(owner, first.group(1))] = code
+                code = LOCAL_INCLUDE.sub(
+                    lambda h: headers.get((owner, h.group(1)), h.group(0)), code)
+                ctx = CONTEXT.search(text[max(0, m.start() - 400):m.start()])
+                if ctx:
+                    head = ctx.group(1).strip()
+                    code = head + "\n" + code + "}\n" * max(0, head.count("{") - head.count("}"))
+                if stable:
+                    per_owner[owner] = per_owner.get(owner, 0) + 1
+                    yield f"{rel}@{owner}#{per_owner[owner]}", code
+                else:
+                    yield f"{rel}#{i + 1}", code
 
 
 def compiles(src, cc):
@@ -67,7 +111,7 @@ def compiles(src, cc):
         os.unlink(path)
 
 
-def judge(code):
+def judge(code, answer=False):
     """이 조각이 어느 컴파일러로, 어떤 껍데기 안에서 서는가."""
     if AVR_WORDS.search(code):
         if not AVR.is_file():
@@ -75,9 +119,12 @@ def judge(code):
         cc = [str(AVR), "-mmcu=atmega328p", "-std=gnu23"]
     else:
         cc = ["gcc", "-std=c23"]
-    if compiles(HEAD + code, cc):
+    head = HEAD + (ANSWER_HEAD if answer else "")
+    if compiles(head + code, cc):
         return "ok"
-    if compiles(HEAD + "void _f(void){\n" + code + "\n}\n", cc):
+    if answer:
+        return "fail"                              # 해답은 함수 껍데기로 감싸 주지 않는다
+    if compiles(head + "void _f(void){\n" + code + "\n}\n", cc):
         return "ok"
     return "fail"
 
@@ -92,8 +139,11 @@ def baseline():
 
 def main():
     failing, ok, skipped = [], 0, 0
+    answer_fail = []
     for name, code in snippets():
-        state = judge(code)
+        state = judge(code, answer=is_answer(name))
+        if state == "fail" and is_answer(name):
+            answer_fail.append(name)
         if state == "ok":
             ok += 1
         elif state == "skipped":
@@ -101,6 +151,11 @@ def main():
         else:
             failing.append(name)
 
+    if answer_fail:
+        for n in answer_fail:
+            print(f"  ✗ 해답의 C 조각은 컴파일되어야 한다(기준선에 올릴 수 없다): {n}")
+        print("  맥락이 필요하면 조각 바로 앞에 `// snippet-context: …` 한 줄을 둔다.")
+        return 1
     now, was = set(failing), baseline()
     new, gone = sorted(now - was), sorted(was - now)
 

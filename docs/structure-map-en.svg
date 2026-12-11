@@ -1,0 +1,452 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1740" viewBox="0 0 1240 1740" font-family="Noto Sans CJK KR, Noto Sans, sans-serif">
+<rect width="1240" height="1740" fill="#ffffff"/>
+<text x="20" y="34" font-size="20" font-weight="bold" fill="#111">The structure of the book --- 15 parts, 121 chapters, and the dependencies between them</text>
+<text x="20" y="58" font-size="12" fill="#555">Each box is a chapter (number, title, sections). Dark boxes are the 12 pillars most other chapters lean on. Left arcs count the declarations by which a later part's chapters</text>
+<text x="20" y="75" font-size="12" fill="#555">lean on an earlier part's (3 or more; thicker is more, and 6 or more are numbered).</text>
+<path d="M 188 243.0 C 146.4 243.0, 146.4 375.0, 188 375.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 375.0 C 164.2 375.0, 164.2 421.0, 188 421.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 243.0 C 110.9 243.0, 110.9 507.0, 188 507.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 243.0 C 75.3 243.0, 75.3 739.0, 188 739.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 507.0 C 128.7 507.0, 128.7 825.0, 188 825.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 243.0 C 57.6 243.0, 57.6 825.0, 188 825.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 375.0 C 75.3 375.0, 75.3 951.0, 188 951.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 329.0 C 57.6 329.0, 57.6 951.0, 188 951.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 633.0 C 128.7 633.0, 128.7 951.0, 188 951.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 825.0 C 146.4 825.0, 146.4 1077.0, 188 1077.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 739.0 C 128.7 739.0, 128.7 1077.0, 188 1077.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 507.0 C 75.3 507.0, 75.3 1243.0, 188 1243.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 951.0 C 146.4 951.0, 146.4 1243.0, 188 1243.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 825.0 C 110.9 825.0, 110.9 1409.0, 188 1409.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 329.0 C 22.0 329.0, 22.0 1621.0, 188 1621.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.1"><title>3</title></path>
+<path d="M 188 421.0 C 164.2 421.0, 164.2 507.0, 188 507.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.8"><title>4</title></path>
+<path d="M 188 243.0 C 93.1 243.0, 93.1 633.0, 188 633.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.8"><title>4</title></path>
+<path d="M 188 633.0 C 146.4 633.0, 146.4 825.0, 188 825.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.8"><title>4</title></path>
+<path d="M 188 421.0 C 93.1 421.0, 93.1 951.0, 188 951.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.8"><title>4</title></path>
+<path d="M 188 633.0 C 75.3 633.0, 75.3 1409.0, 188 1409.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.8"><title>4</title></path>
+<path d="M 188 825.0 C 75.3 825.0, 75.3 1621.0, 188 1621.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="3.8"><title>4</title></path>
+<path d="M 188 137.0 C 75.3 137.0, 75.3 633.0, 188 633.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="4.5"><title>5</title></path>
+<path d="M 188 825.0 C 128.7 825.0, 128.7 1243.0, 188 1243.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="4.5"><title>5</title></path>
+<path d="M 188 951.0 C 164.2 951.0, 164.2 1077.0, 188 1077.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="5.2"><title>6</title></path>
+<text x="166.7" y="1018.0" font-size="10" fill="#2f5d8a" text-anchor="end">6</text>
+<path d="M 188 633.0 C 57.6 633.0, 57.6 1515.0, 188 1515.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="5.2"><title>6</title></path>
+<text x="86.7" y="1078.0" font-size="10" fill="#2f5d8a" text-anchor="end">6</text>
+<path d="M 188 1243.0 C 164.2 1243.0, 164.2 1409.0, 188 1409.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="5.9"><title>7</title></path>
+<text x="166.7" y="1330.0" font-size="10" fill="#2f5d8a" text-anchor="end">7</text>
+<path d="M 188 1243.0 C 146.4 1243.0, 146.4 1515.0, 188 1515.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="5.9"><title>7</title></path>
+<text x="153.3" y="1383.0" font-size="10" fill="#2f5d8a" text-anchor="end">7</text>
+<path d="M 188 137.0 C 164.2 137.0, 164.2 243.0, 188 243.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="6.6"><title>8</title></path>
+<text x="166.7" y="194.0" font-size="10" fill="#2f5d8a" text-anchor="end">8</text>
+<path d="M 188 243.0 C 22.0 243.0, 22.0 1243.0, 188 1243.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="6.6"><title>8</title></path>
+<text x="60.0" y="747.0" font-size="10" fill="#2f5d8a" text-anchor="end">8</text>
+<path d="M 188 633.0 C 93.1 633.0, 93.1 1243.0, 188 1243.0" fill="none" stroke="#3b6ea8" stroke-opacity="0.5" stroke-width="8.0"><title>10</title></path>
+<text x="113.3" y="942.0" font-size="10" fill="#2f5d8a" text-anchor="end">10</text>
+<rect x="190" y="100" width="1040" height="74" rx="6" fill="#f4f6f9"/>
+<text x="200" y="115" font-size="12" font-weight="bold" fill="#222">Part I</text>
+<text x="200" y="130" font-size="11" fill="#444">Ground: the machine and…</text>
+<rect x="360.0" y="100" width="167.7" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="115" font-size="12" fill="#222"><tspan font-weight="bold">1</tspan> Setting the scene</text>
+<text x="366.0" y="129" font-size="10" fill="#777">5 §</text>
+<rect x="533.7" y="100" width="230.0" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="539.7" y="115" font-size="12" fill="#ffffff"><tspan font-weight="bold">2</tspan> A simple model of the machine</text>
+<text x="539.7" y="129" font-size="10" fill="#d8e4f0">3 §</text>
+<rect x="769.7" y="100" width="181.1" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="775.7" y="115" font-size="12" fill="#ffffff"><tspan font-weight="bold">3</tspan> Words and addresses</text>
+<text x="775.7" y="129" font-size="10" fill="#d8e4f0">5 §</text>
+<rect x="956.8" y="100" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="962.8" y="115" font-size="12" fill="#222"><tspan font-weight="bold">4</tspan> Address zero, alignment, and…</text>
+<text x="962.8" y="129" font-size="10" fill="#777">4 §</text>
+<rect x="360.0" y="140" width="194.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="155" font-size="12" fill="#222"><tspan font-weight="bold">5</tspan> The regions of memory</text>
+<text x="366.0" y="169" font-size="10" fill="#777">5 §</text>
+<rect x="190" y="186" width="1040" height="114" rx="6" fill="#eef1f5"/>
+<text x="200" y="201" font-size="12" font-weight="bold" fill="#222">Part II</text>
+<text x="200" y="216" font-size="11" fill="#444">What the machine really…</text>
+<rect x="360.0" y="186" width="194.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="201" font-size="12" fill="#222"><tspan font-weight="bold">6</tspan> Representing integers</text>
+<text x="366.0" y="215" font-size="10" fill="#777">6 §</text>
+<rect x="560.6" y="186" width="187.8" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="566.6" y="201" font-size="12" fill="#222"><tspan font-weight="bold">7</tspan> Representing numbers</text>
+<text x="566.6" y="215" font-size="10" fill="#777">6 §</text>
+<rect x="754.4" y="186" width="181.1" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="760.4" y="201" font-size="12" fill="#ffffff"><tspan font-weight="bold">8</tspan> Characters and text</text>
+<text x="760.4" y="215" font-size="10" fill="#d8e4f0">8 §</text>
+<rect x="941.5" y="186" width="194.6" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="947.5" y="201" font-size="12" fill="#ffffff"><tspan font-weight="bold">9</tspan> The origin of streams</text>
+<text x="947.5" y="215" font-size="10" fill="#d8e4f0">6 §</text>
+<rect x="360.0" y="226" width="208.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="241" font-size="12" fill="#222"><tspan font-weight="bold">10</tspan> Programs and processes</text>
+<text x="366.0" y="255" font-size="10" fill="#777">4 §</text>
+<rect x="574.0" y="226" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="580.0" y="241" font-size="12" fill="#222"><tspan font-weight="bold">11</tspan> Multitasking and interrupts</text>
+<text x="580.0" y="255" font-size="10" fill="#777">10 §</text>
+<rect x="810.0" y="226" width="154.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="816.0" y="241" font-size="12" fill="#222"><tspan font-weight="bold">12</tspan> Memory divides</text>
+<text x="816.0" y="255" font-size="10" fill="#777">7 §</text>
+<rect x="970.2" y="226" width="208.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="976.2" y="241" font-size="12" fill="#222"><tspan font-weight="bold">13</tspan> The machinery of speed</text>
+<text x="976.2" y="255" font-size="10" fill="#777">7 §</text>
+<rect x="360.0" y="266" width="201.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="281" font-size="12" fill="#222"><tspan font-weight="bold">14</tspan> Compiler optimisation</text>
+<text x="366.0" y="295" font-size="10" fill="#777">5 §</text>
+<rect x="567.3" y="266" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="573.3" y="281" font-size="12" fill="#222"><tspan font-weight="bold">15</tspan> And so C is an abstract lang…</text>
+<text x="573.3" y="295" font-size="10" fill="#777">4 §</text>
+<rect x="190" y="312" width="1040" height="34" rx="6" fill="#f4f6f9"/>
+<text x="200" y="327" font-size="12" font-weight="bold" fill="#222">Part III</text>
+<text x="200" y="342" font-size="11" fill="#444">The first program</text>
+<rect x="360.0" y="312" width="134.1" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="327" font-size="12" fill="#222"><tspan font-weight="bold">16</tspan> Hello world</text>
+<text x="366.0" y="341" font-size="10" fill="#777">6 §</text>
+<rect x="500.1" y="312" width="230.0" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="506.1" y="327" font-size="12" fill="#ffffff"><tspan font-weight="bold">17</tspan> The general shape of compila…</text>
+<text x="506.1" y="341" font-size="10" fill="#d8e4f0">6 §</text>
+<rect x="736.1" y="312" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="742.1" y="327" font-size="12" fill="#222"><tspan font-weight="bold">18</tspan> Setting up a development env…</text>
+<text x="742.1" y="341" font-size="10" fill="#777">11 §</text>
+<rect x="972.1" y="312" width="208.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="978.1" y="327" font-size="12" fill="#222"><tspan font-weight="bold">19</tspan> The compiler landscape</text>
+<text x="978.1" y="341" font-size="10" fill="#777">6 §</text>
+<rect x="190" y="358" width="1040" height="34" rx="6" fill="#eef1f5"/>
+<text x="200" y="373" font-size="12" font-weight="bold" fill="#222">Part IV</text>
+<text x="200" y="388" font-size="11" fill="#444">A minimal toolbox</text>
+<rect x="360.0" y="358" width="230.0" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="366.0" y="373" font-size="12" fill="#ffffff"><tspan font-weight="bold">20</tspan> The structure of a program</text>
+<text x="366.0" y="387" font-size="10" fill="#d8e4f0">5 §</text>
+<rect x="596.0" y="358" width="228.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="602.0" y="373" font-size="12" fill="#222"><tspan font-weight="bold">21</tspan> Expressions and constants</text>
+<text x="602.0" y="387" font-size="10" fill="#777">13 §</text>
+<rect x="830.2" y="358" width="161.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="836.2" y="373" font-size="12" fill="#222"><tspan font-weight="bold">22</tspan> Using functions</text>
+<text x="836.2" y="387" font-size="10" fill="#777">3 §</text>
+<rect x="997.1" y="358" width="100.5" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="1003.1" y="373" font-size="12" fill="#222"><tspan font-weight="bold">23</tspan> Output</text>
+<text x="1003.1" y="387" font-size="10" fill="#777">7 §</text>
+<rect x="190" y="404" width="1040" height="34" rx="6" fill="#f4f6f9"/>
+<text x="200" y="419" font-size="12" font-weight="bold" fill="#222">Part V</text>
+<text x="200" y="434" font-size="11" fill="#444">Declarations: how names…</text>
+<rect x="360.0" y="404" width="187.8" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="419" font-size="12" fill="#222"><tspan font-weight="bold">24</tspan> Declaring variables</text>
+<text x="366.0" y="433" font-size="10" fill="#777">4 §</text>
+<rect x="553.8" y="404" width="230.0" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="559.8" y="419" font-size="12" fill="#ffffff"><tspan font-weight="bold">25</tspan> Declaring and defining funct…</text>
+<text x="559.8" y="433" font-size="10" fill="#d8e4f0">6 §</text>
+<rect x="789.8" y="404" width="93.8" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="795.8" y="419" font-size="12" fill="#222"><tspan font-weight="bold">26</tspan> Input</text>
+<text x="795.8" y="433" font-size="10" fill="#777">6 §</text>
+<rect x="190" y="450" width="1040" height="114" rx="6" fill="#eef1f5"/>
+<text x="200" y="465" font-size="12" font-weight="bold" fill="#222">Part VI</text>
+<text x="200" y="480" font-size="11" fill="#444">Values and control</text>
+<rect x="360.0" y="450" width="201.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="465" font-size="12" fill="#222"><tspan font-weight="bold">27</tspan> The families of types</text>
+<text x="366.0" y="479" font-size="10" fill="#777">8 §</text>
+<rect x="567.3" y="450" width="113.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="573.3" y="465" font-size="12" fill="#222"><tspan font-weight="bold">28</tspan> Integers</text>
+<text x="573.3" y="479" font-size="10" fill="#777">5 §</text>
+<rect x="687.2" y="450" width="181.1" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="693.2" y="465" font-size="12" fill="#222"><tspan font-weight="bold">29</tspan> Integer operations</text>
+<text x="693.2" y="479" font-size="10" fill="#777">4 §</text>
+<rect x="874.3" y="450" width="194.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="880.3" y="465" font-size="12" fill="#222"><tspan font-weight="bold">30</tspan> Implicit conversions</text>
+<text x="880.3" y="479" font-size="10" fill="#777">3 §</text>
+<rect x="360.0" y="490" width="214.7" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="505" font-size="12" fill="#222"><tspan font-weight="bold">31</tspan> Booleans and comparison</text>
+<text x="366.0" y="519" font-size="10" fill="#777">3 §</text>
+<rect x="580.7" y="490" width="113.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="586.7" y="505" font-size="12" fill="#222"><tspan font-weight="bold">32</tspan> Deciding</text>
+<text x="586.7" y="519" font-size="10" fill="#777">3 §</text>
+<rect x="700.6" y="490" width="127.4" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="706.6" y="505" font-size="12" fill="#222"><tspan font-weight="bold">33</tspan> Repetition</text>
+<text x="706.6" y="519" font-size="10" fill="#777">8 §</text>
+<rect x="834.0" y="490" width="228.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="840.0" y="505" font-size="12" fill="#222"><tspan font-weight="bold">34</tspan> The meaning of a function</text>
+<text x="840.0" y="519" font-size="10" fill="#777">6 §</text>
+<rect x="360.0" y="530" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="545" font-size="12" fill="#222"><tspan font-weight="bold">35</tspan> Assignment and side effects</text>
+<text x="366.0" y="559" font-size="10" fill="#777">6 §</text>
+<rect x="190" y="576" width="1040" height="114" rx="6" fill="#f4f6f9"/>
+<text x="200" y="591" font-size="12" font-weight="bold" fill="#222">Part VII</text>
+<text x="200" y="606" font-size="11" fill="#444">Memory</text>
+<rect x="360.0" y="576" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="591" font-size="12" fill="#222"><tspan font-weight="bold">36</tspan> Objects, addresses, pointers</text>
+<text x="366.0" y="605" font-size="10" fill="#777">6 §</text>
+<rect x="596.0" y="576" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="602.0" y="591" font-size="12" fill="#222"><tspan font-weight="bold">37</tspan> Null</text>
+<text x="602.0" y="605" font-size="10" fill="#777">4 §</text>
+<rect x="694.0" y="576" width="201.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="700.0" y="591" font-size="12" fill="#222"><tspan font-weight="bold">38</tspan> The rules of pointers</text>
+<text x="700.0" y="605" font-size="10" fill="#777">2 §</text>
+<rect x="901.3" y="576" width="100.5" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="907.3" y="591" font-size="12" fill="#ffffff"><tspan font-weight="bold">39</tspan> Arrays</text>
+<text x="907.3" y="605" font-size="10" fill="#d8e4f0">14 §</text>
+<rect x="1007.8" y="576" width="214.7" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="1013.8" y="591" font-size="12" fill="#222"><tspan font-weight="bold">40</tspan> Multidimensional arrays</text>
+<text x="1013.8" y="605" font-size="10" fill="#777">8 §</text>
+<rect x="360.0" y="616" width="187.8" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="631" font-size="12" fill="#222"><tspan font-weight="bold">41</tspan> Arrays and pointers</text>
+<text x="366.0" y="645" font-size="10" fill="#777">12 §</text>
+<rect x="553.8" y="616" width="161.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="559.8" y="631" font-size="12" fill="#222"><tspan font-weight="bold">42</tspan> Loop techniques</text>
+<text x="559.8" y="645" font-size="10" fill="#777">5 §</text>
+<rect x="720.8" y="616" width="107.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="726.8" y="631" font-size="12" fill="#222"><tspan font-weight="bold">43</tspan> Strings</text>
+<text x="726.8" y="645" font-size="10" fill="#777">6 §</text>
+<rect x="834.0" y="616" width="127.4" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="840.0" y="631" font-size="12" fill="#222"><tspan font-weight="bold">44</tspan> Safe input</text>
+<text x="840.0" y="645" font-size="10" fill="#777">4 §</text>
+<rect x="967.4" y="616" width="230.0" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="973.4" y="631" font-size="12" fill="#ffffff"><tspan font-weight="bold">45</tspan> Lifetime and storage duration</text>
+<text x="973.4" y="645" font-size="10" fill="#d8e4f0">4 §</text>
+<rect x="360.0" y="656" width="154.2" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="366.0" y="671" font-size="12" fill="#ffffff"><tspan font-weight="bold">46</tspan> Dynamic memory</text>
+<text x="366.0" y="685" font-size="10" fill="#d8e4f0">8 §</text>
+<rect x="190" y="702" width="1040" height="74" rx="6" fill="#eef1f5"/>
+<text x="200" y="717" font-size="12" font-weight="bold" fill="#222">Part VIII</text>
+<text x="200" y="732" font-size="11" fill="#444">The shape of data</text>
+<rect x="360.0" y="702" width="107.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="717" font-size="12" fill="#222"><tspan font-weight="bold">47</tspan> Structs</text>
+<text x="366.0" y="731" font-size="10" fill="#777">7 §</text>
+<rect x="473.2" y="702" width="147.5" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="479.2" y="717" font-size="12" fill="#222"><tspan font-weight="bold">48</tspan> Using structs</text>
+<text x="479.2" y="731" font-size="10" fill="#777">8 §</text>
+<rect x="626.7" y="702" width="228.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="632.7" y="717" font-size="12" fill="#222"><tspan font-weight="bold">49</tspan> Unions and representation</text>
+<text x="632.7" y="731" font-size="10" fill="#777">7 §</text>
+<rect x="860.9" y="702" width="147.5" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="866.9" y="717" font-size="12" fill="#222"><tspan font-weight="bold">50</tspan> Serialisation</text>
+<text x="866.9" y="731" font-size="10" fill="#777">9 §</text>
+<rect x="360.0" y="742" width="228.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="757" font-size="12" fill="#222"><tspan font-weight="bold">51</tspan> Data layout and the cache</text>
+<text x="366.0" y="771" font-size="10" fill="#777">11 §</text>
+<rect x="190" y="788" width="1040" height="74" rx="6" fill="#f4f6f9"/>
+<text x="200" y="803" font-size="12" font-weight="bold" fill="#222">Part IX</text>
+<text x="200" y="818" font-size="11" fill="#444">Deep corners</text>
+<rect x="360.0" y="788" width="228.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="803" font-size="12" fill="#222"><tspan font-weight="bold">52</tspan> Expressions and operators</text>
+<text x="366.0" y="817" font-size="10" fill="#777">18 §</text>
+<rect x="594.2" y="788" width="174.4" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="600.2" y="803" font-size="12" fill="#222"><tspan font-weight="bold">53</tspan> Working with bits</text>
+<text x="600.2" y="817" font-size="10" fill="#777">9 §</text>
+<rect x="774.6" y="788" width="140.8" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="780.6" y="803" font-size="12" fill="#222"><tspan font-weight="bold">54</tspan> Real numbers</text>
+<text x="780.6" y="817" font-size="10" fill="#777">5 §</text>
+<rect x="921.4" y="788" width="194.6" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="927.4" y="803" font-size="12" fill="#ffffff"><tspan font-weight="bold">55</tspan> Errors and contracts</text>
+<text x="927.4" y="817" font-size="10" fill="#d8e4f0">3 §</text>
+<rect x="360.0" y="828" width="187.8" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="843" font-size="12" fill="#222"><tspan font-weight="bold">56</tspan> Undefined behaviour</text>
+<text x="366.0" y="857" font-size="10" fill="#777">8 §</text>
+<rect x="553.8" y="828" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="559.8" y="843" font-size="12" fill="#222"><tspan font-weight="bold">57</tspan> A field guide to memory erro…</text>
+<text x="559.8" y="857" font-size="10" fill="#777">8 §</text>
+<rect x="789.8" y="828" width="161.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="795.8" y="843" font-size="12" fill="#222"><tspan font-weight="bold">58</tspan> Managing memory</text>
+<text x="795.8" y="857" font-size="10" fill="#777">10 §</text>
+<rect x="190" y="874" width="1040" height="154" rx="6" fill="#eef1f5"/>
+<text x="200" y="889" font-size="12" font-weight="bold" fill="#222">Part X</text>
+<text x="200" y="904" font-size="11" fill="#444">Structure and linkage: f…</text>
+<rect x="360.0" y="874" width="214.7" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="889" font-size="12" fill="#222"><tspan font-weight="bold">59</tspan> The three faces of main</text>
+<text x="366.0" y="903" font-size="10" fill="#777">4 §</text>
+<rect x="580.7" y="874" width="230.0" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
+<text x="586.7" y="889" font-size="12" fill="#ffffff"><tspan font-weight="bold">60</tspan> Building out of several files</text>
+<text x="586.7" y="903" font-size="10" fill="#d8e4f0">2 §</text>
+<rect x="816.7" y="874" width="187.8" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="822.7" y="889" font-size="12" fill="#222"><tspan font-weight="bold">61</tspan> Linking and the ABI</text>
+<text x="822.7" y="903" font-size="10" fill="#777">7 §</text>
+<rect x="360.0" y="914" width="221.4" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="929" font-size="12" fill="#222"><tspan font-weight="bold">62</tspan> Where a name may be used</text>
+<text x="366.0" y="943" font-size="10" fill="#777">6 §</text>
+<rect x="587.4" y="914" width="181.1" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="593.4" y="929" font-size="12" fill="#222"><tspan font-weight="bold">63</tspan> The world of names</text>
+<text x="593.4" y="943" font-size="10" fill="#777">7 §</text>
+<rect x="774.6" y="914" width="221.4" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="780.6" y="929" font-size="12" fill="#222"><tspan font-weight="bold">64</tspan> Handling name collisions</text>
+<text x="780.6" y="943" font-size="10" fill="#777">7 §</text>
+<rect x="360.0" y="954" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="969" font-size="12" fill="#222"><tspan font-weight="bold">65</tspan> The preprocessor and the tra…</text>
+<text x="366.0" y="983" font-size="10" fill="#777">8 §</text>
+<rect x="596.0" y="954" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="602.0" y="969" font-size="12" fill="#222"><tspan font-weight="bold">66</tspan> Declarations and call expres…</text>
+<text x="602.0" y="983" font-size="10" fill="#777">10 §</text>
+<rect x="832.0" y="954" width="181.1" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="838.0" y="969" font-size="12" fill="#222"><tspan font-weight="bold">67</tspan> Variadic functions</text>
+<text x="838.0" y="983" font-size="10" fill="#777">7 §</text>
+<rect x="1019.1" y="954" width="187.8" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="1025.1" y="969" font-size="12" fill="#222"><tspan font-weight="bold">68</tspan> Functions as values</text>
+<text x="1025.1" y="983" font-size="10" fill="#777">8 §</text>
+<rect x="360.0" y="994" width="228.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1009" font-size="12" fill="#222"><tspan font-weight="bold">69</tspan> How to read a declaration</text>
+<text x="366.0" y="1023" font-size="10" fill="#777">7 §</text>
+<rect x="190" y="1040" width="1040" height="74" rx="6" fill="#f4f6f9"/>
+<text x="200" y="1055" font-size="12" font-weight="bold" fill="#222">Part XI</text>
+<text x="200" y="1070" font-size="11" fill="#444">Object-oriented programm…</text>
+<rect x="360.0" y="1040" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1055" font-size="12" fill="#222"><tspan font-weight="bold">70</tspan> Implementing object-oriented…</text>
+<text x="366.0" y="1069" font-size="10" fill="#777">8 §</text>
+<rect x="596.0" y="1040" width="181.1" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="602.0" y="1055" font-size="12" fill="#222"><tspan font-weight="bold">71</tspan> Building the table</text>
+<text x="602.0" y="1069" font-size="10" fill="#777">6 §</text>
+<rect x="783.1" y="1040" width="208.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="789.1" y="1055" font-size="12" fill="#222"><tspan font-weight="bold">72</tspan> Dynamic virtual tables</text>
+<text x="789.1" y="1069" font-size="10" fill="#777">8 §</text>
+<rect x="360.0" y="1080" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1095" font-size="12" fill="#222"><tspan font-weight="bold">73</tspan> The cost of an indirect call</text>
+<text x="366.0" y="1109" font-size="10" fill="#777">9 §</text>
+<rect x="596.0" y="1080" width="181.1" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="602.0" y="1095" font-size="12" fill="#222"><tspan font-weight="bold">74</tspan> Objects built in C</text>
+<text x="602.0" y="1109" font-size="10" fill="#777">12 §</text>
+<rect x="783.1" y="1080" width="214.7" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="789.1" y="1095" font-size="12" fill="#222"><tspan font-weight="bold">75</tspan> Limits, and when not to</text>
+<text x="789.1" y="1109" font-size="10" fill="#777">9 §</text>
+<rect x="190" y="1126" width="1040" height="234" rx="6" fill="#eef1f5"/>
+<text x="200" y="1141" font-size="12" font-weight="bold" fill="#222">Part XII</text>
+<text x="200" y="1156" font-size="11" fill="#444">Reading the standard lib…</text>
+<rect x="360.0" y="1126" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1141" font-size="12" fill="#222"><tspan font-weight="bold">76</tspan> The terrain of the standard…</text>
+<text x="366.0" y="1155" font-size="10" fill="#777">5 §</text>
+<rect x="596.0" y="1126" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="602.0" y="1141" font-size="12" fill="#222"><tspan font-weight="bold">77</tspan> The standard library at a gl…</text>
+<text x="602.0" y="1155" font-size="10" fill="#777">2 §</text>
+<rect x="832.0" y="1126" width="181.1" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="838.0" y="1141" font-size="12" fill="#222"><tspan font-weight="bold">78</tspan> Streams in reality</text>
+<text x="838.0" y="1155" font-size="10" fill="#777">5 §</text>
+<rect x="360.0" y="1166" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1181" font-size="12" fill="#222"><tspan font-weight="bold">79</tspan> The traps of reading and wri…</text>
+<text x="366.0" y="1195" font-size="10" fill="#777">4 §</text>
+<rect x="596.0" y="1166" width="181.1" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="602.0" y="1181" font-size="12" fill="#222"><tspan font-weight="bold">80</tspan> Strings and memory</text>
+<text x="602.0" y="1195" font-size="10" fill="#777">5 §</text>
+<rect x="783.1" y="1166" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="789.1" y="1181" font-size="12" fill="#222"><tspan font-weight="bold">81</tspan> Conversion, allocation, and…</text>
+<text x="789.1" y="1195" font-size="10" fill="#777">6 §</text>
+<rect x="360.0" y="1206" width="221.4" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1221" font-size="12" fill="#222"><tspan font-weight="bold">82</tspan> Character classification</text>
+<text x="366.0" y="1235" font-size="10" fill="#777">5 §</text>
+<rect x="587.4" y="1206" width="120.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="593.4" y="1221" font-size="12" fill="#222"><tspan font-weight="bold">83</tspan> Locales ①</text>
+<text x="593.4" y="1235" font-size="10" fill="#777">7 §</text>
+<rect x="714.1" y="1206" width="120.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="720.1" y="1221" font-size="12" fill="#222"><tspan font-weight="bold">84</tspan> Locales ②</text>
+<text x="720.1" y="1235" font-size="10" fill="#777">6 §</text>
+<rect x="840.7" y="1206" width="174.4" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="846.7" y="1221" font-size="12" fill="#222"><tspan font-weight="bold">85</tspan> Wide characters ①</text>
+<text x="846.7" y="1235" font-size="10" fill="#777">5 §</text>
+<rect x="1021.1" y="1206" width="174.4" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="1027.1" y="1221" font-size="12" fill="#222"><tspan font-weight="bold">86</tspan> Wide characters ②</text>
+<text x="1027.1" y="1235" font-size="10" fill="#777">6 §</text>
+<rect x="360.0" y="1246" width="134.1" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1261" font-size="12" fill="#222"><tspan font-weight="bold">87</tspan> In practice</text>
+<text x="366.0" y="1275" font-size="10" fill="#777">7 §</text>
+<rect x="500.1" y="1246" width="107.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="506.1" y="1261" font-size="12" fill="#222"><tspan font-weight="bold">88</tspan> Numbers</text>
+<text x="506.1" y="1275" font-size="10" fill="#777">4 §</text>
+<rect x="613.3" y="1246" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="619.3" y="1261" font-size="12" fill="#222"><tspan font-weight="bold">89</tspan> Time</text>
+<text x="619.3" y="1275" font-size="10" fill="#777">5 §</text>
+<rect x="711.3" y="1246" width="214.7" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="717.3" y="1261" font-size="12" fill="#222"><tspan font-weight="bold">90</tspan> Diagnostics and control</text>
+<text x="717.3" y="1275" font-size="10" fill="#777">4 §</text>
+<rect x="932.0" y="1246" width="107.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="938.0" y="1261" font-size="12" fill="#222"><tspan font-weight="bold">91</tspan> Signals</text>
+<text x="938.0" y="1275" font-size="10" fill="#777">8 §</text>
+<rect x="1045.2" y="1246" width="161.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="1051.2" y="1261" font-size="12" fill="#222"><tspan font-weight="bold">92</tspan> Non-local jumps</text>
+<text x="1051.2" y="1275" font-size="10" fill="#777">8 §</text>
+<rect x="360.0" y="1286" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1301" font-size="12" fill="#222"><tspan font-weight="bold">93</tspan> What the new standards added…</text>
+<text x="366.0" y="1315" font-size="10" fill="#777">5 §</text>
+<rect x="596.0" y="1286" width="194.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="602.0" y="1301" font-size="12" fill="#222"><tspan font-weight="bold">94</tspan> Working with threads</text>
+<text x="602.0" y="1315" font-size="10" fill="#777">9 §</text>
+<rect x="796.6" y="1286" width="174.4" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="802.6" y="1301" font-size="12" fill="#222"><tspan font-weight="bold">95</tspan> Atomic operations</text>
+<text x="802.6" y="1315" font-size="10" fill="#777">7 §</text>
+<rect x="977.0" y="1286" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="983.0" y="1301" font-size="12" fill="#222"><tspan font-weight="bold">96</tspan> Checked integer arithmetic</text>
+<text x="983.0" y="1315" font-size="10" fill="#777">4 §</text>
+<rect x="360.0" y="1326" width="201.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1341" font-size="12" fill="#222"><tspan font-weight="bold">97</tspan> From macro to keyword</text>
+<text x="366.0" y="1355" font-size="10" fill="#777">6 §</text>
+<rect x="567.3" y="1326" width="228.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="573.3" y="1341" font-size="12" fill="#222"><tspan font-weight="bold">98</tspan> A program's memory layout</text>
+<text x="573.3" y="1355" font-size="10" fill="#777">4 §</text>
+<rect x="801.4" y="1326" width="194.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="807.4" y="1341" font-size="12" fill="#222"><tspan font-weight="bold">99</tspan> Inside the allocator</text>
+<text x="807.4" y="1355" font-size="10" fill="#777">7 §</text>
+<rect x="190" y="1372" width="1040" height="74" rx="6" fill="#f4f6f9"/>
+<text x="200" y="1387" font-size="12" font-weight="bold" fill="#222">Part XIII</text>
+<text x="200" y="1402" font-size="11" fill="#444">Building one program to…</text>
+<rect x="360.0" y="1372" width="154.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1387" font-size="12" fill="#222"><tspan font-weight="bold">100</tspan> What to build</text>
+<text x="366.0" y="1401" font-size="10" fill="#777">3 §</text>
+<rect x="520.2" y="1372" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="526.2" y="1387" font-size="12" fill="#222"><tspan font-weight="bold">101</tspan> Parsing one line accurately</text>
+<text x="526.2" y="1401" font-size="10" fill="#777">2 §</text>
+<rect x="756.2" y="1372" width="228.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="762.2" y="1387" font-size="12" fill="#222"><tspan font-weight="bold">102</tspan> Summing without overflow</text>
+<text x="762.2" y="1401" font-size="10" fill="#777">2 §</text>
+<rect x="990.4" y="1372" width="161.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="996.4" y="1387" font-size="12" fill="#222"><tspan font-weight="bold">103</tspan> I/O boundaries</text>
+<text x="996.4" y="1401" font-size="10" fill="#777">2 §</text>
+<rect x="360.0" y="1412" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1427" font-size="12" fill="#222"><tspan font-weight="bold">104</tspan> Splitting files, the build,…</text>
+<text x="366.0" y="1441" font-size="10" fill="#777">3 §</text>
+<rect x="596.0" y="1412" width="214.7" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="602.0" y="1427" font-size="12" fill="#222"><tspan font-weight="bold">105</tspan> When requirements grow</text>
+<text x="602.0" y="1441" font-size="10" fill="#777">2 §</text>
+<rect x="190" y="1458" width="1040" height="114" rx="6" fill="#eef1f5"/>
+<text x="200" y="1473" font-size="12" font-weight="bold" fill="#222">Part XIV</text>
+<text x="200" y="1488" font-size="11" fill="#444">proven — a new, stable f…</text>
+<rect x="360.0" y="1458" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1473" font-size="12" fill="#222"><tspan font-weight="bold">106</tspan> The five bugs shipped for fi…</text>
+<text x="366.0" y="1487" font-size="10" fill="#777">6 §</text>
+<rect x="596.0" y="1458" width="161.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="602.0" y="1473" font-size="12" fill="#222"><tspan font-weight="bold">107</tspan> What proven is</text>
+<text x="602.0" y="1487" font-size="10" fill="#777">12 §</text>
+<rect x="763.0" y="1458" width="181.1" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="769.0" y="1473" font-size="12" fill="#222"><tspan font-weight="bold">108</tspan> Errors are values</text>
+<text x="769.0" y="1487" font-size="10" fill="#777">5 §</text>
+<rect x="950.1" y="1458" width="161.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="956.1" y="1473" font-size="12" fill="#222"><tspan font-weight="bold">109</tspan> The foundation</text>
+<text x="956.1" y="1487" font-size="10" fill="#777">5 §</text>
+<rect x="360.0" y="1498" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1513" font-size="12" fill="#222"><tspan font-weight="bold">110</tspan> Allocation is a parameter</text>
+<text x="366.0" y="1527" font-size="10" fill="#777">5 §</text>
+<rect x="596.0" y="1498" width="174.4" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="602.0" y="1513" font-size="12" fill="#222"><tspan font-weight="bold">111</tspan> Strings and text</text>
+<text x="602.0" y="1527" font-size="10" fill="#777">6 §</text>
+<rect x="776.4" y="1498" width="214.7" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="782.4" y="1513" font-size="12" fill="#222"><tspan font-weight="bold">112</tspan> Formatting and parsing</text>
+<text x="782.4" y="1527" font-size="10" fill="#777">3 §</text>
+<rect x="360.0" y="1538" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1553" font-size="12" fill="#222"><tspan font-weight="bold">113</tspan> Containers and algorithms</text>
+<text x="366.0" y="1567" font-size="10" fill="#777">7 §</text>
+<rect x="596.0" y="1538" width="181.1" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="602.0" y="1553" font-size="12" fill="#222"><tspan font-weight="bold">114</tspan> The outside world</text>
+<text x="602.0" y="1567" font-size="10" fill="#777">5 §</text>
+<rect x="783.1" y="1538" width="161.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="789.1" y="1553" font-size="12" fill="#222"><tspan font-weight="bold">115</tspan> The boundaries</text>
+<text x="789.1" y="1567" font-size="10" fill="#777">6 §</text>
+<rect x="950.1" y="1538" width="214.7" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="956.1" y="1553" font-size="12" fill="#222"><tspan font-weight="bold">116</tspan> Writing it three times</text>
+<text x="956.1" y="1567" font-size="10" fill="#777">5 §</text>
+<rect x="190" y="1584" width="1040" height="74" rx="6" fill="#f4f6f9"/>
+<text x="200" y="1599" font-size="12" font-weight="bold" fill="#222">Part XV</text>
+<text x="200" y="1614" font-size="11" fill="#444">Closing</text>
+<rect x="360.0" y="1584" width="154.2" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1599" font-size="12" fill="#222"><tspan font-weight="bold">117</tspan> C in practice</text>
+<text x="366.0" y="1613" font-size="10" fill="#777">11 §</text>
+<rect x="520.2" y="1584" width="161.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="526.2" y="1599" font-size="12" fill="#222"><tspan font-weight="bold">118</tspan> Build and test</text>
+<text x="526.2" y="1613" font-size="10" fill="#777">9 §</text>
+<rect x="687.2" y="1584" width="187.8" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="693.2" y="1599" font-size="12" fill="#222"><tspan font-weight="bold">119</tspan> How the work turns</text>
+<text x="693.2" y="1613" font-size="10" fill="#777">8 §</text>
+<rect x="881.0" y="1584" width="201.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="887.0" y="1599" font-size="12" fill="#222"><tspan font-weight="bold">120</tspan> The embedded toolbox</text>
+<text x="887.0" y="1613" font-size="10" fill="#777">2 §</text>
+<rect x="360.0" y="1624" width="194.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
+<text x="366.0" y="1639" font-size="12" fill="#222"><tspan font-weight="bold">121</tspan> Modern C in summary</text>
+<text x="366.0" y="1653" font-size="10" fill="#777">5 §</text>
+<text x="20" y="1716" font-size="11" fill="#777">generated by scripts/make-structure-map.py from book/registry.typ and #prereq</text>
+</svg>

@@ -9,7 +9,7 @@ import pathlib, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 bad = []
 for base in ("book", "book-en"):
-    for sub in ("chapters", "appendix", "front", "back", "parts"):
+    for sub in ("chapters", "appendix", "front", "back", "parts", "exercises"):
         d = root / base / sub
         if not d.is_dir():
             continue

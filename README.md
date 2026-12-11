@@ -1,4 +1,4 @@
-**한국어** | [English](README-en.md) — **Proven C Book v0.112.3** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-ko.pdf) · [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-en.pdf) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-ko-html.zip) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-en-html.zip) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/)
+**한국어** | [English](README-en.md) — **Proven C Book v0.113.0** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-ko.pdf) · [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-en.pdf) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-ko-html.zip) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-en-html.zip) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/)
 
 # Proven C Book — 프로븐 C 라이브러리와 함께하는 현대적 C 입문
 
@@ -15,16 +15,16 @@
 > 기계의 표현과 C의 규칙을 연결하고, [proven](https://github.com/rubidus-api/proven_c_lib)
 > C 라이브러리와 비교 예제로 **그 규칙을 프로그램 설계에 옮기는 과정**을 보여 준다.
 
-- **현재 판**: v0.112.3 — **초안(draft)**
-- **PDF 바로 받기** — [한국어 PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-ko.pdf) · [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-en.pdf) (GitHub 릴리스)
-- **HTML판 묶음(zip)** — [한국어](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-ko-html.zip) · [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.112.3/proven_c_book-v0.112.3-en-html.zip) (웹판 · 글꼴 · 라이선스. 풀어서 `ko/book/index.html` · `en/book/index.html` 을 연다)
+- **현재 판**: v0.113.0 — **초안(draft)**
+- **PDF 바로 받기** — [한국어 PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-ko.pdf) · [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-en.pdf) (GitHub 릴리스)
+- **HTML판 묶음(zip)** — [한국어](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-ko-html.zip) · [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.0/proven_c_book-v0.113.0-en-html.zip) (웹판 · 글꼴 · 라이선스. 풀어서 `ko/book/index.html` · `en/book/index.html` 을 연다)
 - **웹으로 읽기** — [한국어](https://rubidus-api.github.io/proven_c_book/ko/) · [English](https://rubidus-api.github.io/proven_c_book/en/)
 - **서식 예시(style specimen)** — 책에 쓰이는 모든 장치를 한자리에 모아 둔 견본이다.
   각 요소 옆에 그 이름(웹은 CSS 선택자, 텍스트 판은 함수 이름)이 붙어 있다.
   판을 낼 때 웹판과 함께 갱신된다:
   [웹](https://rubidus-api.github.io/proven_c_book/ko/book/style-specimen.html) ·
   [PDF](https://rubidus-api.github.io/proven_c_book/ko/book/style-specimen.pdf)
-- 15부 121장 + 부록 A~Q + 찾아보기 — 한국어판 1,479쪽, 영어판 1,587쪽
+- 15부 121장 + 부록 A~Q + 찾아보기 — 한국어판 1,697쪽, 영어판 1,830쪽
 - 갱신 내역은 [CHANGELOG.md](CHANGELOG.md)에 있다.
 
 ## 이 책을 쓴 까닭
@@ -35,7 +35,7 @@ C 언어와 C가 도는 컴퓨팅 환경은 지난 수십 년 동안 크게 바�
 
 Proven C Book은 C를 처음 배우는 독자부터 입문서를 마친 독자까지를 위한 C 교과서다. 현행 표준인 C23(ISO/IEC 9899:2024)을 기본으로 삼아 기초를 단단히 세우고, 그 위에서 실제 프로그램을 짓고 프로젝트를 꾸리는 데까지 이어 간다. 순수 C로 작은 도구 하나를 끝까지 지어 보고, 같은 문제를 세 가지 설계로 풀어 견주고, 파일을 나누고 시험하는 법을 다룬다. GUI나 웹 프로그램을 완성하는 분야별 제작 교재는 아니지만, 그런 프로그램이 딛고 설 메모리 관리, 오류 처리, 빌드와 시험의 바탕을 다진다.
 
-이 책이 처음부터 끝까지 겨누는 목표는 하나다. C를 더 안전하게 쓰고, 의도한 바를 코드에 분명하게 드러내고, 안전과 성능 사이의 선을 스스로 그을 수 있는 바탕을 독자에게 주는 것이다. 책의 뒷부분(제14부)에서 소개하는 proven C 라이브러리도 같은 목표에서 출발했다. 오류를 값으로 돌려주고, 할당기를 인자로 받고, 검사를 생략하는 함수에는 이름에 `_unchecked`를 붙이는 것처럼, 최근 시스템 프로그래밍 언어들이 자리 잡게 한 관습을 C23으로 옮겨 본 라이브러리다. 그래서 둘을 한 책에서 함께 다룬다. 이 관습은 proven을 쓰지 않는 코드에도 그대로 쓸 수 있다.
+이 책이 처음부터 끝까지 겨누는 목표는 하나다. C를 더 안전하게 쓰고, 의도한 바를 코드에 분명하게 드러내고, 안전과 성능 사이의 선을 스스로 그을 수 있는 바탕을 독자에게 주는 것이다. 책의 뒷부분(제14부)에서 소개하는 proven C 라이브러리도 같은 목표에서 출발했다. 할당기를 명시적으로 넘기고, 문자열과 뷰가 길이를 가지고, 오류를 값으로 돌려주고, 정수 연산을 검사하는 것 --- 최근 시스템 프로그래밍 언어들이 자리 잡게 한 이 관습들을 C23을 적극적으로 받아들여 옮겨 본 라이브러리다. 그래서 둘을 한 책에서 함께 다룬다. 이 관습은 proven을 쓰지 않는 코드에도 그대로 쓸 수 있다.
 
 ## 입문 다음의 질문까지
 
@@ -71,21 +71,28 @@ C++는 목적과 도구에 따라 선택하는 다른 언어이며, C 학습의 
 열린다. 설명 사이에 문답·흔한 오해·실제 사례·반례를 두어, 규칙이 성립하는 조건과
 그 조건을 어겼을 때의 차이를 함께 읽게 했다.
 
-**부마다 연습문제가 있고, 책 끝에 해답이 있다.** 처음부터 읽는다면 첫 프로그램 앞에
+**부마다 연습문제가 있고, 책 끝에 해답이 있다.** 모두 672문제다 --- 개념 251, 실전 277, 작성 144; ★ 258, ★★ 312, ★★★ 102 --- 그리고 부마다 끝에 어느 장의 문제인지 밝히지 않는 「섞어 풀기」가 있다. 작성 문제의 참고 해답은 `examples/exercises/` 에 빌드되고 돌아가는 예제로 들어 있다. 처음부터 읽는다면 첫 프로그램 앞에
 열다섯 장의 배경 설명이 있다. 코드부터 보고 싶다면 헬로 월드를 먼저 살펴보고,
 낯선 개념은 앞 장으로 돌아가 읽어도 좋다.
 
 ## proven으로 배우는 설계 습관
 
 제14부는 [proven C 라이브러리](https://github.com/rubidus-api/proven_c_lib)를 사례로
-C의 반복되는 문제를 공통 API로 다루는 방법을 보여 준다. C23의 새 기능뿐 아니라
-**메모리의 출처, 값의 수명, 실패 후의 상태를 코드에 드러내는 관습**을 다룬다.
+C의 반복되는 문제를 공통 API로 다루는 방법을 보여 준다. 라이브러리의 골자는 다섯이다.
 
-- **할당기를 명시한다.** 함수에 전달하거나 객체에 보관해 메모리를 어디서 얻을지 정한다.
-- **소유와 빌림을 구분한다.** 길이를 지닌 뷰로 복사를 줄이고, 원본을 언제까지 살려 둘지 설명한다.
-- **실패 정책을 나눈다.** 고정 용량에서 거절할지, 일부만 처리할지, 용량을 늘릴지 API로 구분한다.
-- **같은 문제를 비교한다.** 간이 JSON 예제에서 크기 검사·오류 처리·복사가 어떻게 달라지고,
-  대신 어떤 수명 의무가 생기는지 살펴본다.
+- **명시적으로 넘기는 할당기.** 메모리를 잡는 함수만 할당기를 인자로 받는다. 힙·아레나·풀·고정 버퍼를
+  같은 자리에 갈아 끼우고, 실패하는 할당기로 메모리 부족 경로를 시험한다.
+- **길이를 지닌 문자열과 뷰.** 포인터와 길이가 한 값으로 다니고, 소유하는 문자열과 빌린 뷰가 타입으로
+  갈린다. 자르기와 덧붙이기는 경계를 검사한다.
+- **값으로 돌려주는 오류.** `errno` 대신 오류 코드나 `{err, value}` 꾸러미를 돌려주고, `[[nodiscard]]`
+  로 버린 결과를 컴파일러가 알린다.
+- **검사하는 정수 연산.** 크기·색인 셈은 C23 `ckd_add` 계열(없으면 컴파일러 내장 함수)을 거쳐, 넘치면
+  감긴 값 대신 오류를 돌려준다.
+- **C23의 적극적 수용.** 속성과 `<stdckdint.h>` 위에 서 있고, 넘침 검사를 할 수 없는 컴파일러에서는
+  짓지 않고 멈춘다.
+
+이 다섯 위에서 실패 정책(고정 용량에서 거절 · 자름 · 늘림)을 API로 가르고, 간이 JSON 예제로 같은 문제를
+순수 C 와 나란히 짜 보며 크기 검사·오류 처리·복사가 어떻게 달라지고 어떤 수명 의무가 생기는지 살펴본다.
 
 이 관습은 proven을 쓰지 않는 코드에도 적용할 수 있다. 라이브러리를 외우는 데서
 끝내지 않고, 자기 함수와 자료구조의 약속을 정하는 데 연결하는 것이 이 부의 목적이다.
@@ -117,7 +124,7 @@ proven은 호출자의 수명 위반이나 잘못된 할당기 사용을 모두 
 
 ## 이 책이 다른 점
 
-- **실행 결과를 예제에서 가져온다.** 지면에 실리는 예제 281개의 실행 결과는
+- **실행 결과를 예제에서 가져온다.** 지면에 실리는 예제 377개의 실행 결과는
   검증 스크립트가 캡처한다. GCC 14 기준 전수 검증과 Clang 22.1 교차 검증을 기록하며,
   교차에서 건너뛴 5건의 이유는 [건너뜀 목록](docs/example-cross-skip.tsv)에 남긴다.
 - **표준의 규칙과 실측을 구분한다.** 최적화 수준에 따라 달라지는 실행이나
@@ -139,21 +146,19 @@ proven은 호출자의 수명 위반이나 잘못된 할당기 사용을 모두 
 > 따로 대며, 함께 실린 proven 라이브러리의 검증 범위와 한계는 위의 소개·경계
 > 장에 설명한다.
 
-## 장 사이의 의존 관계
+## 책의 구조
 
-각 장 서두의 「먼저 알아야 할 것」이 곧 의존 선언이라, 그것을 그대로 뽑아 관계도로
-그린다. 관계도는 *원고에서 생성하며*, 원고의 의존 선언이 바뀌면 다시 만든다.
+부 · 장 · 절이 어떻게 놓이고 서로 기대는지를 한 장에 그렸다. 원고(`book/registry.typ` 의 부 구성,
+장 서두의 「먼저 알아야 할 것」, 장마다의 절)에서 *생성하는* 그림이라, 원고가 바뀌면 다시 만든다.
 
-[![장 사이의 의존 관계](docs/dependency-graph.svg)](docs/DEPENDENCIES.md)
+[![책의 구조](docs/structure-map.svg)](docs/structure-map.svg)
 
-가로축에는 장을 순서대로 놓고, 호 하나가 의존 하나다 — 왼쪽(기댄 곳)에서
-오른쪽(그 장)으로 걸린다. 호가 길수록 멀리서 끌어오는 것이고, 점이 클수록 여러
-장이 그 장에 기댄다. 뒤 장에 기대는 자리가 있으면 붉은 점선으로 드러난다.
-
-- 표로 보기 — [DEPENDENCIES.md](docs/DEPENDENCIES.md) · [English](docs/DEPENDENCIES-en.md)
-- 더 잔 눈금 — [절 단위 지도](docs/SECTIONS.md): 절별 앞질러 참조·난이도·성격·분량
-- 용어 — [한국어–영어 대조표](docs/TERMS.md): 개념어와 그 정의 장
-- 다시 만들기 — `python3 scripts/make-depgraph.py`, `scripts/section-map.py`, `scripts/check-terms.py`
+- 부마다 한 줄이고, 칸 하나가 장 하나다 --- 번호, 짧은 제목, 그 장의 절 수.
+- 짙은 칸 열둘은 다른 장이 「먼저 알아야 할 것」으로 가장 많이 기대는 *기둥*이다. 막히면 이 장들로 돌아가면 된다.
+- 왼쪽의 호는 뒤 부의 장이 앞 부의 장에 기대는 선언을 부 쌍마다 모은 것이다(3건 이상, 굵을수록 많다).
+- 표로 보기 --- [장별 의존표](docs/DEPENDENCIES.md) · [English](docs/DEPENDENCIES-en.md),
+  [절 단위 지도](docs/SECTIONS.md)(절별 앞질러 참조 · 난이도 · 성격 · 분량), [한국어–영어 용어 대조표](docs/TERMS.md)
+- 다시 만들기 --- `python3 scripts/make-structure-map.py`, `scripts/make-depgraph.py`, `scripts/section-map.py`
 
 ## 예제 직접 돌려 보기
 
