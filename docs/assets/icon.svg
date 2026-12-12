@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
 <rect width="256" height="256" fill="#9b1b30"/>
-<g transform="translate(0 1.5) rotate(-8 128 128)">
-<path fill="#ffffff" d="M78 31H197Q205 31 205 39V171Q205 178 198 178H75A17 17 0 0 0 75 212H200A5 5 0 0 1 200 222H75A27 27 0 0 1 48 195V61A30 30 0 0 1 78 31Z"/>
+<g transform="translate(3.25 0) rotate(-8 128 128)">
+<path fill="#ffffff" d="M78 31H197Q205 31 205 39V171Q205 178 198 178H75A17 17 0 0 0 75 212H172L162 222H75A27 27 0 0 1 48 195V61A30 30 0 0 1 78 31Z"/>
 <path fill="#ecd8b2" d="M74 31.27Q76 31 78 31H80V178H75L74 178.03Z"/>
-<path fill="#ecd8b2" d="M75 185H197Q193 195 197 205H75A10 10 0 0 1 75 185Z"/>
-<path fill="#c96478" d="M143 185H169V205H143Z"/>
-<path fill="#e4a3ae" d="M147 185H165V235L156 228L147 235Z"/>
+<path fill="#ecd8b2" d="M75 185H196L176 205H75A10 10 0 0 1 75 185Z"/>
+<path fill="#c96478" d="M123 185H149V205H123Z"/>
+<path fill="#e4a3ae" d="M127 185H145V235L136 228L127 235Z"/>
 <path fill="#9b1b30" d="M176 75A45 45 0 1 0 176 135L159.6 120.33A23 23 0 1 1 159.6 89.67Z"/>
 </g>
 </svg>

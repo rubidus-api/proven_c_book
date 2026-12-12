@@ -6,6 +6,11 @@ This project follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [v0.113.2] - 2026-12-13
+
+### Changed
+- 책 아이콘과 파비콘의 내지와 뒤표지 끝을 45도로 다듬었다. 큰 아이콘에서는 책갈피 위치와 여백도 조정했다.
+
 ## [v0.113.1] - 2026-12-13
 
 ### Changed
