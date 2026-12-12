@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part XII exercises — Proven C Book</title><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+:root { color-scheme: light dark; --bg:#fafaf8; --bg2:#f2f2f0; --bg3:#e6e6e3; --fg:#141414; --muted:#555555; --line:#c9c9c9; --line-strong:#8a8a8a; --accent:#1a4f8a; --accent-fg:#ffffff; --accent2:#96530f; --honey:#f2b04a; --honey-fg:#2b1d00; --honey-text:#855400; --honey-soft:#fbebc6; --danger:#9b1b30; --ok:#1d6e37; --warn:#855400; --select:#d4dde8;
+  --rule:var(--line); --box-bg:var(--bg2); --code-bg:var(--bg2); --box-rule:var(--line); --link:var(--accent);
+  --tok-c:#3f5b4a; --tok-k:#123c87; --tok-t:#0f5b63; --tok-s:#7a3b0a;
+  --tok-n:#8a2222; --tok-p:#6b2d8a; --tok-x:#555555; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg:#121314; --bg2:#1c1e20; --bg3:#2a2c2f; --fg:#e8e8e8; --muted:#a6a6a6; --line:#3a3d40; --line-strong:#75787c; --accent:#8ab4e8; --accent-fg:#121314; --accent2:#d4883b; --honey:#f2b04a; --honey-fg:#121314; --honey-text:#f2b04a; --honey-soft:#3b311e; --danger:#f07a8c; --ok:#7bcb95; --warn:#f2b04a; --select:#2f3d52;
+    --tok-c:#9fbfa8; --tok-k:#9fc0f0; --tok-t:#7fcbd4; --tok-s:#e0b080;
+  --tok-n:#e79a9a; --tok-p:#c79ae0; --tok-x:#a6a6a6; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#121314; --bg2:#1c1e20; --bg3:#2a2c2f; --fg:#e8e8e8; --muted:#a6a6a6; --line:#3a3d40; --line-strong:#75787c; --accent:#8ab4e8; --accent-fg:#121314; --accent2:#d4883b; --honey:#f2b04a; --honey-fg:#121314; --honey-text:#f2b04a; --honey-soft:#3b311e; --danger:#f07a8c; --ok:#7bcb95; --warn:#f2b04a; --select:#2f3d52;
+  --tok-c:#9fbfa8; --tok-k:#9fc0f0; --tok-t:#7fcbd4; --tok-s:#e0b080;
+  --tok-n:#e79a9a; --tok-p:#c79ae0; --tok-x:#a6a6a6; }
+:root[data-theme="light"] { color-scheme: light; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); line-height:1.75;
+       font-family:"Doc Serif","Noto Serif CJK KR","Noto Serif KR",Georgia,serif; }
+.here-head { display:flex; align-items:center; gap:.8rem; padding:.2rem 0 .5rem;
+  border-bottom:1px solid var(--rule,#ddd); margin-bottom:.5rem; }
+.here-head .sp { flex:1; }
+.here-all { margin-left:auto; font-size:.9rem; }
+.here-x { font:inherit; font-size:.9rem; cursor:pointer; background:none;
+  border:1px solid var(--line-strong); padding:.05rem .45rem;
+  color:inherit; }
+.here-body a, .tf-secs a { display:block; text-decoration:none; padding:.12rem 0;
+  line-height:1.45; }
+.here-body a:hover, .tf-secs a:hover { text-decoration:underline; }
+.here-body a.lv4, .tf-secs a.lv4 { padding-left:1.6rem; font-size:.94rem;
+  color:var(--muted,#555); }
+.tf-no { display:inline-block; min-width:3.2rem; color:var(--muted,#666);
+  font-variant-numeric:tabular-nums; }
+.toc-full .tf-ch { margin:.9rem 0 .15rem; font-weight:700; }
+.toc-full .tf-secs { margin:0 0 .5rem .2rem; border-left:2px solid var(--rule,#e2e2e2);
+  padding-left:.7rem; }
+.toc-full h4.toc-part { margin-top:1.8rem; }
+.toc a.toc-detail { font-weight:700; }
+@media print { .here-btn, .here-panel { display:none; } }
+.bar { position:sticky; top:0; z-index:20; display:flex; flex-wrap:nowrap; gap:.25rem; align-items:center;
+       min-height:44px; padding:0 clamp(.4rem,2vw,1.6rem); background:var(--bg2);
+       border-bottom:1px solid var(--line); font-size:.9rem;
+       font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.bar a { color:var(--fg); text-decoration:none; } .bar a:hover { text-decoration:none; }
+.bar .sp { display:none; }
+main { width:100%; padding:1.6rem clamp(.9rem,3vw,2.5rem) 5rem; }
+.wrap { width:100%; }
+main .wrap { max-width:960px; margin-inline:auto; }
+:root[data-measure="fit"] main .wrap { max-width:none; margin:0; }
+h1,h2,h3,h4 { font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; line-height:1.35;
+  padding-bottom:.18rem; border-bottom:1px solid var(--rule); }
+h1 { font-size:clamp(1.5rem,3.4vw,2.1rem); margin:.2rem 0 .9rem; }
+h2 { font-size:clamp(1.35rem,3vw,1.8rem); margin:0 0 .7rem; padding-bottom:.35rem;
+     border-bottom:2px solid var(--fg); }
+h3 { font-size:clamp(1.05rem,2.2vw,1.25rem); margin:1.5rem 0 .5rem;
+     padding-bottom:.22rem; border-bottom:1.5px solid var(--fg); }
+p { margin:.9rem 0; } a { color:var(--link); }
+main p { text-indent: 1em; }
+.cover p, .note p, .toc p, .float-caption, .metalist p, .memrow p,
+.colophon-meta p, li p, td p, th p, figure p, blockquote p,
+.demo-src p, .demo-out p, pre, pre p,
+.dev-label, p.dev-label { text-indent: 0; }
+.src-note { font-size: .86em; color: var(--muted, #666); }
+.src-note code { font-size: .95em; }
+sup.fnref { font-size: .72em; line-height: 0; vertical-align: super; }
+sup.fnref a { text-decoration: none; padding: 0 .1em; }
+sup.fnref a::before { content: "["; }
+sup.fnref a::after  { content: "]"; }
+.chapter-notes { margin: 3rem 0 1rem; padding-top: .9rem;
+                 border-top: 2px solid var(--rule, #333); }
+.chapter-notes h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
+.chapter-notes ol { margin: 0; padding-left: 1.6em; }
+.chapter-notes li { font-size: .92em; margin: .35em 0; text-indent: 0; }
+.chapter-notes a.fnback { text-decoration: none; }
+.dev p { text-indent: 0; }
+.dev p + p { text-indent: 1em; }
+.dev p:has(> span.dev-label:first-child) { text-indent: 0; }
+.chapter-head p { text-indent: 0; }
+pre,code,kbd { font-family:"Doc Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,monospace; }
+code { background:none; padding:0; font-size:.95em; }
+:not(pre) > code { overflow-wrap:break-word; }
+pre { background:none; border:1px solid var(--fg); border-radius:0;
+      padding:.95rem 1.05rem; overflow-x:auto; line-height:1.6; font-size:.95rem;
+      margin:1.2rem 0; }
+.tok-c { color:var(--tok-c); font-style:italic; }
+.tok-k { color:var(--tok-k); font-weight:700; }
+.tok-s { color:var(--tok-s); }
+.tok-n { color:var(--tok-n); }
+.tok-t { color:var(--tok-t); font-weight:700; }
+.tok-x { color:var(--tok-x); }
+.tok-p { color:var(--tok-p); }
+pre code { background:none; padding:0; }
+.tblwrap { overflow-x:auto; text-align:center; }
+.tblwrap > table { display:inline-table; width:auto; max-width:none; margin:1.1rem 0; }
+table { border-collapse:collapse; margin:1.1rem auto; font-size:.95rem;
+        width:auto; max-width:100%; border:2px solid var(--fg);
+        table-layout:auto; }
+th, td { white-space:normal; }
+th,td { border:1px solid var(--rule); padding:.42rem .6rem; text-align:left; vertical-align:top; }
+th { background:rgba(128,128,128,.16); font-weight:700;
+     border-bottom:2px solid var(--fg);
+     font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+table tr:first-child th, table tr:first-child td { border-bottom:1px solid var(--fg); }
+ul,ol { padding-left:1.4rem; } li { margin:.3rem 0; }
+.float-list { list-style:none; padding-left:0; }
+.float-list li { margin:.12rem 0; }
+.memrow { overflow-x:auto; text-align:center; margin:1.1rem 0 .2rem; }
+.memrow table.mem { display:inline-table; border-collapse:collapse;
+  border:none; margin:0; width:auto; }
+.memrow td.cell { border:1px solid var(--fg); padding:.3rem .5rem;
+  font-family:"Doc Mono","D2Coding",ui-monospace,monospace; font-size:.9rem;
+  text-align:center; background:none; }
+.memrow td.cell.hi { border-width:2px; }
+.memrow td.addr { border:none; padding:.15rem .5rem 0; text-align:center;
+  font-family:"Doc Mono","D2Coding",ui-monospace,monospace; font-size:.82rem;
+  color:var(--muted); }
+.demo { border:1px solid var(--fg); margin:1.15rem 0; }
+.demo > .demo-head { margin:0; padding:.5rem .9rem; text-indent:0;
+  border-bottom:1px solid var(--fg); font-weight:700; font-size:.92rem; }
+.demo-src > .demo-head { font-family:"Doc Mono","D2Coding",ui-monospace,monospace; }
+.demo-in > .demo-head, .demo-out > .demo-head {
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.demo > .demo-body { padding:0; }
+.demo > .demo-body pre { border:none; border-radius:0; margin:0;
+  padding:.6rem .9rem; }
+.dev { margin:1.15rem 0; padding:0; background:none; border:none; border-radius:0; }
+.dev > .dev-label { border-left:4px solid var(--fg);
+  padding:.1rem .8rem .25rem .8rem; margin:0 0 .34rem; }
+.dev > .dev-body { border-left:2px solid var(--box-rule);
+  padding:.35rem .8rem .35rem .8rem; margin:0; }
+.dev > .dev-body > *:first-child { margin-top:0; }
+.dev > .dev-body > *:last-child { margin-bottom:0; }
+.float-caption { text-align:center; font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif;
+  font-size:.92rem; color:var(--muted); margin:.35rem 0 1.2rem; }
+figure { margin:1.2rem 0; }
+figure.tbl table { margin-bottom:.2rem; }
+figure.tbl { text-align:center; }
+.dev > p:first-child { margin-top:0; } .dev > p:last-child { margin-bottom:0; }
+.dev-label { font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-weight:700;
+             font-size:.92rem; color:var(--muted); margin-bottom:.4rem; }
+.dev.open { border:none; border-radius:0; background:none;
+  padding:0; margin:.75rem 0; }
+.dev.open > .dev-label { margin:0 0 .34rem; padding:.1rem .8rem .25rem .8rem;
+  text-indent:0; border-left:4px solid var(--fg);
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-weight:700;
+  font-size:.98rem; color:var(--fg); text-transform:none; letter-spacing:0; }
+.dev.open > .open-body { margin:0; padding:.35rem .8rem;
+  border-left:2px solid var(--box-rule); }
+.dev.open > .open-body > *:first-child { margin-top:0; }
+.dev.open > .open-body > *:last-child { margin-bottom:0; }
+.dev.open > .open-body > * { margin:.4rem 0; }
+.dev.open > .open-body > *:first-child { margin-top:0; }
+.dev.open > .open-body > *:last-child { margin-bottom:0; }
+.dev.open .open-body > ol.qlist { margin:0; padding-left:1.35rem; }
+.dev.open ol.qlist li { margin:.18rem 0; padding-left:.15rem; }
+.dev.open ol.qlist li::marker { color:var(--muted); font-weight:700; }
+.dev.open .qa-a { border:none; border-left:2px solid var(--box-rule);
+  padding:.06rem 0 .06rem .7rem; margin:.32rem 0 0; }
+.prereq .dev-label, .deepqa .dev-label, .why .dev-label,
+.organizer .dev-label, .questions .dev-label {
+  text-transform:none; letter-spacing:0; font-size:1.12rem; font-weight:700;
+  color:var(--fg); margin-bottom:.45rem; }
+.deepqa .qa-a { border-left:2px solid var(--muted); padding-left:.75rem; }
+.qa-box { border:none; margin:1.15rem 0; }
+.qa-box .dev { margin:0; border:none; border-radius:0; padding:0; background:none; }
+.qa-box .qa-q { border-left:4px solid var(--fg);
+  padding:.1rem .8rem .25rem .8rem; margin:0; }
+.qa-box .qa-a { border:none; border-left:2px solid var(--box-rule);
+  padding:.35rem .8rem; margin:.34rem 0 0; }
+.qa-box .qa-q > p, .qa-box .qa-a > p { margin:0; }
+.dev.recap { border:none; background:none; padding:0; margin:1.15rem 0; }
+.dev.recap > .dev-label { margin:0 0 .34rem; padding:.1rem .8rem .25rem .8rem;
+  text-indent:0; border-left:4px solid var(--fg);
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-weight:700;
+  font-size:.95rem; color:var(--fg); }
+.dev.recap > .dev-body > p, .dev.recap > .dev-body > div:not(.demo),
+.dev.recap > .dev-body > figure { margin:.3rem 0; padding:0; }
+.dev > .dev-body > .demo { margin:.7rem 0; }
+.deepqa .qa-a { border-left:2px solid var(--muted); padding-left:.75rem; }
+.qa-q .dev-label, .qa-a .dev-label, .deepqa .qa-a .dev-label {
+  display:inline; margin-bottom:0; }
+.qa-q .dev-label + p, .qa-a .dev-label + p { display:inline; }
+.qa-q .dev-label, .qa-q .dev-label + p {
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-weight:700;
+  color:var(--fg); font-size:1rem; }
+.qa-a .dev-label { color:var(--muted); }
+.qa-a .dev-label + p { font-family:inherit; font-weight:400; }
+span.dev-label { display:inline; font-size:1rem; margin:0; }
+.dev.misconception, .dev.realcase, .dev.antipattern, .dev.mathbox,
+.dev.platform, .dev.recap {
+  border:none; border-radius:0; background:none; padding:0; margin:1.15rem 0; }
+.dev.misconception > .dev-label, .dev.realcase > .dev-label,
+.dev.antipattern > .dev-label, .dev.mathbox > .dev-label,
+.dev.platform > .dev-label, .dev.recap > .dev-label {
+  margin:0 0 .34rem; padding:.1rem .8rem .25rem .8rem; text-indent:0;
+  border-left:4px solid var(--fg);
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-weight:700;
+  font-size:.95rem; color:var(--fg); }
+.dev > .dev-body > p, .dev > .dev-body > div:not(.demo),
+.dev > .dev-body > figure, .dev > .open-body > p {
+  margin:.35rem 0; padding:0; }
+.bar .menu-btn { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+  min-width:38px; min-height:38px; padding:0; font:inherit; font-size:1.25rem; line-height:1;
+  color:var(--fg); background:none; border:0; cursor:pointer; text-decoration:none; }
+.bar .back, .bar .bar-nav .nb { flex:0 0 auto; display:inline-flex; align-items:center; gap:.3em;
+  min-height:32px; padding:0 .65rem; border:1px solid var(--line); background:var(--bg);
+  color:var(--fg); font-weight:600; white-space:nowrap; text-decoration:none; }
+.bar .menu-btn[aria-expanded="true"] { background:var(--bg3); }
+.bar .place { flex:1 1 auto; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+  padding:0 .35rem; }
+.bar .place strong a { color:var(--honey-text); }
+.bar .place .cur { color:var(--fg); }
+.bar .bar-nav { flex:0 0 auto; display:flex; gap:.3rem; align-items:center; white-space:nowrap; }
+.bar .bar-nav .off { color:var(--muted); border-color:var(--line); opacity:.45; }
+.bar .back:hover, .bar .menu-btn:hover, .bar .bar-nav a.nb:hover, .bar .place a:hover { background:var(--bg3); }
+.dev p, .dev div, .dev ul, .dev ol, .qa-box p, .qa-box div {
+  margin-top:.4rem; margin-bottom:.4rem; }
+.dev > *:first-child, .qa-box .dev > *:first-child { margin-top:0; }
+.dev > *:last-child, .qa-box .dev > *:last-child { margin-bottom:0; }
+.dev ul, .dev ol { padding-left:1.3rem; }
+.dev li { margin:.15rem 0; }
+.dev.antipattern > .dev-label { border-left-style:solid; }
+.dev.mathbox { font-size:.95rem; }
+.note { border:1px solid var(--rule); background:none; padding:.65rem .9rem;
+        margin:0 0 1.6rem; font-size:.9rem; }
+.cover { text-align:center; margin:1.4rem 0 2rem; padding-bottom:1.2rem; }
+.cover h1 { font-size:clamp(1.9rem,5vw,2.9rem); margin:0; letter-spacing:.01em;
+            padding-bottom:0; border-bottom:none; }
+.cover p { margin:.45rem 0; }
+.cover-sub { font-size:clamp(1rem,2.2vw,1.2rem); color:var(--fg); }
+.badge { display:inline-block; margin-top:.5rem; padding:.16rem .6rem;
+         border:1px solid var(--fg); font-size:.8rem; font-weight:700;
+         font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.cover-meta { color:var(--muted); font-size:.9rem;
+              font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.cover-author { margin-top:1.1rem; font-size:1.05rem; }
+.cover-links { font-size:.87rem; }
+.cover-links a { margin:0 .6rem; }
+.cover-blurb { max-width:44rem; margin:1.7rem auto 0; font-size:.95rem; color:var(--muted); }
+.cover-blurb p { margin:.5rem 0; }
+.metalist { display:grid; grid-template-columns:max-content 1fr; gap:.35rem 1.2rem;
+  margin:.6rem 0 1rem; }
+.metalist dt { color:var(--muted); font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif;
+  font-size:.92rem; }
+.metalist dd { margin:0; }
+.colophon-meta { display:grid; grid-template-columns:max-content 1fr; gap:.35rem 1.2rem;
+                 margin:1.2rem 0 1.8rem; font-size:.93rem; }
+.colophon-meta dt { color:var(--muted);
+                    font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-size:.88rem; }
+.colophon-meta dd { margin:0; }
+.colophon { font-size:.93rem; }
+.colophon > div { margin:.9rem 0; padding-left:.9rem; border-left:1px solid var(--rule); }
+figure.fig { margin:1.6rem 0; text-align:center; }
+figure.fig img { max-width:100%; height:auto; }
+figure.fig figcaption { margin-top:.5rem; font-size:.92rem; color:var(--muted); }
+@media (prefers-color-scheme: dark) { figure.fig img { filter:invert(1) hue-rotate(180deg); } }
+:root[data-theme="dark"] figure.fig img { filter:invert(1) hue-rotate(180deg); }
+:root[data-theme="light"] figure.fig img { filter:none; }
+.toc { columns:24rem; column-gap:2.4rem; }
+.toc-part { break-inside:avoid; margin:1.1rem 0 .3rem; font-size:.95rem; letter-spacing:.02em;
+            font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.toc > .toc-part:first-child, .toc > .toc-keep:first-child > .toc-part, .toc-full > .toc-part:first-child { margin-top:0; }
+.toc-front { margin-bottom:.4rem; }
+.toc-group { padding-left:.85rem; }
+.toc-keep, .toc a { break-inside:avoid; }
+.toc a { display:block; padding:.28rem 0; text-decoration:none; }
+.toc a:hover { text-decoration:underline; }
+.nav { display:flex; gap:1rem; align-items:center; margin-top:3rem; padding-top:1rem;
+       border-top:1px solid var(--rule); font-size:.9rem;
+       font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.nav .sp { flex:1 1 auto; }
+code.style-name { font-family:"Doc Mono","D2Coding",ui-monospace,monospace;
+  font-size:.72em; color:var(--muted); background:var(--rule);
+  padding:.05em .35em; border-radius:3px; white-space:nowrap;
+  font-weight:400; letter-spacing:0; }
+.dev.open > .dev-label { padding-top:.42rem; padding-bottom:.42rem; }
+.dev.open > .open-body { padding-top:.4rem; padding-bottom:.4rem; }
+.dev.open > .open-body > p { margin:.6rem 0; }
+.dev > .dev-body { padding-top:.5rem; padding-bottom:.5rem; }
+.dev > .dev-body > p, .dev > .dev-body > div:not(.demo),
+.dev > .dev-body > figure { margin:.55rem 0; }
+main { line-height:1.85; }
+p { margin:1.15rem 0; }
+h2 { margin-top:2.4rem; }
+h3 { margin-top:2rem; }
+li { margin:.3rem 0; }
+h1, h2, h3, h4 { border-bottom-color:var(--box-rule) !important; }
+.toc { line-height:1.45; }
+.toc a { padding:.16rem 0; }
+.toc-part { margin:.85rem 0 .2rem; }
+.metalist { line-height:1.45; gap:.2rem 1.2rem; }
+.metalist dt, .metalist dd { margin:0; }
+.demo { border-color:var(--box-rule); }
+.demo > .demo-head { border-bottom-color:var(--box-rule); }
+.dev > .dev-label,
+.dev.open > .dev-label,
+.qa-box .qa-q,
+.dev.misconception > .dev-label, .dev.realcase > .dev-label,
+.dev.antipattern > .dev-label, .dev.mathbox > .dev-label,
+.dev.platform > .dev-label, .dev.recap > .dev-label {
+  border-left-color:var(--box-rule); }
+.dev > .dev-body,
+.dev > .open-body,
+.dev.open .qa-a,
+.qa-box .qa-a,
+.deepqa .qa-a { border-left-color:var(--box-rule); }
+.dev, .dev *, .qa-box, .qa-box *, .demo, .demo *,
+h1, h2, h3, h4, .colophon > div {
+  border-color:var(--box-rule); }
+.tbl table, .tbl th, .tbl td { border-color:initial; }
+.dev.open > .open-body,
+.dev.open > .qa-a,
+.dev.open .qa-a,
+.dev.deepqa .qa-a,
+.qa-box > .qa-a,
+.qa-box > .qa-q { border-left-color:var(--box-rule); }
+.bar .bar-toc { font-size:1.15em; line-height:1; text-decoration:none; }
+.dev, .dev-body, .open-body, .qa-box, .qa-q, .qa-a, .dev-label,
+.toc-full, .toc-full .tf-secs { line-height:inherit; font-size:1rem; }
+.dev > .dev-body > p, .dev > .open-body > p,
+.qa-box .qa-q > p, .qa-box .qa-a > p { margin:1.15rem 0; }
+.dev > .dev-body > *:first-child, .dev > .open-body > *:first-child,
+.qa-box .qa-q > p:first-child, .qa-box .qa-a > p:first-child { margin-top:0; }
+.dev > .dev-body > *:last-child, .dev > .open-body > *:last-child,
+.qa-box .qa-q > p:last-child, .qa-box .qa-a > p:last-child { margin-bottom:0; }
+.dev > .dev-label, .dev.open > .dev-label { font-size:.98rem; line-height:1.4; }
+h1,h2,h3,h4 { padding-bottom:.34rem; }
+h1 { margin:.2rem 0 1.3rem; }
+h2 { padding-bottom:.42rem; margin-bottom:1.15rem; }
+h3 { padding-bottom:.36rem; margin-bottom:.95rem; }
+.dev.open > .open-body > * { margin:.3rem 0; }
+.dev.open > .open-body > p { margin:.5rem 0; }
+.dev.open > .open-body > div { margin:.15rem 0; }
+.dev.open ul, .dev.open ol { margin:.3rem 0; }
+.dev.open li, .dev.open ol.qlist li { margin:0; }
+.dev.open > .open-body > *:first-child { margin-top:0; }
+.dev.open > .open-body > *:last-child { margin-bottom:0; }
+.dev.open .qa-a > p { margin:.35rem 0; }
+.dev, .dev *, .qa-box, .qa-box *, .demo, .demo *,
+h1, h2, h3, h4, .colophon > div { border-color:var(--box-rule); }
+.tbl table, .tbl th, .tbl td { border-color:initial; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+  outline:2px solid var(--accent2); outline-offset:2px; }
+:target, h1, h2, h3, h4, [id] { scroll-margin-top:4.2rem; }
+.skip { position:absolute; left:-9999px; top:0; z-index:30;
+        background:var(--bg); color:var(--fg); border:1px solid var(--fg);
+        padding:.5rem .8rem; font-size:.9rem; text-decoration:none; }
+.skip:focus { left:.5rem; top:.5rem; }
+.here-panel { position:fixed; top:46px; left:clamp(.2rem,1vw,1rem); z-index:19;
+  width:min(32rem, calc(100vw - .4rem)); max-height:calc(100vh - 54px); overflow:auto;
+  padding:.7rem .9rem .9rem; border:1px solid var(--line); --k:var(--line-strong);
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-size:.9rem; line-height:1.4;
+  background:
+    linear-gradient(var(--k),var(--k)) left top / 8px 3px no-repeat,
+    linear-gradient(var(--k),var(--k)) left top / 3px 8px no-repeat,
+    linear-gradient(var(--k),var(--k)) right top / 8px 3px no-repeat,
+    linear-gradient(var(--k),var(--k)) right top / 3px 8px no-repeat,
+    linear-gradient(var(--k),var(--k)) left bottom / 8px 3px no-repeat,
+    linear-gradient(var(--k),var(--k)) left bottom / 3px 8px no-repeat,
+    linear-gradient(var(--k),var(--k)) right bottom / 8px 3px no-repeat,
+    linear-gradient(var(--k),var(--k)) right bottom / 3px 8px no-repeat,
+    color-mix(in srgb, var(--bg) 97%, transparent); }
+.here-panel .tools { display:flex; flex-wrap:wrap; gap:.3rem .4rem; align-items:center;
+  margin-bottom:.6rem; }
+.tool, .segb { font:inherit; font-size:.88rem; color:var(--fg); background:none;
+  border:1px solid var(--line-strong); padding:0 .6rem; min-height:30px;
+  display:inline-flex; align-items:center; text-decoration:none; cursor:pointer; white-space:nowrap; }
+.tool:hover, .segb:hover, .nav a:hover, .here-panel .here-body a:hover { background:var(--bg3); }
+.segb[aria-pressed="true"] { background:var(--select); border-color:var(--accent); font-weight:700; }
+.tool, .segb, .bar a, .bar button, .nav a, .here-panel a { transition:background-color .08s; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+main a { text-decoration:underline; text-decoration-color:var(--box-rule);
+  text-underline-offset:2px; }
+main a:hover { background:var(--box-bg); text-decoration-color:var(--link); }
+main .toc a, main .toc-full a, main .here-body a { text-decoration:none; }
+main .toc a:hover, main .toc-full a:hover { background:var(--box-bg); text-decoration:underline; }
+.setbox { margin:0 0 .6rem; }
+.setrow { display:flex; flex-wrap:wrap; gap:.4rem .5rem; align-items:center; margin:.35rem 0; }
+.setlbl { min-width:4.2rem; font-size:.82rem; font-weight:700; }
+.seg { display:inline-flex; flex-wrap:wrap; gap:.25rem; }
+.col { display:inline-flex; align-items:center; gap:.3rem; }
+.col input[type=color] { width:2rem; height:1.4rem; padding:0; border:1px solid var(--line-strong);
+  background:none; cursor:pointer; }
+.setnote { margin:.5rem 0 0; font-size:.82rem; }
+.here-panel .ver { font-size:.82rem; color:var(--muted); padding:.2rem .45rem .2rem 0;
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; white-space:nowrap; }
+.demo pre, .demo pre code {
+  white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; }
+.demo > .demo-body { overflow-x:visible; }
+.plink {
+  margin-left: .4em; font-weight: 400; text-decoration: none;
+  color: var(--muted, #888); opacity: 0;
+}
+h3:hover > .plink, h4:hover > .plink,
+h3 > .plink:focus, h4 > .plink:focus { opacity: 1; }
+@media (hover: none) { .plink { opacity: .45; } }
+.searchbox { margin:.6em 0 0; }
+.searchbox input[type=search] {
+  width: 100%; padding: .45em .6em; font: inherit;
+  border: 1px solid var(--line-strong);
+  background: var(--bg); color: var(--fg);
+}
+.search-hint { color: var(--muted, #777); font-size: .85em; margin:.3em 0 0; }
+.search-results { list-style: none; padding: 0; margin: .5em 0 0; }
+.search-results li { margin: .15em 0; }
+.search-results .where { color: var(--muted, #777); font-size: .85em; margin-left: .4em; }
+@media (max-width: 900px), (orientation: portrait) {
+  :root:not([data-layout="desktop"]) .bar .place .cur { display:none; }
+  :root:not([data-layout="desktop"]) .bar .back,
+  :root:not([data-layout="desktop"]) .bar .bar-nav .nb { min-height:40px; padding:0 .5rem; }
+}
+@media (max-width: 480px) {
+  :root:not([data-layout="desktop"]) .bar .bar-nav .prev .lbl,
+  :root:not([data-layout="desktop"]) .bar .bar-nav .next .lbl { display:none; }
+  :root:not([data-layout="desktop"]) .bar .bar-nav .nb { min-width:44px; justify-content:center; }
+  :root:not([data-layout="desktop"]) .bar { gap:.2rem; }
+}
+:root[data-layout="mobile"] .bar .place .cur { display:none; }
+:root[data-layout="mobile"] .bar .back, :root[data-layout="mobile"] .bar .bar-nav .nb { min-height:40px; padding:0 .5rem; }
+:root[data-layout="mobile"] main .wrap { max-width:34rem; }
+@media (pointer: coarse), (max-width: 900px) {
+  .bar .menu-btn { min-width:44px; min-height:44px; }
+  .tool, .segb { min-height:38px; }
+}
+@media print { .bar, .here-panel { display:none; } }
+
+body { font-family:"Doc Serif","Noto Serif",Georgia,"Noto Serif CJK KR",serif; }
+h1,h2,h3,h4,.bar,.dev-label,.toc-part,.cover-meta,.badge,
+.colophon-meta dt { font-family:"Noto Sans",system-ui,"Noto Sans CJK KR",sans-serif; }
+pre,code,kbd { font-family:"Noto Sans Mono",ui-monospace,SFMono-Regular,Menlo,monospace; }
+</style>
+<script>(function(){try{var L=localStorage,o='pcb-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="Menu" title="Menu">☰</button><a class="back" href="index.html" title="Back">← <span class="lbl">Back</span></a><span class="place"><strong><a href="index.html">Proven C Book</a></strong><span class="cur"> › Part XII ex…</span></span><span class="bar-nav"><a class="nb prev" href="ch99.html">‹ <span class="lbl">Prev</span></a><a class="nb toc" href="index.html"><span class="lbl">TOC</span></a><a class="nb next" href="ch100.html"><span class="lbl">Next</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="setbox" id="setbox"><div class="setrow"><span class="setlbl">Language</span><span class="seg"><a class="segb" href="../../ko/book/">한국어</a></span></div><div class="setrow"><span class="setlbl">Text width</span><span class="seg" id="s-width"><button type="button" class="segb" data-width="960">960</button><button type="button" class="segb" data-width="fit">Fit the window</button></span></div><div class="setrow"><span class="setlbl">Layout</span><span class="seg" id="s-layout"><button type="button" class="segb" data-layout="auto">Auto</button><button type="button" class="segb" data-layout="desktop">PC</button><button type="button" class="segb" data-layout="mobile">Mobile</button></span></div><div class="setrow"><span class="setlbl">Theme</span><span class="seg"><button type="button" class="segb" data-theme="auto">System</button><button type="button" class="segb" data-theme="light">Light</button><button type="button" class="segb" data-theme="dark">Dark</button></span></div><div class="setrow"><span class="setlbl">Colours</span><label class="col"><span>Text</span><input type="color" id="s-fg"></label><label class="col"><span>Background</span><input type="color" id="s-bg"></label><label class="col"><span>Link</span><input type="color" id="s-link"></label></div><p class="setnote">Settings are kept in this browser only.</p></div><div class="tools"><span class="ver">v0.113.2</span><a class="tool" href="toc.html">▤ Detailed contents</a><a class="tool" href="https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.2/proven_c_book-v0.113.2-en.pdf">⤓ PDF</a><a class="tool" href="https://github.com/rubidus-api/proven_c_book" title="This book on GitHub">Git</a><a class="tool" href="https://rubidus-api.github.io/" title="rubidus-api.github.io --- every published project">⌂ All projects</a><a class="tool" href="https://github.com/rubidus-api" title="github.com/rubidus-api --- every repository">≡ All repos</a></div><div class="here-head"><strong>Contents of this chapter</strong></div><div class="here-body"><a class="lv3" href="#sx1"><span class="tf-no"></span>Mixed practice</a></div></div>
+<main id="content"><div class="wrap">
+<h2>Part XII exercises</h2><div></div><p>Problems drawn from the chapters of Part XII (Reading the standard library), chapters 76–99. The answers are collected by part at the back of the book, in “Answers to the exercises”. Each problem carries its kind (concept, applied, write) and stars (★ basic, ★★, ★★★), and the “Mixed practice” at the end does not say which chapter a problem comes from. If one defeats you, learn from the explanation in the answer.</p><div id="ex-12-20">Exercise 12-1 · Applied ★ · Chapter 76<br>A name is read with <code>char name[16]; scanf("%s", name);</code>. What is missing, and how should it be written? (<a href="answers.html#ans-12-20">answer</a>)</div><div id="ex-12-19">Exercise 12-2 · Applied ★★ · Chapter 76<br>After <code>scanf("%d", &amp;k);</code>, one character is read with <code>scanf("%c", &amp;ch);</code>. Typing <code>3</code> Enter, <code>x</code> Enter gave <code>ch</code> the value 10 on this machine. Why not <code>'x'</code>? How is the format fixed? (<a href="answers.html#ans-12-19">answer</a>)</div><div id="ex-12-1">Exercise 12-3 · Concept ★★ · Chapter 76<br>″<code>%f</code> to print a <code>float</code>, <code>%lf</code> for a <code>double</code>“ — how far is this rule right? Answer separately for <code>printf</code> and <code>scanf</code>. (<a href="answers.html#ans-12-1">answer</a>)</div><div id="ex-12-22">Exercise 12-4 · Concept ★ · Chapter 77<br>″It is in the standard library, so it is safe and runs the same everywhere“ — judge this. Give three counterexamples. (<a href="answers.html#ans-12-22">answer</a>)</div><div id="ex-12-23">Exercise 12-5 · Concept ★★ · Chapter 77<br>In a C23 freestanding implementation for a microcontroller with no operating system, which of <code>uint8_t</code> from <code>&lt;stdint.h></code>, <code>memcpy</code> and <code>strdup</code> from <code>&lt;string.h></code>, and <code>printf</code> from <code>&lt;stdio.h></code> does the standard promise <strong>must be there</strong>? What is the criterion behind the split? (<a href="answers.html#ans-12-23">answer</a>)</div><div id="ex-12-2"><p>Exercise 12-6 · Applied ★ · Chapter 78<br>A loop that copies a file one byte at a time. With some files it stops part-way, and on some machines it never ends. Why?</p><pre><code data-lang="c"><strong><span class="tok-t">char</span></strong> c<span class="tok-x">;</span>
+<strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span><span class="tok-x">(</span>c <strong><span class="tok-x">=</span></strong> <strong>fgetc</strong><strong><span class="tok-x">(</span></strong><strong>f</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">)</span> <strong><span class="tok-x">!=</span></strong> EOF<span class="tok-x">)</span>
+    <strong>fputc</strong><strong><span class="tok-x">(</span></strong><strong>c</strong><strong><span class="tok-x">,</span></strong><strong> out</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span></code></pre><p>(<a href="answers.html#ans-12-2">answer</a>)</p></div><div id="ex-12-24"><p>Exercise 12-7 · Applied ★★ · Chapter 78<br><code>nums.txt</code> holds <code>1</code>, <code>2</code> and <code>3</code>, one per line. What does the code below print? Answer with the value run on this machine, and explain why.</p><pre><code data-lang="c"><strong><span class="tok-t">int</span></strong> x <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">,</span> sum <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">!</span></strong><strong>feof</strong><strong><span class="tok-x">(</span></strong><strong>f</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+    <strong>fscanf</strong><strong><span class="tok-x">(</span></strong><strong>f</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-x">&amp;</span></strong><strong>x</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    sum <strong><span class="tok-x">+=</span></strong> x<span class="tok-x">;</span>
+<span class="tok-x">}</span>
+<strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> sum</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span></code></pre><p>(<a href="answers.html#ans-12-24">answer</a>)</p></div><div id="ex-12-25">Exercise 12-8 · Applied ★★ · Chapter 78<br>Lines were counted with <code>char line[8];</code> and <code>while (fgets(line, sizeof line, f)) lines++;</code>, and one line of twenty characters was counted as 3. What happened, and what must be checked to count lines correctly? (<a href="answers.html#ans-12-25">answer</a>)</div><div id="ex-12-26">Exercise 12-9 · Write ★★ · Chapter 78<br>Write <code>long count_lines(FILE *f)</code>. Read with <code>getc</code>, count a last line as a line even without a newline, and return −1 on a <strong>read error</strong> — tell end of file and read error apart. (<a href="answers.html#ans-12-26">answer</a>)</div><div id="ex-12-28">Exercise 12-10 · Applied ★ · Chapter 79<br>An age is read with <code>scanf("%d", &amp;age);</code>, then a name with <code>fgets(name, sizeof name, stdin);</code>. Typing <code>30</code> Enter, <code>Kim</code> Enter, <code>printf("[%s]\n", name);</code> printed only a newline between the brackets. Why? How is it fixed? (<a href="answers.html#ans-12-28">answer</a>)</div><div id="ex-12-4">Exercise 12-11 · Applied ★★ · Chapter 79<br><code>sprintf</code> was replaced with <code>snprintf(buf, sizeof buf, "%s/%s", dir, name);</code> with the remark “now it is safe”. What risk remains, and how do you detect it? (<a href="answers.html#ans-12-4">answer</a>)</div><div id="ex-12-29"><p>Exercise 12-12 · Applied ★★ · Chapter 79<br>Write a review comment on this code that makes a temporary file. Give the alternative within the standard and the one when POSIX is allowed.</p><pre><code data-lang="c"><strong><span class="tok-t">char</span></strong> name<span class="tok-x">[</span>L_tmpnam<span class="tok-x">]</span><span class="tok-x">;</span>
+<strong>tmpnam</strong><strong><span class="tok-x">(</span></strong><strong>name</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+FILE <strong><span class="tok-x">*</span></strong>f <strong><span class="tok-x">=</span></strong> <strong>fopen</strong><strong><span class="tok-x">(</span></strong><strong>name</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">w</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span></code></pre><p>(<a href="answers.html#ans-12-29">answer</a>)</p></div><div id="ex-12-31">Exercise 12-13 · Write ★★ · Chapter 79<br>Write <code>bool join_path(char *dst, size_t cap, const char *dir, const char *name)</code>. It stores <code>dir/name</code> in <code>dst</code> and returns <code>false</code> if the result is cut. Test it with <code>cap</code> equal to 16, <code>"/tmp"</code>, and <code>"a.txt"</code> and <code>"a-very-long-name.txt"</code>. (<a href="answers.html#ans-12-31">answer</a>)</div><div id="ex-12-35">Exercise 12-14 · Concept ★ · Chapter 80<br>On this machine <code>strcmp("apple", "banana")</code> was −1 and <code>strcmp("b", "a")</code> was 1. So sorting code was written with <code>if (strcmp(a, b) == -1)</code>. What is it relying on? (<a href="answers.html#ans-12-35">answer</a>)</div><div id="ex-12-5">Exercise 12-15 · Applied ★★ · Chapter 80<br>To pull a buffer forward by one place, someone wrote <code>memcpy(buf, buf + 1, n - 1);</code>. What is the problem? Answer the objection “but <code>memcpy</code> is faster”. (<a href="answers.html#ans-12-5">answer</a>)</div><div id="ex-12-32">Exercise 12-16 · Applied ★★ · Chapter 80<br>What does <code>char dst[4]; strncpy(dst, "abcd", sizeof dst); printf("%s\n", dst);</code> print? GCC 14.2 on this machine flagged the line with <code>-Wstringop-truncation</code> under <code>-Wall -Werror</code>. What does that warning tell you? What happens when the source length is decided at run time? (<a href="answers.html#ans-12-32">answer</a>)</div><div id="ex-12-33"><p>Exercise 12-17 · Applied ★★★ · Chapter 80<br>To wipe a secret key after use, <code>memset(key, 0, sizeof key);</code> was placed at the end of the function. Looking at the <code>-O2</code> assembly from GCC 14.2 and Clang 19.1 on this machine, there was no <code>memset</code> at all. Why did it vanish? What is C23’s answer, and what had to be used with this machine’s glibc 2.41?</p><pre><code data-lang="c"><strong><span class="tok-t">void</span></strong> <strong>handle</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">char</span></strong> key<span class="tok-x">[</span><span class="tok-n">32</span><span class="tok-x">]</span><span class="tok-x">;</span>
+    <strong>use</strong><strong><span class="tok-x">(</span></strong><strong>key</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong>memset</strong><strong><span class="tok-x">(</span></strong><strong>key</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-n">0</span></strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-k">sizeof</span></strong><strong> key</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<span class="tok-x">}</span></code></pre><p>(<a href="answers.html#ans-12-33">answer</a>)</p></div><div id="ex-12-37"><p>Exercise 12-18 · Applied ★ · Chapter 81<br>Write a review comment on these two lines.</p><pre><code data-lang="c">buf <strong><span class="tok-x">=</span></strong> <strong>realloc</strong><strong><span class="tok-x">(</span></strong><strong>buf</strong><strong><span class="tok-x">,</span></strong><strong> new_size</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">!</span></strong>buf<span class="tok-x">)</span> <strong><span class="tok-k">return</span></strong> <strong><span class="tok-x">-</span></strong><span class="tok-n">1</span><span class="tok-x">;</span></code></pre><p>(<a href="answers.html#ans-12-37">answer</a>)</p></div><div id="ex-12-36">Exercise 12-19 · Write ★★★ · Chapter 81<br>Write <code>char *read_line(FILE *f)</code>. It reads a line of unknown length to its end and returns it as a newly allocated string (with the newline dropped); it returns <code>nullptr</code> at end of file with nothing read or when allocation fails. Handle a <code>realloc</code> failure correctly when the buffer grows. (<a href="answers.html#ans-12-36">answer</a>)</div><div id="ex-12-39">Exercise 12-20 · Concept ★★★ · Chapter 81<br>This machine’s <code>RAND_MAX</code> is 2147483647. If numbers from 0 to 999999999 are drawn with <code>rand() % 1000000000</code>, what is the ratio of the probabilities of the most and least frequent values? Which values come up more often? (<a href="answers.html#ans-12-39">answer</a>)</div><div id="ex-12-41">Exercise 12-21 · Concept ★ · Chapter 81<br><code>atoi("0")</code> and <code>atoi("abc")</code> are both 0. Why is that a problem? With what does <code>strtol</code> tell the two apart? (<a href="answers.html#ans-12-41">answer</a>)</div><div id="ex-12-7">Exercise 12-22 · Applied ★ · Chapter 82<br>To classify characters, someone wrote <code>if (isalpha(c))</code>, with <code>c</code> a <code>char</code> and input containing UTF-8 Korean. What goes outside the contract? How is it fixed? (<a href="answers.html#ans-12-7">answer</a>)</div><div id="ex-12-42">Exercise 12-23 · Applied ★★ · Chapter 82<br>If the bytes of <code>"café"</code>, saved as UTF-8, are counted one by one with <code>isalpha((unsigned char)*p)</code>, what comes out on this machine in the C locale? Why not 4? (<a href="answers.html#ans-12-42">answer</a>)</div><div id="ex-12-8">Exercise 12-24 · Applied ★ · Chapter 83<br><code>setlocale(LC_ALL, "ko_KR.UTF-8");</code> was called and its return value ignored. Dates and Korean text that printed fine on the development machine came out broken once deployed in a container. What happened? (<a href="answers.html#ans-12-8">answer</a>)</div><div id="ex-12-43">Exercise 12-25 · Concept ★★ · Chapter 83<br>Which locale does a program that never calls <code>setlocale</code> use when it starts? What effect does the user’s environment variable <code>LANG=ko_KR.UTF-8</code> have then? What does asking with <code>setlocale(LC_ALL, nullptr)</code> give on this machine? (<a href="answers.html#ans-12-43">answer</a>)</div><div id="ex-12-44"><p>Exercise 12-26 · Write ★★ · Chapter 83<br>Fill in the two lines to put at the start of the program. Date and character handling follow the user’s environment, but the decimal point of numbers that machines read must always be <code>.</code>. If the user’s locale is not on this machine, say so on standard error and carry on in the C locale.</p><pre><code data-lang="c"><em><span class="tok-c">/*</span></em><em><span class="tok-c"> (1) follow the user's environment --- report failure </span></em><em><span class="tok-c">*/</span></em>
+<em><span class="tok-c">/*</span></em><em><span class="tok-c"> (2) tie only number formatting to C </span></em><em><span class="tok-c">*/</span></em></code></pre><p>(<a href="answers.html#ans-12-44">answer</a>)</p></div><div id="ex-12-9">Exercise 12-27 · Applied ★ · Chapter 84<br>A program reading <code>0.5</code> from a settings file with <code>strtod</code> gained <code>setlocale(LC_ALL, "")</code> to follow the user’s locale, and then read <code>0.5</code> as 0 for a German user. Why? How should numbers for display and numbers for exchange be kept apart? (<a href="answers.html#ans-12-9">answer</a>)</div><div id="ex-12-45">Exercise 12-28 · Concept ★★ · Chapter 84<br>On this machine <code>strcmp("Zebra", "apfel")</code> was negative, and in the <code>en_US.UTF-8</code> locale <code>strcoll("Zebra", "apfel")</code> was positive. What does each compare? With which should a list shown to people, and the keys used for a binary search, be sorted? (<a href="answers.html#ans-12-45">answer</a>)</div><div id="ex-12-46">Exercise 12-29 · Applied ★★★ · Chapter 84<br>After loading a certain plug-in, a server that writes JSON began to emit <code>1.5</code> as <code>1,5</code>. The plug-in’s initialisation function contained <code>setlocale(LC_ALL, "");</code>. Why did the whole server change? If the server runs several threads, what gets worse? How should a library deal with the locale? (<a href="answers.html#ans-12-46">answer</a>)</div><div id="ex-12-48">Exercise 12-30 · Concept ★ · Chapter 85<br>On this machine <code>MB_CUR_MAX</code> was 1 when the program started and became 6 after <code>setlocale(LC_ALL, "en_US.UTF-8")</code>. <code>MB_LEN_MAX</code> was 16. What is the difference between them? With which do you size an array that holds one multibyte character? (<a href="answers.html#ans-12-48">answer</a>)</div><div id="ex-12-10">Exercise 12-31 · Applied ★ · Chapter 85<br>Reading from a network 4096 bytes at a time and converting to wide characters with <code>mbrtowc</code>, someone treated <code>(size_t)-2</code> as an error, and now and then a perfectly good Korean character vanished at the end of a buffer. What was misread? (<a href="answers.html#ans-12-10">answer</a>)</div><div id="ex-12-47">Exercise 12-32 · Concept ★ · Chapter 85<br>In the <code>en_US.UTF-8</code> locale, the three bytes <code>ED 95 9C</code> of the Hangul syllable U+D55C were passed to <code>mbrtowc(&amp;wc, p + i, 1, &amp;st)</code> <strong>one byte at a time</strong>. Write the three return values in order and say what each means. Answer with the result run on this machine. (<a href="answers.html#ans-12-47">answer</a>)</div><div id="ex-12-50">Exercise 12-33 · Applied ★ · Chapter 86<br><code>wprintf(L"wide\n");</code> was called after <code>printf("hello\n");</code>, and on this machine <code>wide</code> did not appear and <code>wprintf</code> returned −1. What happened? (<a href="answers.html#ans-12-50">answer</a>)</div><div id="ex-12-51">Exercise 12-34 · Concept ★★ · Chapter 86<br>″Write a <code>wchar_t</code> array to a file as it is, and Linux and Windows can exchange the same text“ — judge this. What should be written to the file instead? (<a href="answers.html#ans-12-51">answer</a>)</div><div id="ex-12-49">Exercise 12-35 · Concept ★★ · Chapter 86<br>What are the <code>strlen</code> of the UTF-8 string <code>"한글\U0001F600"</code> (U+1F600 is the grinning-face emoji) and the length of the wide string <code>mbsrtowcs</code> turns it into, on this machine (Linux)? Why is the same wide string one longer on Windows? (<a href="answers.html#ans-12-49">answer</a>)</div><div id="ex-12-54">Exercise 12-36 · Concept ★ · Chapter 87<br>A file name <code>café</code> received from macOS and a <code>café</code> typed on Linux came out different under <code>strcmp</code>. Looking at the bytes, one was <code>63 61 66 C3 A9</code> and the other <code>63 61 66 65 CC 81</code>. What differs? How should they be compared? (<a href="answers.html#ans-12-54">answer</a>)</div><div id="ex-12-52">Exercise 12-37 · Write ★★★ · Chapter 87<br>Write <code>bool utf8_valid(const unsigned char *s, size_t n)</code>. Reject everything that must be refused even when the byte pattern is right — overlong encodings (<code>C0 AF</code> is <code>/</code>), surrogates (U+D800–DFFF), anything beyond U+10FFFF, and characters cut off at the end. (<a href="answers.html#ans-12-52">answer</a>)</div><div id="ex-12-53">Exercise 12-38 · Write ★★ · Chapter 87<br>Write <code>size_t utf8_count(const char *s)</code>, which counts the code points of a string already checked to be valid UTF-8. What does it give for <code>"café"</code> (é as one code point) and for <code>"e\xCC\x81"</code> (e plus a combining mark) — both show on screen as a single é? (<a href="answers.html#ans-12-53">answer</a>)</div><div id="ex-12-55">Exercise 12-39 · Concept ★ · Chapter 88<br>After <code>double x = NAN;</code>, are <code>x == x</code>, <code>x != x</code>, <code>isnan(x)</code> and <code>x == NAN</code> each true or false? (<a href="answers.html#ans-12-55">answer</a>)</div><div id="ex-12-56">Exercise 12-40 · Applied ★ · Chapter 88<br>An <code>if (isnan(x))</code> check was added to filter NaNs out of the input, but after the build changed to <code>-O2 -ffast-math</code>, NaNs went straight through. The assembly that GCC 14.2 and Clang 19.1 on this machine made for <code>int bad(double x) { return isnan(x); }</code> was in both cases just <code>xor eax, eax</code> and <code>ret</code>. What happened? (<a href="answers.html#ans-12-56">answer</a>)</div><div id="ex-12-99">Exercise 12-41 · Concept ★★ · Chapter 88<br>″Comparing reals is safe with an epsilon, as in <code>fabs(a - b) &lt; 1e-9</code>″ — judge this. On this machine the <code>double</code> right after 1e9 was about 1.19e-7 larger than 1e9, and <code>1e-12</code> and <code>2e-12</code> came out “equal” by this test. (<a href="answers.html#ans-12-99">answer</a>)</div><div id="ex-12-58">Exercise 12-42 · Applied ★ · Chapter 89<br>To measure “how long the job took”, <code>clock()</code> was called before and after and divided by <code>CLOCKS_PER_SEC</code>. As a test, <code>sleep(2)</code> was put in between, and on this machine it gave 0.000 seconds, while the difference of <code>time()</code> was 2 seconds. Why? With what should elapsed time be measured? (<a href="answers.html#ans-12-58">answer</a>)</div><div id="ex-12-57"><p>Exercise 12-43 · Applied ★★ · Chapter 89<br>To mean 15 August 2026, a <code>struct tm</code> was filled like this and, after <code>mktime</code>, printed with <code>strftime(buf, sizeof buf, "%Y-%m-%d", &amp;t)</code>. What is printed?</p><pre><code data-lang="c"><strong><span class="tok-t">struct</span></strong> tm t <strong><span class="tok-x">=</span></strong> <span class="tok-x">{</span><span class="tok-n">0</span><span class="tok-x">}</span><span class="tok-x">;</span>
+t<span class="tok-x">.</span>tm_year <strong><span class="tok-x">=</span></strong> <span class="tok-n">2026</span><span class="tok-x">;</span> t<span class="tok-x">.</span>tm_mon <strong><span class="tok-x">=</span></strong> <span class="tok-n">8</span><span class="tok-x">;</span> t<span class="tok-x">.</span>tm_mday <strong><span class="tok-x">=</span></strong> <span class="tok-n">15</span><span class="tok-x">;</span> t<span class="tok-x">.</span>tm_isdst <strong><span class="tok-x">=</span></strong> <strong><span class="tok-x">-</span></strong><span class="tok-n">1</span><span class="tok-x">;</span>
+<strong>mktime</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">&amp;</span></strong><strong>t</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span></code></pre><p>(<a href="answers.html#ans-12-57">answer</a>)</p></div><div id="ex-12-59">Exercise 12-44 · Write ★★ · Chapter 89<br>Write a program that measures the time one job takes. Use the clock that never goes back (C23’s <code>TIME_MONOTONIC</code>), but make it build even with a library that does not know that name, and check the return value of <code>timespec_get</code>. This machine’s glibc 2.41 headers did not define <code>TIME_MONOTONIC</code>. (<a href="answers.html#ans-12-59">answer</a>)</div><div id="ex-12-61"><p>Exercise 12-45 · Applied ★ · Chapter 90<br>A file that saved fine in the debug build was left with its last few lines missing in the release built with <code>-DNDEBUG</code>. The save function ended like this. What happened?</p><pre><code data-lang="c"><strong>assert</strong><strong><span class="tok-x">(</span></strong><strong>fclose</strong><strong><span class="tok-x">(</span></strong><strong>f</strong><strong><span class="tok-x">)</span></strong><strong> </strong><strong><span class="tok-x">==</span></strong><strong> </strong><strong><span class="tok-n">0</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span></code></pre><p>(<a href="answers.html#ans-12-61">answer</a>)</p></div><div id="ex-12-11"><p>Exercise 12-46 · Applied ★★ · Chapter 90<br>To find the reason for a failure through <code>errno</code>, this was written. What is wrong?</p><pre><code data-lang="c"><strong><span class="tok-t">long</span></strong> v <strong><span class="tok-x">=</span></strong> <strong>strtol</strong><strong><span class="tok-x">(</span></strong><strong>s</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-x">&amp;</span></strong><strong>end</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-n">10</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>errno <strong><span class="tok-x">==</span></strong> ERANGE<span class="tok-x">)</span>
+    <strong>puts</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">out of range</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span></code></pre><p>(<a href="answers.html#ans-12-11">answer</a>)</p></div><div id="ex-12-62">Exercise 12-47 · Concept ★★ · Chapter 90<br>Where <code>fopen</code> failed, the code first called <code>log_line("open failed");</code> (a function that writes a line to a log file), and then printed the reason with <code>perror(path);</code>. Can the printed reason be trusted? How should it be written? (<a href="answers.html#ans-12-62">answer</a>)</div><div id="ex-12-63">Exercise 12-48 · Concept ★★ · Chapter 90<br>Of the four below, sort out which places to guard with <code>assert</code> and which to check with <code>if</code> and report to the caller. (a) an age the user typed, (b) a promise that a static function in the same file “never receives a null”, (c) a <code>malloc</code> failure, (d) the fact that an array index your own code computed is in range. (<a href="answers.html#ans-12-63">answer</a>)</div><div id="ex-12-66">Exercise 12-49 · Concept ★ · Chapter 91<br>If a system call such as <code>write</code> is called inside a signal handler, what must be saved at the start of the handler and restored at its end? If not, what happens in the main flow? (<a href="answers.html#ans-12-66">answer</a>)</div><div id="ex-12-12">Exercise 12-50 · Applied ★ · Chapter 91<br>A <code>SIGINT</code> handler logged with <code>printf("interrupted\n");</code>. It worked in testing, but under heavy load in production the program sometimes hung. Why? What should a handler do? (<a href="answers.html#ans-12-12">answer</a>)</div><div id="ex-12-64">Exercise 12-51 · Write ★★ · Chapter 91<br>Write a program that, on receiving <code>Ctrl+C</code> (<code>SIGINT</code>), finishes the pass it is on and ends normally. The handler only raises one flag. So the test can be repeated, send the signal to yourself with <code>raise(SIGINT)</code> on the third pass. (<a href="answers.html#ans-12-64">answer</a>)</div><div id="ex-12-13">Exercise 12-52 · Concept ★ · Chapter 92<br>A return point was set with <code>setjmp</code>, the local variable <code>count</code> was changed in between, and control came back with <code>longjmp</code>. Can <code>count</code>’s value be trusted after the return? What must be added? And what does <code>longjmp</code> <strong>not</strong> do for you? (<a href="answers.html#ans-12-13">answer</a>)</div><div id="ex-12-68">Exercise 12-53 · Concept ★★ · Chapter 92<br>″If a <code>SIGSEGV</code> handler escapes to a safe place with <code>longjmp</code>, the program can keep running“ — judge this. (<a href="answers.html#ans-12-68">answer</a>)</div><div id="ex-12-67">Exercise 12-54 · Applied ★★ · Chapter 92<br>A parser was made to return with <code>longjmp</code> to the top-level <code>setjmp</code> point when it hits an error deep inside. A server running for hours kept growing in memory. The parser makes nodes with <code>malloc</code> at each step and <code>free</code>s them when the step ends. What leaks? How is it fixed? (<a href="answers.html#ans-12-67">answer</a>)</div><div id="ex-12-14">Exercise 12-55 · Concept ★ · Chapter 93<br>″Use the <code>_s</code> functions (<code>strcpy_s</code> and the like) and you are safe“ — name the three things to check. (<a href="answers.html#ans-12-14">answer</a>)</div><div id="ex-12-69">Exercise 12-56 · Applied ★★ · Chapter 93<br>Code that built fine on Windows gave an <code>implicit declaration</code> error at <code>strcpy_s</code> when moved to Linux. Even with <code>#define __STDC_WANT_LIB_EXT1__ 1</code>, <code>__STDC_LIB_EXT1__</code> was not defined with this machine’s glibc. What does that mean? How do you stay portable? (<a href="answers.html#ans-12-69">answer</a>)</div><div id="ex-12-70">Exercise 12-57 · Concept ★ · Chapter 93<br>What old problem does each of <code>strdup</code>, <code>memccpy</code> and <code>memset_explicit</code>, which C23 brought into <code>&lt;string.h></code>, solve? (<a href="answers.html#ans-12-70">answer</a>)</div><div id="ex-12-73"><p>Exercise 12-58 · Applied ★ · Chapter 94<br>Write a review comment on this code in a consumer thread.</p><pre><code data-lang="c"><strong>mtx_lock</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">&amp;</span></strong><strong>qlock</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>items <strong><span class="tok-x">==</span></strong> <span class="tok-n">0</span><span class="tok-x">)</span>
+    <strong>cnd_wait</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">&amp;</span></strong><strong>not_empty</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-x">&amp;</span></strong><strong>qlock</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<strong>take_item</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<strong>mtx_unlock</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">&amp;</span></strong><strong>qlock</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span></code></pre><p>(<a href="answers.html#ans-12-73">answer</a>)</p></div><div id="ex-12-71">Exercise 12-59 · Applied ★★ · Chapter 94<br>Two threads each do <code>counter += 1</code> a million times on the same <code>long counter</code>, without a lock. On this machine, the build at <code>-O0</code> printed 1424332 and 930227 in two runs, while the build at <code>-O2</code> printed 2000000 both times. Is the <code>-O2</code> version fixed? (<a href="answers.html#ans-12-71">answer</a>)</div><div id="ex-12-72">Exercise 12-60 · Write ★★ · Chapter 94<br>Rewrite the counter of <a href="#ex-12-71">12-59</a> guarded by an <code>mtx_t</code> so that it always gives 2000000. Check the return values of <code>mtx_init</code>, <code>thrd_create</code> and <code>mtx_lock</code>, and wait only for the threads that were created. (<a href="answers.html#ans-12-72">answer</a>)</div><div id="ex-12-74"><p>Exercise 12-61 · Applied ★ · Chapter 94<br>A server ran well until, after receiving one bad request, it stopped answering every request. CPU use was 0. The request handler was like this. What happened?</p><pre><code data-lang="c"><strong>mtx_lock</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">&amp;</span></strong><strong>table_lock</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">!</span></strong><strong>valid</strong><strong><span class="tok-x">(</span></strong><strong>req</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">)</span>
+    <strong><span class="tok-k">return</span></strong> <strong><span class="tok-x">-</span></strong><span class="tok-n">1</span><span class="tok-x">;</span>
+<strong>update</strong><strong><span class="tok-x">(</span></strong><strong>table</strong><strong><span class="tok-x">,</span></strong><strong> req</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<strong>mtx_unlock</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">&amp;</span></strong><strong>table_lock</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span></code></pre><p>(<a href="answers.html#ans-12-74">answer</a>)</p></div><div id="ex-12-75">Exercise 12-62 · Write ★ · Chapter 95<br>Write the counter of <a href="#ex-12-72">12-60</a> with an atomic add from <code>&lt;stdatomic.h></code> instead of a lock. (<a href="answers.html#ans-12-75">answer</a>)</div><div id="ex-12-15">Exercise 12-63 · Concept ★ · Chapter 95<br>In a lock-free stack, because a CAS succeeded, someone concluded “nobody touched the value in between”. Describe a scenario where this conclusion is wrong, and give its name. (<a href="answers.html#ans-12-15">answer</a>)</div><div id="ex-12-76"><p>Exercise 12-64 · Applied ★★★ · Chapter 95<br>The producer fills <code>data</code> and then raises a flag; the consumer sees the flag and reads <code>data</code>. Write a review comment on a change that made the flag <code>relaxed</code>, saying “it ran thousands of times on x86 without trouble”.</p><pre><code data-lang="c"><em><span class="tok-c">/*</span></em><em><span class="tok-c"> producer </span></em><em><span class="tok-c">*/</span></em>                                  <em><span class="tok-c">/*</span></em><em><span class="tok-c"> consumer </span></em><em><span class="tok-c">*/</span></em>
+data <strong><span class="tok-x">=</span></strong> <span class="tok-n">42</span><span class="tok-x">;</span>                                      <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">!</span></strong><strong>atomic_load_explicit</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">&amp;</span></strong><strong>ready</strong><strong><span class="tok-x">,</span></strong>
+<strong>atomic_store_explicit</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">&amp;</span></strong><strong>ready</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-n">1</span></strong><strong><span class="tok-x">,</span></strong><strong>                        memory_order_relaxed</strong><strong><span class="tok-x">)</span></strong><strong><span class="tok-x">)</span></strong> <span class="tok-x">{</span> <span class="tok-x">}</span>
+                      memory_order_relaxed<span class="tok-x">)</span><span class="tok-x">;</span>    <strong>use</strong><strong><span class="tok-x">(</span></strong><strong>data</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span></code></pre><p>(<a href="answers.html#ans-12-76">answer</a>)</p></div><div id="ex-12-77">Exercise 12-65 · Concept ★★ · Chapter 95<br>″A race condition is a probabilistic problem where values occasionally come out wrong. If that is rare enough, it is worth putting up with for speed“ — judge this. (<a href="answers.html#ans-12-77">answer</a>)</div><div id="ex-12-16">Exercise 12-66 · Concept ★ · Chapter 96<br>″With <code>ckd_add</code>, <code>ckd_sub</code> and <code>ckd_mul</code>, worrying about integer overflow is over“ — name three things that remain. (<a href="answers.html#ans-12-16">answer</a>)</div><div id="ex-12-79"><p>Exercise 12-67 · Applied ★★ · Chapter 96<br>To guard against overflow, the check was made <strong>after</strong> the addition. Looking at the <code>-O2</code> assembly from GCC 14.2 on this machine, this function was just <code>lea eax, [rdi+rsi]</code> and <code>ret</code> — where did the check go?</p><pre><code data-lang="c"><strong><span class="tok-t">int</span></strong> <strong>add</strong><span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> a<span class="tok-x">,</span> <strong><span class="tok-t">int</span></strong> b<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>b <strong><span class="tok-x">></span></strong> <span class="tok-n">0</span> <strong><span class="tok-x">&amp;&amp;</span></strong> a <strong><span class="tok-x">+</span></strong> b <strong><span class="tok-x">&lt;</span></strong> a<span class="tok-x">)</span>
+        <strong><span class="tok-k">return</span></strong> <strong><span class="tok-x">-</span></strong><span class="tok-n">1</span><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> a <strong><span class="tok-x">+</span></strong> b<span class="tok-x">;</span>
+<span class="tok-x">}</span></code></pre><p>(<a href="answers.html#ans-12-79">answer</a>)</p></div><div id="ex-12-80">Exercise 12-68 · Write ★★ · Chapter 96<br>Write <code>int *make_table(size_t rows, size_t cols)</code>. It allocates <code>rows × cols</code> <code>int</code>s, but if computing the number of cells or of bytes exceeds <code>size_t</code>, it allocates nothing and returns <code>nullptr</code>. Use <code>&lt;stdckdint.h></code>. (<a href="answers.html#ans-12-80">answer</a>)</div><div id="ex-12-82">Exercise 12-69 · Concept ★ · Chapter 97<br><code>[[nodiscard]] int f(void);</code> was declared, and <code>f();</code> and <code>(void)f();</code> were written. What did GCC 14.2 and Clang 19.1 on this machine do? Is “with <code>[[nodiscard]]</code> attached, checking the return value is guaranteed” right? (<a href="answers.html#ans-12-82">answer</a>)</div><div id="ex-12-81">Exercise 12-70 · Applied ★★ · Chapter 97<br>After <code>int d = isdigit((unsigned char)'5');</code>, <code>if (d == true)</code> was false on this machine. Printing <code>d</code> gave 2048. What is wrong? (<a href="answers.html#ans-12-81">answer</a>)</div><div id="ex-12-17">Exercise 12-71 · Concept ★★ · Chapter 97<br>″Using <code>nullptr</code> reduces null-dereference accidents“ — judge this. What does <code>nullptr</code> actually prevent? (<a href="answers.html#ans-12-17">answer</a>)</div><div id="ex-12-83">Exercise 12-72 · Concept ★ · Chapter 98<br>In a running Linux process, which region does each of the four below live in — read-only data, initialised data, zero-initialised data (BSS), stack or heap? (a) the string literal <code>"hello"</code>, (b) <code>int count;</code> outside any function, (c) <code>int n = 3;</code> inside a function, (d) the block returned by <code>malloc(64)</code>. (<a href="answers.html#ans-12-83">answer</a>)</div><div id="ex-12-84">Exercise 12-73 · Applied ★ · Chapter 98<br>A program with <code>char buf[4 * 1024 * 1024];</code> inside a function ran fine on Linux and died at once on Windows. On this machine <code>ulimit -s</code> was 8192. What differs? How is it fixed? (<a href="answers.html#ans-12-84">answer</a>)</div><div id="ex-12-85">Exercise 12-74 · Concept ★★ · Chapter 98<br>″In embedded work too, just use <code>malloc</code>. It is a standard function“ — judge this for a microcontroller with a few kilobytes of RAM. (<a href="answers.html#ans-12-85">answer</a>)</div><div id="ex-12-88">Exercise 12-75 · Concept ★ · Chapter 99<br>What extra does C23’s <code>free_sized(p, n)</code> tell? What happens if <code>n</code> is wrong? On this machine’s glibc 2.41, code calling <code>free_sized</code> failed with <code>implicit declaration</code> — what does that mean? (<a href="answers.html#ans-12-88">answer</a>)</div><div id="ex-12-86">Exercise 12-76 · Applied ★★★ · Chapter 99<br>A program that wrote 40 bytes into a block allocated with 24 was fine at the write, then much later died at a <code>free</code>, printing <code>double free or corruption (out)</code> (glibc 2.41 on this machine). Why did it blow up at the <code>free</code> and not at the write? What do you use to catch such a bug at the write? (<a href="answers.html#ans-12-86">answer</a>)</div><div id="ex-12-87">Exercise 12-77 · Concept ★★ · Chapter 99<br>Millions of small blocks were allocated and then <strong>almost all</strong> freed, yet the process memory (RSS) shown by <code>top</code> did not go down. The leak checker said nothing leaked. Why? (<a href="answers.html#ans-12-87">answer</a>)</div><h3 id="sx1">Mixed practice<a class="plink" href="#sx1" aria-label="Link to this section" title="Link to this section">#</a></h3><div></div><div id="ex-12-89">Exercise 12-78 · Write ★★★<br>Write <code>int copy_file(const char *src, const char *dst)</code>. It returns 0 on success and −1 on failure, and on failure reports to standard error which file failed and why. Check every place where writing can fail. (<a href="answers.html#ans-12-89">answer</a>)</div><div id="ex-12-21">Exercise 12-79 · Applied ★★★<br><code>long n = 3000000000; printf("%d\n", n);</code> printed <code>-1294967296</code> on this machine, and GCC warned under <code>-Wformat</code>. How is it fixed? What changes on Windows (LLP64), where <code>long</code> is 32 bits? (<a href="answers.html#ans-12-21">answer</a>)</div><div id="ex-12-27">Exercise 12-80 · Concept ★★<br>“The file size is <code>ftell(f)</code> after <code>fseek(f, 0, SEEK_END)</code>” — give the conditions under which this idiom is right and those under which it is wrong. (<a href="answers.html#ans-12-27">answer</a>)</div><div id="ex-12-90">Exercise 12-81 · Write ★★★<br>Write <code>bool parse_long(const char *s, long *out)</code>. It returns <code>true</code> only when the <strong>whole</strong> string is one <code>long</code> — an empty string, <code>"12abc"</code> and an out-of-range number all give <code>false</code>. Use <code>strtol</code>. (<a href="answers.html#ans-12-90">answer</a>)</div><div id="ex-12-3">Exercise 12-82 · Applied ★★<br>A function that saves results to a file checks only the result of <code>fopen</code> and discards the return values of <code>fprintf</code> and <code>fclose</code>. What happens on the day the disk is full? Name every place where it can fail. (<a href="answers.html#ans-12-3">answer</a>)</div><div id="ex-12-30"><p>Exercise 12-83 · Applied ★★★<br>The program below was run as <code>./prog 2>&amp;1 | cat</code>. Predict the order of the three lines on the screen. Answer with the result run on this machine and give the reason.</p><pre><code data-lang="c"><strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">1 out</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<strong>fprintf</strong><strong><span class="tok-x">(</span></strong><strong>stderr</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">2 err</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">3 out</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span></code></pre><p>(<a href="answers.html#ans-12-30">answer</a>)</p></div><div id="ex-12-91">Exercise 12-84 · Write ★★<br>Write <code>char *concat(const char *a, const char *b)</code>, which allocates and returns a new string joining the two. Guard against overflow when computing the allocation size, and return <code>nullptr</code> on failure. (<a href="answers.html#ans-12-91">answer</a>)</div><div id="ex-12-34">Exercise 12-85 · Applied ★★<br>Two structures <code>struct s { char c; int n; }</code> were filled with identical members, yet <code>memcmp(&amp;x, &amp;y, sizeof x)</code> said “different”. What differs? How should they be compared? (<a href="answers.html#ans-12-34">answer</a>)</div><div id="ex-12-6">Exercise 12-86 · Applied ★<br>A comma-separated line was split with <code>strtok</code>; the original string was damaged, and when another function used <code>strtok</code> in the middle, the results came out a mess. Which properties of <code>strtok</code> caused each symptom? (<a href="answers.html#ans-12-6">answer</a>)</div><div id="ex-12-92">Exercise 12-87 · Write ★★<br>Write <code>bool iso_time(time_t t, char *buf, size_t cap)</code>. It writes <code>t</code> into <code>buf</code> as UTC in the form <code>"1970-01-01T00:00:00Z"</code> and returns <code>false</code> if the buffer is too small. Hint: <code>strftime</code> returns 0 when the buffer is too small. <code>gmtime</code> returns a static buffer, so use POSIX’s <code>gmtime_r</code> (also brought into C23). (<a href="answers.html#ans-12-92">answer</a>)</div><div id="ex-12-40">Exercise 12-88 · Applied ★★<br>Ending with <code>exit(0);</code> after <code>printf("saved");</code> prints <code>saved</code>, but changing that spot to <code>_Exit(0);</code> produced 0 bytes of output on this machine. What differs? How does this connect with the last log line of a program that dies by <code>abort</code> not showing up? (<a href="answers.html#ans-12-40">answer</a>)</div><div id="ex-12-38">Exercise 12-89 · Write ★★<br>Write a <code>qsort</code> comparator that sorts an <code>int</code> array in ascending order. A colleague’s <code>return *(const int *)a - *(const int *)b;</code> “sorted” <code>{INT_MIN, 1, INT_MAX, -5, 0}</code> into <code>1 2147483647 -2147483648 -5 0</code> on this machine — test with the same array. (<a href="answers.html#ans-12-38">answer</a>)</div><div id="ex-12-93">Exercise 12-90 · Write ★★★<br>Write a program that reads one integer per line from standard input and prints the sum. A line that is not a number (<code>abc</code>, <code>12x</code>) is reported to standard error with its line number and skipped. If the sum overflows <code>long long</code>, report it and stop. (<a href="answers.html#ans-12-93">answer</a>)</div><div id="ex-12-18"><p>Exercise 12-91 · Applied ★★★<br>This function upper-cases an <code>ISO-8859-1</code> byte string. Its author wrote: “Because every iteration checks <code>o &lt; cap</code>, it never overflows the buffer.” For what input and <code>cap</code> does this claim fail? How should the check be fixed, and how does <code>cap - o >= 2</code> differ from <code>o + 1 &lt; cap</code>?</p><pre><code data-lang="c"><strong><span class="tok-t">size_t</span></strong> <strong>upcase_latin1</strong><span class="tok-x">(</span><strong><span class="tok-k">const</span></strong> <strong><span class="tok-t">unsigned</span></strong> <strong><span class="tok-t">char</span></strong> <strong><span class="tok-x">*</span></strong>src<span class="tok-x">,</span> <strong><span class="tok-t">size_t</span></strong> len<span class="tok-x">,</span>
+                     <strong><span class="tok-t">unsigned</span></strong> <strong><span class="tok-t">char</span></strong> <strong><span class="tok-x">*</span></strong>dst<span class="tok-x">,</span> <strong><span class="tok-t">size_t</span></strong> cap<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">size_t</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">,</span> o <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+    <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span>i <strong><span class="tok-x">&lt;</span></strong> len <strong><span class="tok-x">&amp;&amp;</span></strong> o <strong><span class="tok-x">&lt;</span></strong> cap<span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-t">unsigned</span></strong> <strong><span class="tok-t">char</span></strong> c <strong><span class="tok-x">=</span></strong> src<span class="tok-x">[</span>i<strong><span class="tok-x">++</span></strong><span class="tok-x">]</span><span class="tok-x">;</span>
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>c <strong><span class="tok-x">==</span></strong> <span class="tok-x">0x</span><span class="tok-n">DF</span><span class="tok-x">)</span> <span class="tok-x">{</span>            <em><span class="tok-c">/*</span></em><em><span class="tok-c"> German sharp s (0xDF) -> SS in ISO-8859-1 </span></em><em><span class="tok-c">*/</span></em>
+            dst<span class="tok-x">[</span>o<strong><span class="tok-x">++</span></strong><span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> <span class="tok-s">'</span><span class="tok-s">S</span><span class="tok-s">'</span><span class="tok-x">;</span>
+            dst<span class="tok-x">[</span>o<strong><span class="tok-x">++</span></strong><span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> <span class="tok-s">'</span><span class="tok-s">S</span><span class="tok-s">'</span><span class="tok-x">;</span>
+        <span class="tok-x">}</span> <strong><span class="tok-k">else</span></strong> <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>c <strong><span class="tok-x">>=</span></strong> <span class="tok-s">'</span><span class="tok-s">a</span><span class="tok-s">'</span> <strong><span class="tok-x">&amp;&amp;</span></strong> c <strong><span class="tok-x">&lt;=</span></strong> <span class="tok-s">'</span><span class="tok-s">z</span><span class="tok-s">'</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+            dst<span class="tok-x">[</span>o<strong><span class="tok-x">++</span></strong><span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">unsigned</span></strong> <strong><span class="tok-t">char</span></strong><span class="tok-x">)</span><span class="tok-x">(</span>c <strong><span class="tok-x">-</span></strong> <span class="tok-s">'</span><span class="tok-s">a</span><span class="tok-s">'</span> <strong><span class="tok-x">+</span></strong> <span class="tok-s">'</span><span class="tok-s">A</span><span class="tok-s">'</span><span class="tok-x">)</span><span class="tok-x">;</span>
+        <span class="tok-x">}</span> <strong><span class="tok-k">else</span></strong> <span class="tok-x">{</span>
+            dst<span class="tok-x">[</span>o<strong><span class="tok-x">++</span></strong><span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> c<span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> o<span class="tok-x">;</span>
+<span class="tok-x">}</span></code></pre><p>(<a href="answers.html#ans-12-18">answer</a>)</p></div><div id="ex-12-60">Exercise 12-92 · Concept ★★<br>“<code>time_t</code> is seconds since 1970, so keep it in an <code>int</code> and subtract to get the elapsed seconds” — judge this. Point out at least two things wrong. (<a href="answers.html#ans-12-60">answer</a>)</div><div id="ex-12-94">Exercise 12-93 · Write ★★★<br>Write a program in which four threads add up an array of a million integers, a quarter each. Get the right sum without any lock or atomic operation — and explain how that can be. (<a href="answers.html#ans-12-94">answer</a>)</div><div id="ex-12-65">Exercise 12-94 · Applied ★★<br>A program printing a million lines was run as <code>./prog | head -1</code>; after the first line it ended without a word, and the <code>done</code> it was set to print at the end did not appear. The exit status the shell reported was 141. What ended the program? How would a long-running server deal with it? (<a href="answers.html#ans-12-65">answer</a>)</div><div id="ex-12-78">Exercise 12-95 · Concept ★★<br>“Atomic operations are always faster than a mutex” — judge this. Give cases where atomic operations become slower than a mutex or are no answer at all. (<a href="answers.html#ans-12-78">answer</a>)</div><div id="ex-12-95">Exercise 12-96 · Write ★★<br>Write <code>char *trim(char *s)</code>, which strips white-space characters from both ends of a string in place and returns the start of what is left. A string of only white space becomes the empty string. (<a href="answers.html#ans-12-95">answer</a>)</div><div id="ex-12-96">Exercise 12-97 · Write ★★<br>Write <code>bool append(char *buf, size_t cap, size_t *len, const char *s)</code>, which appends a string to a fixed buffer, using C23’s <code>memccpy</code>. <code>*len</code> is the length so far. If room runs out, truncate without overflowing and return <code>false</code>. Hint: <code>memccpy</code> returns the place <strong>after</strong> the character it stopped at, and a null if it never met that character. (<a href="answers.html#ans-12-96">answer</a>)</div><div id="ex-12-97"><p>Exercise 12-98 · Applied ★★★<br>Write a review comment on a function that reads a port number from the first line of a configuration file.</p><pre><code data-lang="c"><strong><span class="tok-t">int</span></strong> <strong>read_port</strong><span class="tok-x">(</span><strong><span class="tok-k">const</span></strong> <strong><span class="tok-t">char</span></strong> <strong><span class="tok-x">*</span></strong>path<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    FILE <strong><span class="tok-x">*</span></strong>f <strong><span class="tok-x">=</span></strong> <strong>fopen</strong><strong><span class="tok-x">(</span></strong><strong>path</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">r</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-t">char</span></strong> line<span class="tok-x">[</span><span class="tok-n">16</span><span class="tok-x">]</span><span class="tok-x">,</span> c<span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+    <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span><span class="tok-x">(</span>c <strong><span class="tok-x">=</span></strong> <strong>fgetc</strong><strong><span class="tok-x">(</span></strong><strong>f</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">)</span> <strong><span class="tok-x">!=</span></strong> EOF <strong><span class="tok-x">&amp;&amp;</span></strong> c <strong><span class="tok-x">!=</span></strong> <span class="tok-s">'</span><span class="tok-n">\n</span><span class="tok-s">'</span> <strong><span class="tok-x">&amp;&amp;</span></strong> i <strong><span class="tok-x">&lt;</span></strong> <span class="tok-n">16</span><span class="tok-x">)</span>
+        line<span class="tok-x">[</span>i<strong><span class="tok-x">++</span></strong><span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> c<span class="tok-x">;</span>
+    line<span class="tok-x">[</span>i<span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> <span class="tok-s">'</span><span class="tok-n">\0</span><span class="tok-s">'</span><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <strong>atoi</strong><strong><span class="tok-x">(</span></strong><strong>line</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<span class="tok-x">}</span></code></pre><p>(<a href="answers.html#ans-12-97">answer</a>)</p></div><div id="ex-12-98">Exercise 12-99 · Applied ★★★<br>In a server running several threads, the <code>SIGINT</code> handler was made to do <code>mtx_lock(&amp;state_lock); shutting_down = true; mtx_unlock(&amp;state_lock);</code>. Usually <code>Ctrl+C</code> ends it cleanly, but under heavy load it sometimes freezes on <code>Ctrl+C</code>. What happened? How is it fixed? (<a href="answers.html#ans-12-98">answer</a>)</div>
+<div class="nav"><a href="ch99.html">← Prev</a><span class="sp"></span><a href="index.html">Contents</a><span class="sp"></span><a href="ch100.html">Next →</a></div>
+</div></main>
+<script>(function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('here-panel');function open(o){if(!p)return;p.hidden=!o;if(b)b.setAttribute('aria-expanded',o);}if(b)b.addEventListener('click',function(){open(p.hidden);});if(p)p.addEventListener('click',function(e){if(e.target.tagName==='A'&&e.target.getAttribute('href').charAt(0)==='#')open(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p&&!p.hidden){open(false);if(b)b.focus();}});document.addEventListener('click',function(e){if(p&&!p.hidden&&!p.contains(e.target)&&!(b&&b.contains(e.target)))open(false);});var bk=document.querySelector('.bar .back');if(bk)bk.addEventListener('click',function(e){if(history.length>1&&document.referrer){e.preventDefault();history.back();}});var box=document.getElementById('setbox');if(!box)return;var r=document.documentElement;function load(){try{return JSON.parse(localStorage.getItem('doc-read')||'{}');}catch(e){return {};}}function save(s){try{localStorage.setItem('doc-read',JSON.stringify(s));}catch(e){}}function css(n){return getComputedStyle(r).getPropertyValue(n).trim();}function col(i,v){var e=document.getElementById(i);if(e)e.value=v;}function paint(){var s=load();var t=s.theme||'auto',w=s.width==='fit'?'fit':'960';[].forEach.call(box.querySelectorAll('.segb[data-theme]'),function(x){x.setAttribute('aria-pressed',x.dataset.theme===t);});[].forEach.call(box.querySelectorAll('.segb[data-width]'),function(x){x.setAttribute('aria-pressed',x.dataset.width===w);});var ly=s.layout||'auto';[].forEach.call(box.querySelectorAll('.segb[data-layout]'),function(x){x.setAttribute('aria-pressed',x.dataset.layout===ly);});col('s-fg',s.fg||hex(css('--fg')));col('s-bg',s.bg||hex(css('--bg')));col('s-link',s.link||hex(css('--link')));}function hex(v){var m=v.match(/^rgba?\((\d+)[ ,]+(\d+)[ ,]+(\d+)/);if(!m)return v.charAt(0)==='#'?v:'#000000';return '#'+[1,2,3].map(function(i){return ('0'+parseInt(m[i],10).toString(16)).slice(-2);}).join('');}paint();[].forEach.call(box.querySelectorAll('.segb[data-width]'),function(x){x.addEventListener('click',function(){var s=load();if(x.dataset.width==='fit'){s.width='fit';r.setAttribute('data-measure','fit');}else{delete s.width;r.removeAttribute('data-measure');}save(s);setTimeout(paint,0);});});[].forEach.call(box.querySelectorAll('.segb[data-layout]'),function(x){x.addEventListener('click',function(){var s=load(),v=x.dataset.layout;if(v==='auto'){delete s.layout;r.removeAttribute('data-layout');}else{s.layout=v;r.setAttribute('data-layout',v);}save(s);var m=document.querySelector('meta[name=viewport]');var want=v==='desktop'?'width=1100':'width=device-width, initial-scale=1';if(m&&m.getAttribute('content')!==want)location.reload();else setTimeout(paint,0);});});[].forEach.call(box.querySelectorAll('.segb[data-theme]'),function(x){x.addEventListener('click',function(){var s=load();s.theme=x.dataset.theme;delete s.fg;delete s.bg;delete s.link;save(s);['--fg','--bg','--link'].forEach(function(n){r.style.removeProperty(n);});if(s.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',s.theme);setTimeout(paint,0);});});[['s-fg','--fg','fg'],['s-bg','--bg','bg'],['s-link','--link','link']].forEach(function(a){var e=document.getElementById(a[0]);if(e)e.addEventListener('input',function(){var s=load();s[a[2]]=this.value;save(s);r.style.setProperty(a[1],this.value);});});})();</script><script>
+(function(){
+  var q=document.getElementById('q'), out=document.getElementById('qr');
+  if(!q||!out) return;
+  var data=null, NONE="Nothing found";
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+  function run(){
+    var v=q.value.trim().toLowerCase();
+    out.innerHTML='';
+    if(!v||!data) return;
+    var hits=[];
+    for(var i=0;i<data.length && hits.length<40;i++){
+      if(data[i][0].toLowerCase().indexOf(v)>=0) hits.push(data[i]);
+    }
+    if(!hits.length){ out.innerHTML='<li>'+NONE+'</li>'; return; }
+    out.innerHTML=hits.map(function(h){
+      return '<li><a href="'+h[1]+'">'+esc(h[0])+'</a>'+
+             (h[2]?'<span class="where">'+esc(h[2])+'</span>':'')+'</li>';
+    }).join('');
+  }
+  q.addEventListener('input',function(){
+    if(data){ run(); return; }
+    fetch('search-index.json').then(function(r){return r.json();})
+      .then(function(j){ data=j; run(); })
+      .catch(function(){ out.innerHTML='<li>'+NONE+'</li>'; });
+  });
+})();
+</script></body></html>

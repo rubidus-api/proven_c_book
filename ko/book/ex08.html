@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제8부 연습문제 — Proven C Book</title><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+:root { color-scheme: light dark; --bg:#fafaf8; --bg2:#f2f2f0; --bg3:#e6e6e3; --fg:#141414; --muted:#555555; --line:#c9c9c9; --line-strong:#8a8a8a; --accent:#1a4f8a; --accent-fg:#ffffff; --accent2:#96530f; --honey:#f2b04a; --honey-fg:#2b1d00; --honey-text:#855400; --honey-soft:#fbebc6; --danger:#9b1b30; --ok:#1d6e37; --warn:#855400; --select:#d4dde8;
+  --rule:var(--line); --box-bg:var(--bg2); --code-bg:var(--bg2); --box-rule:var(--line); --link:var(--accent);
+  --tok-c:#3f5b4a; --tok-k:#123c87; --tok-t:#0f5b63; --tok-s:#7a3b0a;
+  --tok-n:#8a2222; --tok-p:#6b2d8a; --tok-x:#555555; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg:#121314; --bg2:#1c1e20; --bg3:#2a2c2f; --fg:#e8e8e8; --muted:#a6a6a6; --line:#3a3d40; --line-strong:#75787c; --accent:#8ab4e8; --accent-fg:#121314; --accent2:#d4883b; --honey:#f2b04a; --honey-fg:#121314; --honey-text:#f2b04a; --honey-soft:#3b311e; --danger:#f07a8c; --ok:#7bcb95; --warn:#f2b04a; --select:#2f3d52;
+    --tok-c:#9fbfa8; --tok-k:#9fc0f0; --tok-t:#7fcbd4; --tok-s:#e0b080;
+  --tok-n:#e79a9a; --tok-p:#c79ae0; --tok-x:#a6a6a6; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#121314; --bg2:#1c1e20; --bg3:#2a2c2f; --fg:#e8e8e8; --muted:#a6a6a6; --line:#3a3d40; --line-strong:#75787c; --accent:#8ab4e8; --accent-fg:#121314; --accent2:#d4883b; --honey:#f2b04a; --honey-fg:#121314; --honey-text:#f2b04a; --honey-soft:#3b311e; --danger:#f07a8c; --ok:#7bcb95; --warn:#f2b04a; --select:#2f3d52;
+  --tok-c:#9fbfa8; --tok-k:#9fc0f0; --tok-t:#7fcbd4; --tok-s:#e0b080;
+  --tok-n:#e79a9a; --tok-p:#c79ae0; --tok-x:#a6a6a6; }
+:root[data-theme="light"] { color-scheme: light; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); line-height:1.75;
+       font-family:"Doc Serif","Noto Serif CJK KR","Noto Serif KR",Georgia,serif; }
+.here-head { display:flex; align-items:center; gap:.8rem; padding:.2rem 0 .5rem;
+  border-bottom:1px solid var(--rule,#ddd); margin-bottom:.5rem; }
+.here-head .sp { flex:1; }
+.here-all { margin-left:auto; font-size:.9rem; }
+.here-x { font:inherit; font-size:.9rem; cursor:pointer; background:none;
+  border:1px solid var(--line-strong); padding:.05rem .45rem;
+  color:inherit; }
+.here-body a, .tf-secs a { display:block; text-decoration:none; padding:.12rem 0;
+  line-height:1.45; }
+.here-body a:hover, .tf-secs a:hover { text-decoration:underline; }
+.here-body a.lv4, .tf-secs a.lv4 { padding-left:1.6rem; font-size:.94rem;
+  color:var(--muted,#555); }
+.tf-no { display:inline-block; min-width:3.2rem; color:var(--muted,#666);
+  font-variant-numeric:tabular-nums; }
+.toc-full .tf-ch { margin:.9rem 0 .15rem; font-weight:700; }
+.toc-full .tf-secs { margin:0 0 .5rem .2rem; border-left:2px solid var(--rule,#e2e2e2);
+  padding-left:.7rem; }
+.toc-full h4.toc-part { margin-top:1.8rem; }
+.toc a.toc-detail { font-weight:700; }
+@media print { .here-btn, .here-panel { display:none; } }
+.bar { position:sticky; top:0; z-index:20; display:flex; flex-wrap:nowrap; gap:.25rem; align-items:center;
+       min-height:44px; padding:0 clamp(.4rem,2vw,1.6rem); background:var(--bg2);
+       border-bottom:1px solid var(--line); font-size:.9rem;
+       font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.bar a { color:var(--fg); text-decoration:none; } .bar a:hover { text-decoration:none; }
+.bar .sp { display:none; }
+main { width:100%; padding:1.6rem clamp(.9rem,3vw,2.5rem) 5rem; }
+.wrap { width:100%; }
+main .wrap { max-width:960px; margin-inline:auto; }
+:root[data-measure="fit"] main .wrap { max-width:none; margin:0; }
+h1,h2,h3,h4 { font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; line-height:1.35;
+  padding-bottom:.18rem; border-bottom:1px solid var(--rule); }
+h1 { font-size:clamp(1.5rem,3.4vw,2.1rem); margin:.2rem 0 .9rem; }
+h2 { font-size:clamp(1.35rem,3vw,1.8rem); margin:0 0 .7rem; padding-bottom:.35rem;
+     border-bottom:2px solid var(--fg); }
+h3 { font-size:clamp(1.05rem,2.2vw,1.25rem); margin:1.5rem 0 .5rem;
+     padding-bottom:.22rem; border-bottom:1.5px solid var(--fg); }
+p { margin:.9rem 0; } a { color:var(--link); }
+main p { text-indent: 1em; }
+.cover p, .note p, .toc p, .float-caption, .metalist p, .memrow p,
+.colophon-meta p, li p, td p, th p, figure p, blockquote p,
+.demo-src p, .demo-out p, pre, pre p,
+.dev-label, p.dev-label { text-indent: 0; }
+.src-note { font-size: .86em; color: var(--muted, #666); }
+.src-note code { font-size: .95em; }
+sup.fnref { font-size: .72em; line-height: 0; vertical-align: super; }
+sup.fnref a { text-decoration: none; padding: 0 .1em; }
+sup.fnref a::before { content: "["; }
+sup.fnref a::after  { content: "]"; }
+.chapter-notes { margin: 3rem 0 1rem; padding-top: .9rem;
+                 border-top: 2px solid var(--rule, #333); }
+.chapter-notes h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
+.chapter-notes ol { margin: 0; padding-left: 1.6em; }
+.chapter-notes li { font-size: .92em; margin: .35em 0; text-indent: 0; }
+.chapter-notes a.fnback { text-decoration: none; }
+.dev p { text-indent: 0; }
+.dev p + p { text-indent: 1em; }
+.dev p:has(> span.dev-label:first-child) { text-indent: 0; }
+.chapter-head p { text-indent: 0; }
+pre,code,kbd { font-family:"Doc Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,monospace; }
+code { background:none; padding:0; font-size:.95em; }
+:not(pre) > code { overflow-wrap:break-word; }
+pre { background:none; border:1px solid var(--fg); border-radius:0;
+      padding:.95rem 1.05rem; overflow-x:auto; line-height:1.6; font-size:.95rem;
+      margin:1.2rem 0; }
+.tok-c { color:var(--tok-c); font-style:italic; }
+.tok-k { color:var(--tok-k); font-weight:700; }
+.tok-s { color:var(--tok-s); }
+.tok-n { color:var(--tok-n); }
+.tok-t { color:var(--tok-t); font-weight:700; }
+.tok-x { color:var(--tok-x); }
+.tok-p { color:var(--tok-p); }
+pre code { background:none; padding:0; }
+.tblwrap { overflow-x:auto; text-align:center; }
+.tblwrap > table { display:inline-table; width:auto; max-width:none; margin:1.1rem 0; }
+table { border-collapse:collapse; margin:1.1rem auto; font-size:.95rem;
+        width:auto; max-width:100%; border:2px solid var(--fg);
+        table-layout:auto; }
+th, td { white-space:normal; }
+th,td { border:1px solid var(--rule); padding:.42rem .6rem; text-align:left; vertical-align:top; }
+th { background:rgba(128,128,128,.16); font-weight:700;
+     border-bottom:2px solid var(--fg);
+     font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+table tr:first-child th, table tr:first-child td { border-bottom:1px solid var(--fg); }
+ul,ol { padding-left:1.4rem; } li { margin:.3rem 0; }
+.float-list { list-style:none; padding-left:0; }
+.float-list li { margin:.12rem 0; }
+.memrow { overflow-x:auto; text-align:center; margin:1.1rem 0 .2rem; }
+.memrow table.mem { display:inline-table; border-collapse:collapse;
+  border:none; margin:0; width:auto; }
+.memrow td.cell { border:1px solid var(--fg); padding:.3rem .5rem;
+  font-family:"Doc Mono","D2Coding",ui-monospace,monospace; font-size:.9rem;
+  text-align:center; background:none; }
+.memrow td.cell.hi { border-width:2px; }
+.memrow td.addr { border:none; padding:.15rem .5rem 0; text-align:center;
+  font-family:"Doc Mono","D2Coding",ui-monospace,monospace; font-size:.82rem;
+  color:var(--muted); }
+.demo { border:1px solid var(--fg); margin:1.15rem 0; }
+.demo > .demo-head { margin:0; padding:.5rem .9rem; text-indent:0;
+  border-bottom:1px solid var(--fg); font-weight:700; font-size:.92rem; }
+.demo-src > .demo-head { font-family:"Doc Mono","D2Coding",ui-monospace,monospace; }
+.demo-in > .demo-head, .demo-out > .demo-head {
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.demo > .demo-body { padding:0; }
+.demo > .demo-body pre { border:none; border-radius:0; margin:0;
+  padding:.6rem .9rem; }
+.dev { margin:1.15rem 0; padding:0; background:none; border:none; border-radius:0; }
+.dev > .dev-label { border-left:4px solid var(--fg);
+  padding:.1rem .8rem .25rem .8rem; margin:0 0 .34rem; }
+.dev > .dev-body { border-left:2px solid var(--box-rule);
+  padding:.35rem .8rem .35rem .8rem; margin:0; }
+.dev > .dev-body > *:first-child { margin-top:0; }
+.dev > .dev-body > *:last-child { margin-bottom:0; }
+.float-caption { text-align:center; font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif;
+  font-size:.92rem; color:var(--muted); margin:.35rem 0 1.2rem; }
+figure { margin:1.2rem 0; }
+figure.tbl table { margin-bottom:.2rem; }
+figure.tbl { text-align:center; }
+.dev > p:first-child { margin-top:0; } .dev > p:last-child { margin-bottom:0; }
+.dev-label { font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-weight:700;
+             font-size:.92rem; color:var(--muted); margin-bottom:.4rem; }
+.dev.open { border:none; border-radius:0; background:none;
+  padding:0; margin:.75rem 0; }
+.dev.open > .dev-label { margin:0 0 .34rem; padding:.1rem .8rem .25rem .8rem;
+  text-indent:0; border-left:4px solid var(--fg);
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-weight:700;
+  font-size:.98rem; color:var(--fg); text-transform:none; letter-spacing:0; }
+.dev.open > .open-body { margin:0; padding:.35rem .8rem;
+  border-left:2px solid var(--box-rule); }
+.dev.open > .open-body > *:first-child { margin-top:0; }
+.dev.open > .open-body > *:last-child { margin-bottom:0; }
+.dev.open > .open-body > * { margin:.4rem 0; }
+.dev.open > .open-body > *:first-child { margin-top:0; }
+.dev.open > .open-body > *:last-child { margin-bottom:0; }
+.dev.open .open-body > ol.qlist { margin:0; padding-left:1.35rem; }
+.dev.open ol.qlist li { margin:.18rem 0; padding-left:.15rem; }
+.dev.open ol.qlist li::marker { color:var(--muted); font-weight:700; }
+.dev.open .qa-a { border:none; border-left:2px solid var(--box-rule);
+  padding:.06rem 0 .06rem .7rem; margin:.32rem 0 0; }
+.prereq .dev-label, .deepqa .dev-label, .why .dev-label,
+.organizer .dev-label, .questions .dev-label {
+  text-transform:none; letter-spacing:0; font-size:1.12rem; font-weight:700;
+  color:var(--fg); margin-bottom:.45rem; }
+.deepqa .qa-a { border-left:2px solid var(--muted); padding-left:.75rem; }
+.qa-box { border:none; margin:1.15rem 0; }
+.qa-box .dev { margin:0; border:none; border-radius:0; padding:0; background:none; }
+.qa-box .qa-q { border-left:4px solid var(--fg);
+  padding:.1rem .8rem .25rem .8rem; margin:0; }
+.qa-box .qa-a { border:none; border-left:2px solid var(--box-rule);
+  padding:.35rem .8rem; margin:.34rem 0 0; }
+.qa-box .qa-q > p, .qa-box .qa-a > p { margin:0; }
+.dev.recap { border:none; background:none; padding:0; margin:1.15rem 0; }
+.dev.recap > .dev-label { margin:0 0 .34rem; padding:.1rem .8rem .25rem .8rem;
+  text-indent:0; border-left:4px solid var(--fg);
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-weight:700;
+  font-size:.95rem; color:var(--fg); }
+.dev.recap > .dev-body > p, .dev.recap > .dev-body > div:not(.demo),
+.dev.recap > .dev-body > figure { margin:.3rem 0; padding:0; }
+.dev > .dev-body > .demo { margin:.7rem 0; }
+.deepqa .qa-a { border-left:2px solid var(--muted); padding-left:.75rem; }
+.qa-q .dev-label, .qa-a .dev-label, .deepqa .qa-a .dev-label {
+  display:inline; margin-bottom:0; }
+.qa-q .dev-label + p, .qa-a .dev-label + p { display:inline; }
+.qa-q .dev-label, .qa-q .dev-label + p {
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-weight:700;
+  color:var(--fg); font-size:1rem; }
+.qa-a .dev-label { color:var(--muted); }
+.qa-a .dev-label + p { font-family:inherit; font-weight:400; }
+span.dev-label { display:inline; font-size:1rem; margin:0; }
+.dev.misconception, .dev.realcase, .dev.antipattern, .dev.mathbox,
+.dev.platform, .dev.recap {
+  border:none; border-radius:0; background:none; padding:0; margin:1.15rem 0; }
+.dev.misconception > .dev-label, .dev.realcase > .dev-label,
+.dev.antipattern > .dev-label, .dev.mathbox > .dev-label,
+.dev.platform > .dev-label, .dev.recap > .dev-label {
+  margin:0 0 .34rem; padding:.1rem .8rem .25rem .8rem; text-indent:0;
+  border-left:4px solid var(--fg);
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-weight:700;
+  font-size:.95rem; color:var(--fg); }
+.dev > .dev-body > p, .dev > .dev-body > div:not(.demo),
+.dev > .dev-body > figure, .dev > .open-body > p {
+  margin:.35rem 0; padding:0; }
+.bar .menu-btn { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+  min-width:38px; min-height:38px; padding:0; font:inherit; font-size:1.25rem; line-height:1;
+  color:var(--fg); background:none; border:0; cursor:pointer; text-decoration:none; }
+.bar .back, .bar .bar-nav .nb { flex:0 0 auto; display:inline-flex; align-items:center; gap:.3em;
+  min-height:32px; padding:0 .65rem; border:1px solid var(--line); background:var(--bg);
+  color:var(--fg); font-weight:600; white-space:nowrap; text-decoration:none; }
+.bar .menu-btn[aria-expanded="true"] { background:var(--bg3); }
+.bar .place { flex:1 1 auto; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+  padding:0 .35rem; }
+.bar .place strong a { color:var(--honey-text); }
+.bar .place .cur { color:var(--fg); }
+.bar .bar-nav { flex:0 0 auto; display:flex; gap:.3rem; align-items:center; white-space:nowrap; }
+.bar .bar-nav .off { color:var(--muted); border-color:var(--line); opacity:.45; }
+.bar .back:hover, .bar .menu-btn:hover, .bar .bar-nav a.nb:hover, .bar .place a:hover { background:var(--bg3); }
+.dev p, .dev div, .dev ul, .dev ol, .qa-box p, .qa-box div {
+  margin-top:.4rem; margin-bottom:.4rem; }
+.dev > *:first-child, .qa-box .dev > *:first-child { margin-top:0; }
+.dev > *:last-child, .qa-box .dev > *:last-child { margin-bottom:0; }
+.dev ul, .dev ol { padding-left:1.3rem; }
+.dev li { margin:.15rem 0; }
+.dev.antipattern > .dev-label { border-left-style:solid; }
+.dev.mathbox { font-size:.95rem; }
+.note { border:1px solid var(--rule); background:none; padding:.65rem .9rem;
+        margin:0 0 1.6rem; font-size:.9rem; }
+.cover { text-align:center; margin:1.4rem 0 2rem; padding-bottom:1.2rem; }
+.cover h1 { font-size:clamp(1.9rem,5vw,2.9rem); margin:0; letter-spacing:.01em;
+            padding-bottom:0; border-bottom:none; }
+.cover p { margin:.45rem 0; }
+.cover-sub { font-size:clamp(1rem,2.2vw,1.2rem); color:var(--fg); }
+.badge { display:inline-block; margin-top:.5rem; padding:.16rem .6rem;
+         border:1px solid var(--fg); font-size:.8rem; font-weight:700;
+         font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.cover-meta { color:var(--muted); font-size:.9rem;
+              font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.cover-author { margin-top:1.1rem; font-size:1.05rem; }
+.cover-links { font-size:.87rem; }
+.cover-links a { margin:0 .6rem; }
+.cover-blurb { max-width:44rem; margin:1.7rem auto 0; font-size:.95rem; color:var(--muted); }
+.cover-blurb p { margin:.5rem 0; }
+.metalist { display:grid; grid-template-columns:max-content 1fr; gap:.35rem 1.2rem;
+  margin:.6rem 0 1rem; }
+.metalist dt { color:var(--muted); font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif;
+  font-size:.92rem; }
+.metalist dd { margin:0; }
+.colophon-meta { display:grid; grid-template-columns:max-content 1fr; gap:.35rem 1.2rem;
+                 margin:1.2rem 0 1.8rem; font-size:.93rem; }
+.colophon-meta dt { color:var(--muted);
+                    font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-size:.88rem; }
+.colophon-meta dd { margin:0; }
+.colophon { font-size:.93rem; }
+.colophon > div { margin:.9rem 0; padding-left:.9rem; border-left:1px solid var(--rule); }
+figure.fig { margin:1.6rem 0; text-align:center; }
+figure.fig img { max-width:100%; height:auto; }
+figure.fig figcaption { margin-top:.5rem; font-size:.92rem; color:var(--muted); }
+@media (prefers-color-scheme: dark) { figure.fig img { filter:invert(1) hue-rotate(180deg); } }
+:root[data-theme="dark"] figure.fig img { filter:invert(1) hue-rotate(180deg); }
+:root[data-theme="light"] figure.fig img { filter:none; }
+.toc { columns:24rem; column-gap:2.4rem; }
+.toc-part { break-inside:avoid; margin:1.1rem 0 .3rem; font-size:.95rem; letter-spacing:.02em;
+            font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.toc > .toc-part:first-child, .toc > .toc-keep:first-child > .toc-part, .toc-full > .toc-part:first-child { margin-top:0; }
+.toc-front { margin-bottom:.4rem; }
+.toc-group { padding-left:.85rem; }
+.toc-keep, .toc a { break-inside:avoid; }
+.toc a { display:block; padding:.28rem 0; text-decoration:none; }
+.toc a:hover { text-decoration:underline; }
+.nav { display:flex; gap:1rem; align-items:center; margin-top:3rem; padding-top:1rem;
+       border-top:1px solid var(--rule); font-size:.9rem;
+       font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.nav .sp { flex:1 1 auto; }
+code.style-name { font-family:"Doc Mono","D2Coding",ui-monospace,monospace;
+  font-size:.72em; color:var(--muted); background:var(--rule);
+  padding:.05em .35em; border-radius:3px; white-space:nowrap;
+  font-weight:400; letter-spacing:0; }
+.dev.open > .dev-label { padding-top:.42rem; padding-bottom:.42rem; }
+.dev.open > .open-body { padding-top:.4rem; padding-bottom:.4rem; }
+.dev.open > .open-body > p { margin:.6rem 0; }
+.dev > .dev-body { padding-top:.5rem; padding-bottom:.5rem; }
+.dev > .dev-body > p, .dev > .dev-body > div:not(.demo),
+.dev > .dev-body > figure { margin:.55rem 0; }
+main { line-height:1.85; }
+p { margin:1.15rem 0; }
+h2 { margin-top:2.4rem; }
+h3 { margin-top:2rem; }
+li { margin:.3rem 0; }
+h1, h2, h3, h4 { border-bottom-color:var(--box-rule) !important; }
+.toc { line-height:1.45; }
+.toc a { padding:.16rem 0; }
+.toc-part { margin:.85rem 0 .2rem; }
+.metalist { line-height:1.45; gap:.2rem 1.2rem; }
+.metalist dt, .metalist dd { margin:0; }
+.demo { border-color:var(--box-rule); }
+.demo > .demo-head { border-bottom-color:var(--box-rule); }
+.dev > .dev-label,
+.dev.open > .dev-label,
+.qa-box .qa-q,
+.dev.misconception > .dev-label, .dev.realcase > .dev-label,
+.dev.antipattern > .dev-label, .dev.mathbox > .dev-label,
+.dev.platform > .dev-label, .dev.recap > .dev-label {
+  border-left-color:var(--box-rule); }
+.dev > .dev-body,
+.dev > .open-body,
+.dev.open .qa-a,
+.qa-box .qa-a,
+.deepqa .qa-a { border-left-color:var(--box-rule); }
+.dev, .dev *, .qa-box, .qa-box *, .demo, .demo *,
+h1, h2, h3, h4, .colophon > div {
+  border-color:var(--box-rule); }
+.tbl table, .tbl th, .tbl td { border-color:initial; }
+.dev.open > .open-body,
+.dev.open > .qa-a,
+.dev.open .qa-a,
+.dev.deepqa .qa-a,
+.qa-box > .qa-a,
+.qa-box > .qa-q { border-left-color:var(--box-rule); }
+.bar .bar-toc { font-size:1.15em; line-height:1; text-decoration:none; }
+.dev, .dev-body, .open-body, .qa-box, .qa-q, .qa-a, .dev-label,
+.toc-full, .toc-full .tf-secs { line-height:inherit; font-size:1rem; }
+.dev > .dev-body > p, .dev > .open-body > p,
+.qa-box .qa-q > p, .qa-box .qa-a > p { margin:1.15rem 0; }
+.dev > .dev-body > *:first-child, .dev > .open-body > *:first-child,
+.qa-box .qa-q > p:first-child, .qa-box .qa-a > p:first-child { margin-top:0; }
+.dev > .dev-body > *:last-child, .dev > .open-body > *:last-child,
+.qa-box .qa-q > p:last-child, .qa-box .qa-a > p:last-child { margin-bottom:0; }
+.dev > .dev-label, .dev.open > .dev-label { font-size:.98rem; line-height:1.4; }
+h1,h2,h3,h4 { padding-bottom:.34rem; }
+h1 { margin:.2rem 0 1.3rem; }
+h2 { padding-bottom:.42rem; margin-bottom:1.15rem; }
+h3 { padding-bottom:.36rem; margin-bottom:.95rem; }
+.dev.open > .open-body > * { margin:.3rem 0; }
+.dev.open > .open-body > p { margin:.5rem 0; }
+.dev.open > .open-body > div { margin:.15rem 0; }
+.dev.open ul, .dev.open ol { margin:.3rem 0; }
+.dev.open li, .dev.open ol.qlist li { margin:0; }
+.dev.open > .open-body > *:first-child { margin-top:0; }
+.dev.open > .open-body > *:last-child { margin-bottom:0; }
+.dev.open .qa-a > p { margin:.35rem 0; }
+.dev, .dev *, .qa-box, .qa-box *, .demo, .demo *,
+h1, h2, h3, h4, .colophon > div { border-color:var(--box-rule); }
+.tbl table, .tbl th, .tbl td { border-color:initial; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+  outline:2px solid var(--accent2); outline-offset:2px; }
+:target, h1, h2, h3, h4, [id] { scroll-margin-top:4.2rem; }
+.skip { position:absolute; left:-9999px; top:0; z-index:30;
+        background:var(--bg); color:var(--fg); border:1px solid var(--fg);
+        padding:.5rem .8rem; font-size:.9rem; text-decoration:none; }
+.skip:focus { left:.5rem; top:.5rem; }
+.here-panel { position:fixed; top:46px; left:clamp(.2rem,1vw,1rem); z-index:19;
+  width:min(32rem, calc(100vw - .4rem)); max-height:calc(100vh - 54px); overflow:auto;
+  padding:.7rem .9rem .9rem; border:1px solid var(--line); --k:var(--line-strong);
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-size:.9rem; line-height:1.4;
+  background:
+    linear-gradient(var(--k),var(--k)) left top / 8px 3px no-repeat,
+    linear-gradient(var(--k),var(--k)) left top / 3px 8px no-repeat,
+    linear-gradient(var(--k),var(--k)) right top / 8px 3px no-repeat,
+    linear-gradient(var(--k),var(--k)) right top / 3px 8px no-repeat,
+    linear-gradient(var(--k),var(--k)) left bottom / 8px 3px no-repeat,
+    linear-gradient(var(--k),var(--k)) left bottom / 3px 8px no-repeat,
+    linear-gradient(var(--k),var(--k)) right bottom / 8px 3px no-repeat,
+    linear-gradient(var(--k),var(--k)) right bottom / 3px 8px no-repeat,
+    color-mix(in srgb, var(--bg) 97%, transparent); }
+.here-panel .tools { display:flex; flex-wrap:wrap; gap:.3rem .4rem; align-items:center;
+  margin-bottom:.6rem; }
+.tool, .segb { font:inherit; font-size:.88rem; color:var(--fg); background:none;
+  border:1px solid var(--line-strong); padding:0 .6rem; min-height:30px;
+  display:inline-flex; align-items:center; text-decoration:none; cursor:pointer; white-space:nowrap; }
+.tool:hover, .segb:hover, .nav a:hover, .here-panel .here-body a:hover { background:var(--bg3); }
+.segb[aria-pressed="true"] { background:var(--select); border-color:var(--accent); font-weight:700; }
+.tool, .segb, .bar a, .bar button, .nav a, .here-panel a { transition:background-color .08s; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+main a { text-decoration:underline; text-decoration-color:var(--box-rule);
+  text-underline-offset:2px; }
+main a:hover { background:var(--box-bg); text-decoration-color:var(--link); }
+main .toc a, main .toc-full a, main .here-body a { text-decoration:none; }
+main .toc a:hover, main .toc-full a:hover { background:var(--box-bg); text-decoration:underline; }
+.setbox { margin:0 0 .6rem; }
+.setrow { display:flex; flex-wrap:wrap; gap:.4rem .5rem; align-items:center; margin:.35rem 0; }
+.setlbl { min-width:4.2rem; font-size:.82rem; font-weight:700; }
+.seg { display:inline-flex; flex-wrap:wrap; gap:.25rem; }
+.col { display:inline-flex; align-items:center; gap:.3rem; }
+.col input[type=color] { width:2rem; height:1.4rem; padding:0; border:1px solid var(--line-strong);
+  background:none; cursor:pointer; }
+.setnote { margin:.5rem 0 0; font-size:.82rem; }
+.here-panel .ver { font-size:.82rem; color:var(--muted); padding:.2rem .45rem .2rem 0;
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; white-space:nowrap; }
+.demo pre, .demo pre code {
+  white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; }
+.demo > .demo-body { overflow-x:visible; }
+.plink {
+  margin-left: .4em; font-weight: 400; text-decoration: none;
+  color: var(--muted, #888); opacity: 0;
+}
+h3:hover > .plink, h4:hover > .plink,
+h3 > .plink:focus, h4 > .plink:focus { opacity: 1; }
+@media (hover: none) { .plink { opacity: .45; } }
+.searchbox { margin:.6em 0 0; }
+.searchbox input[type=search] {
+  width: 100%; padding: .45em .6em; font: inherit;
+  border: 1px solid var(--line-strong);
+  background: var(--bg); color: var(--fg);
+}
+.search-hint { color: var(--muted, #777); font-size: .85em; margin:.3em 0 0; }
+.search-results { list-style: none; padding: 0; margin: .5em 0 0; }
+.search-results li { margin: .15em 0; }
+.search-results .where { color: var(--muted, #777); font-size: .85em; margin-left: .4em; }
+@media (max-width: 900px), (orientation: portrait) {
+  :root:not([data-layout="desktop"]) .bar .place .cur { display:none; }
+  :root:not([data-layout="desktop"]) .bar .back,
+  :root:not([data-layout="desktop"]) .bar .bar-nav .nb { min-height:40px; padding:0 .5rem; }
+}
+@media (max-width: 480px) {
+  :root:not([data-layout="desktop"]) .bar .bar-nav .prev .lbl,
+  :root:not([data-layout="desktop"]) .bar .bar-nav .next .lbl { display:none; }
+  :root:not([data-layout="desktop"]) .bar .bar-nav .nb { min-width:44px; justify-content:center; }
+  :root:not([data-layout="desktop"]) .bar { gap:.2rem; }
+}
+:root[data-layout="mobile"] .bar .place .cur { display:none; }
+:root[data-layout="mobile"] .bar .back, :root[data-layout="mobile"] .bar .bar-nav .nb { min-height:40px; padding:0 .5rem; }
+:root[data-layout="mobile"] main .wrap { max-width:34rem; }
+@media (pointer: coarse), (max-width: 900px) {
+  .bar .menu-btn { min-width:44px; min-height:44px; }
+  .tool, .segb { min-height:38px; }
+}
+@media print { .bar, .here-panel { display:none; } }
+
+body { font-family:"Doc Serif","Noto Serif CJK KR","Noto Serif KR",Georgia,serif; }
+h1,h2,h3,h4,.bar,.dev-label,.toc-part,.cover-meta,.badge,
+.colophon-meta dt { font-family:"Doc Sans","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif; }
+pre,code,kbd { font-family:"Doc Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,monospace; }
+</style>
+<script>(function(){try{var L=localStorage,o='pcb-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="메뉴" title="메뉴">☰</button><a class="back" href="index.html" title="뒤로">← <span class="lbl">뒤로</span></a><span class="place"><strong><a href="index.html">Proven C Book</a></strong><span class="cur"> › 제8부 연습문제</span></span><span class="bar-nav"><a class="nb prev" href="ch51.html">‹ <span class="lbl">이전</span></a><a class="nb toc" href="index.html"><span class="lbl">목차</span></a><a class="nb next" href="ch52.html"><span class="lbl">다음</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="setbox" id="setbox"><div class="setrow"><span class="setlbl">언어</span><span class="seg"><a class="segb" href="../../en/book/">English</a></span></div><div class="setrow"><span class="setlbl">본문 폭</span><span class="seg" id="s-width"><button type="button" class="segb" data-width="960">960</button><button type="button" class="segb" data-width="fit">창에 맞춤</button></span></div><div class="setrow"><span class="setlbl">배치</span><span class="seg" id="s-layout"><button type="button" class="segb" data-layout="auto">자동</button><button type="button" class="segb" data-layout="desktop">PC</button><button type="button" class="segb" data-layout="mobile">모바일</button></span></div><div class="setrow"><span class="setlbl">테마</span><span class="seg"><button type="button" class="segb" data-theme="auto">시스템</button><button type="button" class="segb" data-theme="light">밝게</button><button type="button" class="segb" data-theme="dark">어둡게</button></span></div><div class="setrow"><span class="setlbl">색</span><label class="col"><span>글자</span><input type="color" id="s-fg"></label><label class="col"><span>배경</span><input type="color" id="s-bg"></label><label class="col"><span>링크</span><input type="color" id="s-link"></label></div><p class="setnote">설정은 이 브라우저에만 저장된다.</p></div><div class="tools"><span class="ver">v0.113.2</span><a class="tool" href="toc.html">▤ 상세 차례</a><a class="tool" href="https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.2/proven_c_book-v0.113.2-ko.pdf">⤓ PDF</a><a class="tool" href="https://github.com/rubidus-api/proven_c_book" title="이 책의 GitHub 저장소">Git</a><a class="tool" href="https://rubidus-api.github.io/" title="rubidus-api.github.io --- 공개된 모든 프로젝트">⌂ 전체 사이트</a><a class="tool" href="https://github.com/rubidus-api" title="github.com/rubidus-api --- 모든 저장소">≡ 저장소 목록</a></div><div class="here-head"><strong>이 장의 차례</strong></div><div class="here-body"><a class="lv3" href="#sx1"><span class="tf-no"></span>섞어 풀기</a></div></div>
+<main id="content"><div class="wrap">
+<h2>제8부 연습문제</h2><div></div><p>제8부(자료의 모양)의 장들, 47–51장에서 낸 문제를 모았다. 해답은 책 끝의 「연습문제 해답」에 부별로 있다. 문제마다 종류(개념 · 실전 · 작성)와 별(★ 기본 · ★★ · ★★★)이 붙어 있고, 끝의 「섞어 풀기」는 어느 장의 문제인지 밝히지 않는다. 풀지 못하면 해답의 설명을 읽으며 배우면 된다.</p><div id="ex-8-1"><p>문제 8-1 · 실전 ★ · 47장<br>다음 구조체의 크기를 6 바이트로 예상했는데 <code>sizeof</code> 가 12 를 돌려주었다(<code>int</code> 가 4바이트, 4의 배수 주소에 놓여야 하는 기계). 남은 6 바이트는 무엇인가? 멤버를 그대로 두고 크기를 줄이는 방법은?</p><pre><code data-lang="c"><strong><span class="tok-t">struct</span></strong> rec <span class="tok-x">{</span> <strong><span class="tok-t">char</span></strong> tag<span class="tok-x">;</span> <strong><span class="tok-t">int</span></strong> value<span class="tok-x">;</span> <strong><span class="tok-t">char</span></strong> flag<span class="tok-x">;</span> <span class="tok-x">}</span><span class="tok-x">;</span></code></pre><p>(<a href="answers.html#ans-8-1">해답</a>)</p></div><div id="ex-8-2">문제 8-2 · 개념 ★★ · 47장<br>「<code>struct config c = {0};</code> 은 첫 멤버만 0 으로 만들고 나머지는 쓰레기값이다」, 「<code>{ .retries = 3 }</code> 처럼 일부만 적으면 나머지는 쓰레기값이다」 — 두 말을 판정하라. 쓰레기값이 되는 것은 언제인가? (<a href="answers.html#ans-8-2">해답</a>)</div><div id="ex-8-3">문제 8-3 · 실전 ★ · 47장<br>두 구조체가 같은지 보려고 <code>memcmp(&amp;a, &amp;b, sizeof a) == 0</code> 을 썼다. 멤버가 모두 같은데 「다르다」가 나왔다. 왜 그런가? 반대로 「같다」가 나왔다면 믿어도 되는가? (<a href="answers.html#ans-8-3">해답</a>)</div><div id="ex-8-13">문제 8-4 · 작성 ★ · 47장<br>학생마다 이름(<code>const char *</code>) · 태어난 해(<code>int</code>) · 점수(<code>double</code>)가 있다. 이것을 <code>struct student</code> 로 묶고, 학생 배열과 개수를 받아 점수가 가장 높은 학생을 <strong>값으로</strong> 돌려주는 <code>best_of</code> 를 써라. 평행 배열 셋으로 같은 일을 하면 무엇이 불편한지도 한 줄로 적어라. (<a href="answers.html#ans-8-13">해답</a>)</div><div id="ex-8-14">문제 8-5 · 실전 ★ · 47장<br>x86-64 에서 <code>struct s { char c; double d; char e; };</code> 의 <code>sizeof</code> 는 얼마인가? 멤버를 <code>double d; char c; char e;</code> 순서로 바꾸면? 이 기계의 GCC 와 Clang 은 둘 다 같은 수를 냈다. (<a href="answers.html#ans-8-14">해답</a>)</div><div id="ex-8-15">문제 8-6 · 개념 ★ · 47장<br><code>struct point a, b;</code> 에서 <code>b = a;</code> 는 되는데 <code>if (a == b)</code> 는 컴파일 오류다. 표준이 대입은 주고 비교는 주지 않은 까닭은 무엇인가? (<a href="answers.html#ans-8-15">해답</a>)</div><div id="ex-8-16">문제 8-7 · 작성 ★★ · 47장<br><a href="#ex-8-13">8-4</a> 의 <code>struct student</code> 둘이 같은지 묻는 <code>bool student_eq(const struct student *a, const struct student *b)</code> 를 써라. 이름은 <strong>글자가 같으면</strong> 같은 것으로 본다. <code>memcmp</code> 를 쓰지 않는 까닭과, <code>a->name == b->name</code> 으로 견주면 무엇이 틀리는지도 적어라. (<a href="answers.html#ans-8-16">해답</a>)</div><div id="ex-8-19">문제 8-8 · 작성 ★★ · 47장<br><code>struct msg { size_t len; char text[]; };</code> 를 받아, 문자열 하나를 복사해 <strong>할당 한 번</strong>으로 만드는 <code>struct msg *msg_new(const char *s)</code> 를 써라. 크기를 셈하는 식을 고른 까닭을 적고, 덧셈이 넘치면 널 포인터를 돌려주게 하라. (<a href="answers.html#ans-8-19">해답</a>)</div><div id="ex-8-20">문제 8-9 · 개념 ★★ · 47장<br>「유연 배열 멤버가 있는 구조체는 대입할 수 없다. 컴파일러가 막는다」 — 판정하라. 그런 구조체를 옮길 때는 어떻게 하는가? (<a href="answers.html#ans-8-20">해답</a>)</div><div id="ex-8-21">문제 8-10 · 개념 ★ · 47장<br>옛 코드에서 <code>struct msg { int len; char data[1]; };</code> 를 잡을 때 <code>malloc(sizeof(struct msg) + len - 1)</code> 처럼 1 을 빼는 것을 보았다. 이것은 무엇이고, 왜 새 코드에서는 <code>char data[];</code> 로 적는가? (<a href="answers.html#ans-8-21">해답</a>)</div><div id="ex-8-22"><p>문제 8-11 · 실전 ★ · 48장<br>다음 함수를 빌드하자 GCC 14.2 는 <code>function returns address of local variable</code>, Clang 19.1 은 <code>address of stack memory associated with compound literal ... returned</code> 를 냈다. 복합 리터럴은 이름도 없는데 왜 「지역」인가? 어떻게 고치는가?</p><pre><code data-lang="c"><strong><span class="tok-t">struct</span></strong> point <span class="tok-x">{</span> <strong><span class="tok-t">int</span></strong> x<span class="tok-x">,</span> y<span class="tok-x">;</span> <span class="tok-x">}</span><span class="tok-x">;</span>
+<strong><span class="tok-t">struct</span></strong> point <strong><span class="tok-x">*</span></strong><strong>make</strong><span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> x<span class="tok-x">,</span> <strong><span class="tok-t">int</span></strong> y<span class="tok-x">)</span> <span class="tok-x">{</span> <strong><span class="tok-k">return</span></strong> <strong><span class="tok-x">&amp;</span></strong><span class="tok-x">(</span><strong><span class="tok-t">struct</span></strong> point<span class="tok-x">)</span><span class="tok-x">{</span> <span class="tok-x">.</span>x <strong><span class="tok-x">=</span></strong> x<span class="tok-x">,</span> <span class="tok-x">.</span>y <strong><span class="tok-x">=</span></strong> y <span class="tok-x">}</span><span class="tok-x">;</span> <span class="tok-x">}</span></code></pre><p>(<a href="answers.html#ans-8-22">해답</a>)</p></div><div id="ex-8-12">문제 8-12 · 개념 ★★ · 48장<br>「구조체를 값으로 넘기면 언제나 느리다」 — 이 말을 판정하라. 무엇에 따라 달라지는가? (<a href="answers.html#ans-8-12">해답</a>)</div><div id="ex-8-4">문제 8-13 · 개념 ★ · 48장<br>설정을 저장하려고 구조체를 통째로 <code>fwrite(&amp;cfg, sizeof cfg, 1, f);</code> 로 썼다. 같은 프로그램으로 다시 읽으면 잘 된다. 이 파일을 다른 기계나 다음 판의 프로그램으로 읽을 때 무엇이 어긋날 수 있는가? 셋 이상 들어라. (<a href="answers.html#ans-8-4">해답</a>)</div><div id="ex-8-23">문제 8-14 · 작성 ★★ · 48장<br>재시도 함수 <code>retry</code> 가 시도 횟수 · 간격(밀리초) · 조용히 할지 · 작업 이름을 받는다. <code>retry(.what = "upload", .tries = 5)</code> 처럼 <strong>이름으로</strong>, 아무 순서로 적고, 적지 않은 것은 기본값(3 번, 기다리지 않음, 알림, <code>"job"</code>)이 되게 하라. 옵션 구조체와 매크로 하나로 만들고, 기본값은 함수 안에서 「0 이면 기본값」으로 읽는다. (<a href="answers.html#ans-8-23">해답</a>)</div><div id="ex-8-24">문제 8-15 · 개념 ★ · 48장<br><a href="#ex-8-23">8-14</a> 의 옵션에 <code>int timeout_ms;</code> 를 더하며 「적지 않으면 0 이 되니 0 은 기본값 1000 으로 읽겠다」고 정했다. 그런데 한 호출자는 「기다리지 않음」을 뜻하려고 <code>.timeout_ms = 0</code> 을 적었다. 무엇이 문제인가? 어떻게 설계하는가? (<a href="answers.html#ans-8-24">해답</a>)</div><div id="ex-8-25">문제 8-16 · 실전 ★ · 48장<br><code>struct rec { int id; char code; };</code> 의 배열 <code>struct rec v[3];</code> 에서 <code>(char *)&amp;v[1] - (char *)&amp;v[0]</code> 와 <code>(char *)&amp;v[2] - (char *)&amp;v[0]</code> 는 얼마인가(<code>int</code> 는 4 바이트, 4 의 배수 정렬)? 마지막 멤버 뒤에 빈자리가 왜 필요한가? (<a href="answers.html#ans-8-25">해답</a>)</div><div id="ex-8-27">문제 8-17 · 작성 ★★ · 48장<br><code>struct rec { uint16_t id; uint32_t value; char tag; };</code> 를 <strong>빅 엔디안 7 바이트</strong>로 적는 <code>encode</code> 와, 바이트 수를 함께 받아 모자라면 <code>false</code> 를 돌려주는 <code>decode</code> 를 써라. 이 기계에서 이 구조체의 <code>sizeof</code> 는 12 다 — 통째로 쓰면 나갈 5 바이트는 무엇인가? (<a href="answers.html#ans-8-27">해답</a>)</div><div id="ex-8-29">문제 8-18 · 실전 ★★ · 48장<br><code>struct __attribute__((packed)) h { char k; int len; };</code> 의 <code>&amp;s.len</code> 을 <code>void take(int *p)</code> 에 넘기자 GCC 와 Clang 이 <code>-Waddress-of-packed-member</code> 경고를 냈다. x86-64 에서는 값이 제대로 찍혔다. 경고를 무시해도 되는가? <code>int n = s.len;</code> 에는 왜 경고가 없는가? (<a href="answers.html#ans-8-29">해답</a>)</div><div id="ex-8-30">문제 8-19 · 개념 ★ · 48장<br>「<code>typedef alignas(64) int padded_int;</code> 로 64 바이트 정렬 타입을 만들어 두면 어디서든 거짓 공유를 피할 수 있다」 — 판정하라. 이 기계의 GCC 는 <code>alignment specified for typedef</code> 를 냈다. 같은 목적을 이루는 표준의 방법은? (<a href="answers.html#ans-8-30">해답</a>)</div><div id="ex-8-31">문제 8-20 · 작성 ★★ · 48장<br><code>struct link { struct link *next; };</code> 하나로 이어진 목록이 있다. 고리는 <code>struct task { int id; const char *name; struct link node; };</code> 의 <strong>맨 앞이 아닌</strong> 자리에 박혀 있다. <code>offsetof</code> 로 고리에서 <code>struct task</code> 를 되찾는 <code>CONTAINER_OF</code> 매크로를 쓰고, 목록을 따라가며 <code>id</code> 를 더하는 <code>sum_ids(const struct link *head)</code> 를 써라. (<a href="answers.html#ans-8-31">해답</a>)</div><div id="ex-8-32">문제 8-21 · 실전 ★ · 48장<br><code>struct row { int cell[8]; };</code> 를 받는 <code>void f(struct row r) { r.cell[0] = 1; }</code> 과 <code>void g(int cell[8]) { cell[0] = 999; }</code> 가 있다. <code>struct row x = { };</code> 에 <code>f(x)</code> 를 부른 뒤와 <code>g(x.cell)</code> 을 부른 뒤, <code>x.cell[0]</code> 은 각각 얼마인가? 왜 갈리는가? (<a href="answers.html#ans-8-32">해답</a>)</div><div id="ex-8-33">문제 8-22 · 실전 ★ · 49장<br><code>uint32_t v = 0x12345678;</code> 의 바이트를 <code>unsigned char</code> 로 하나씩 찍으면 이 기계(x86-64)에서 무엇이 나오는가? 빅 엔디안 기계라면? 이 차이가 「구조체를 그대로 파일에 쓰면 된다」는 생각을 어떻게 깨뜨리는가? (<a href="answers.html#ans-8-33">해답</a>)</div><div id="ex-8-7">문제 8-23 · 개념 ★ · 49장<br>하드웨어 레지스터 형식을 비트 필드로 적어 파일 형식에도 그대로 쓰려 한다. 비트 필드에 대해 표준이 정해 주지 <strong>않는</strong> 것을 둘 이상 들고, 파일 형식에 쓰면 안 되는 까닭을 말하라. (<a href="answers.html#ans-8-7">해답</a>)</div><div id="ex-8-34">문제 8-24 · 작성 ★★ · 49장<br><code>float</code> 의 비트를 돌려주는 <code>uint32_t float_bits(float f)</code> 를 표준 C 의 계약 안에서 써라. 그것으로 <code>1.0f</code>, <code>-2.5f</code>, <code>0.1f</code> 의 부호 · 지수(8 비트) · 가수(23 비트)를 찍어라. 두 타입의 크기가 같다는 가정은 컴파일 때 확인한다. (<a href="answers.html#ans-8-34">해답</a>)</div><div id="ex-8-35">문제 8-25 · 개념 ★★ · 49장<br>「공용체에 <code>float</code> 를 넣고 <code>uint32_t</code> 멤버로 읽는 것은 C 에서도 C++ 에서도 정의되지 않은 동작이다」 — 판정하라. (<a href="answers.html#ans-8-35">해답</a>)</div><div id="ex-8-38">문제 8-26 · 실전 ★★ · 49장<br><code>struct bf { int x : 1; unsigned y : 1; } s = { }; s.x = 1; s.y = 1;</code> 뒤에 <code>printf("%d %d\n", s.x, s.y);</code> 는 이 기계의 GCC 와 Clang 에서 무엇을 찍는가? Clang 은 <code>-Wall -Wextra</code> 에서 경고를 냈다. 어떻게 고치는가? (<a href="answers.html#ans-8-38">해답</a>)</div><div id="ex-8-39">문제 8-27 · 작성 ★★ · 49장<br>정수(<code>long</code>) · 실수(<code>double</code>) · 문자열(<code>const char *</code>) 가운데 하나인 값을 담는 <strong>태그된 공용체</strong> <code>struct value</code> 를 정의하고, 값을 찍는 <code>print_value</code> 를 써라. 공용체에는 이름을 붙이지 않는다(C11). 태그가 말하지 않는 멤버를 읽지 않으려면 읽는 코드를 어디에, 어떤 꼴로 모으는가? (<a href="answers.html#ans-8-39">해답</a>)</div><div id="ex-8-41">문제 8-28 · 작성 ★ · 50장<br>32 비트 수를 <strong>리틀 엔디안</strong> 4 바이트로 적는 <code>put_u32le</code> 와 읽는 <code>get_u32le</code> 를 시프트로 써라. 기계의 엔디안을 묻지 않아도 되는 까닭은 무엇인가? (<a href="answers.html#ans-8-41">해답</a>)</div><div id="ex-8-5">문제 8-29 · 개념 ★★ · 50장<br>「<code>static_assert(sizeof(struct hdr) == 16);</code> 로 크기를 확인했으니 이제 어디서나 같은 바이트다」 — 이 말이 놓친 것은 무엇인가? (<a href="answers.html#ans-8-5">해답</a>)</div><div id="ex-8-8"><p>문제 8-30 · 실전 ★ · 50장<br>역직렬화 코드에서 남은 자리를 다음처럼 확인했다. 어떤 입력에서 이 확인이 통과해 버리는가? 어떻게 고치는가?</p><pre><code data-lang="c"><strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>r<span class="tok-x">-></span>pos <strong><span class="tok-x">+</span></strong> n <strong><span class="tok-x">></span></strong> r<span class="tok-x">-></span>len<span class="tok-x">)</span> <strong><span class="tok-k">return</span></strong> <strong>fail</strong><strong><span class="tok-x">(</span></strong><strong>r</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span></code></pre><p>(<a href="answers.html#ans-8-8">해답</a>)</p></div><div id="ex-8-9">문제 8-31 · 실전 ★★★ · 50장<br>메시지의 첫 4 바이트가 「뒤따르는 원소의 개수」다. 코드는 그 개수를 읽어 <code>malloc(count * sizeof(struct item))</code> 로 자리를 잡고 원소를 읽는다. 이 코드가 믿고 있는 것을 둘 들고, 각각 어떻게 막는가? (<a href="answers.html#ans-8-9">해답</a>)</div><div id="ex-8-10">문제 8-32 · 개념 ★ · 50장<br>읽는 쪽 함수가 필드마다 <code>if (!get_u16(r, &amp;x)) return false;</code> 를 반복한다. 확인을 하나라도 빠뜨리면 구멍이 된다. 확인을 <strong>끝에서 한 번만</strong> 하도록 바꾸는 설계는 무엇인가? (<a href="answers.html#ans-8-10">해답</a>)</div><div id="ex-8-43">문제 8-33 · 실전 ★ · 50장<br>아래 7 비트 묶음이 먼저 오고 맨 위 비트가 「뒤에 더 있다」인 가변 길이 정수(LEB128 · varint)로 1, 127, 128, 150, 300 을 적은 바이트를 16 진수로 적어라. <code>-1</code> 을 그대로 부호 없는 64 비트로 적으면 몇 바이트인가? 지그재그를 씌우면 <code>-1</code>, <code>1</code>, <code>-2</code> 는 각각 어느 수가 되는가? (<a href="answers.html#ans-8-43">해답</a>)</div><div id="ex-8-45">문제 8-34 · 작성 ★★★ · 50장<br>태그(1 바이트) · 길이(1 바이트) · 값으로 된 레코드를 읽는 <code>bool read_tlv(const unsigned char *p, size_t n, struct rec *r)</code> 를 써라. 태그 1 은 이름(글자열), 태그 2 는 점수(1 바이트)이고, 모르는 태그는 건너뛴다. 길이가 형식의 상한(64)을 넘거나 남은 바이트를 넘으면 <code>false</code> 를 돌려준다. (<a href="answers.html#ans-8-45">해답</a>)</div><div id="ex-8-46">문제 8-35 · 개념 ★★ · 50장<br>파일 형식에 판 번호가 있는데 태그 · 길이 · 값도 둔다. 판 번호만 보고 갈라 읽으면 되지 않는가? 「큰 판」과 「작은 판」은 각각 언제 올리는가? (<a href="answers.html#ans-8-46">해답</a>)</div><div id="ex-8-47"><p>문제 8-36 · 실전 ★★ · 50장<br>출력 크기를 모르는 직렬화에 쓰는 자라는 버퍼 코드다. 리뷰 의견을 적어라.</p><pre><code data-lang="c"><strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>b<span class="tok-x">-></span>len <strong><span class="tok-x">+</span></strong> n <strong><span class="tok-x">></span></strong> b<span class="tok-x">-></span>cap<span class="tok-x">)</span> <span class="tok-x">{</span>
+    b<span class="tok-x">-></span>cap <strong><span class="tok-x">=</span></strong> b<span class="tok-x">-></span>len <strong><span class="tok-x">+</span></strong> n<span class="tok-x">;</span>                       <em><span class="tok-c">/*</span></em><em><span class="tok-c"> 필요한 만큼만 늘린다 </span></em><em><span class="tok-c">*/</span></em>
+    b<span class="tok-x">-></span>data <strong><span class="tok-x">=</span></strong> <strong>realloc</strong><strong><span class="tok-x">(</span></strong><strong>b</strong><strong><span class="tok-x">-></span></strong><strong>data</strong><strong><span class="tok-x">,</span></strong><strong> b</strong><strong><span class="tok-x">-></span></strong><strong>cap</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+<strong>memcpy</strong><strong><span class="tok-x">(</span></strong><strong>b</strong><strong><span class="tok-x">-></span></strong><strong>data </strong><strong><span class="tok-x">+</span></strong><strong> b</strong><strong><span class="tok-x">-></span></strong><strong>len</strong><strong><span class="tok-x">,</span></strong><strong> src</strong><strong><span class="tok-x">,</span></strong><strong> n</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span></code></pre><p>(<a href="answers.html#ans-8-47">해답</a>)</p></div><div id="ex-8-48">문제 8-37 · 실전 ★ · 50장<br>메시지마다 같은 4 KiB 버퍼를 다시 쓰는 서버가, 60 바이트짜리 응답 뒤에 <strong>앞 사용자의 응답 꼬리</strong>를 붙여 보냈다는 보고가 왔다. 보내는 길이는 <code>sizeof buf</code> 가 아니라 「가장 긴 메시지의 길이」로 정해 두었다고 한다. 무엇이 틀렸는가? (<a href="answers.html#ans-8-48">해답</a>)</div><div id="ex-8-50">문제 8-38 · 개념 ★ · 50장<br>파일 끝에 CRC32 를 붙였으니 「누가 파일을 고치면 알아챈다」고 문서에 적었다. 무엇이 틀렸는가? (<a href="answers.html#ans-8-50">해답</a>)</div><div id="ex-8-51">문제 8-39 · 개념 ★★ · 50장<br>「보내는 것은 엄격하게, 받는 것은 관대하게 — 그래야 서로 다른 구현이 잘 어울린다」 — 오늘의 형식 해석기에 이 원칙을 그대로 적용해도 되는가? (<a href="answers.html#ans-8-51">해답</a>)</div><div id="ex-8-52">문제 8-40 · 개념 ★ · 50장<br>커널이 사용자 프로그램의 메모리에 있는 메시지에서 길이를 읽어 확인한 뒤, 같은 자리에서 길이를 <strong>다시 읽어</strong> 복사했다. 확인은 옳게 적혀 있었다. 무엇이 문제인가? 처방은? (<a href="answers.html#ans-8-52">해답</a>)</div><div id="ex-8-53">문제 8-41 · 실전 ★ · 51장<br>입자 구조체 하나가 64 바이트(캐시 라인 하나)이고, 위치만 갱신하는 반복문은 그 가운데 위치와 속도 24 바이트만 쓴다. 이 반복문이 가져온 라인의 몇 %를 쓰는가? 같은 반복문을 SoA(위치와 속도가 성분마다 따로 배열)에서 돌리면, 가져온 각 라인의 몇 %를 쓰는가? (<a href="answers.html#ans-8-53">해답</a>)</div><div id="ex-8-11">문제 8-42 · 개념 ★★★ · 51장<br>「SoA(배열의 구조체)가 AoS(구조체의 배열)보다 빠르다」 — 이 말이 맞는 경우와 틀리는 경우를 하나씩 들어라. 배치를 바꾸기 전에 먼저 물어야 할 것은 무엇인가? (<a href="answers.html#ans-8-11">해답</a>)</div><div id="ex-8-54">문제 8-43 · 작성 ★★ · 51장<br>연결 표의 원소 <code>struct conn { int fd; uint32_t state; uint64_t deadline; char peer[64]; char user_agent[256]; uint64_t bytes_total; };</code> 에서, 요청마다 보는 것은 <code>fd</code> · <code>state</code> · <code>deadline</code> 이고 나머지는 통계와 기록에만 쓴다. 뜨거운 필드와 찬 필드로 쪼갠 두 구조체와 두 배열을 선언하고, 쪼갠 뒤 뜨거운 구조체의 크기를 적어라. (<a href="answers.html#ans-8-54">해답</a>)</div><div id="ex-8-55">문제 8-44 · 작성 ★★ · 51장<br><code>x</code> · <code>y</code> · <code>id</code> 세 배열로 된 SoA 입자 묶음에 원소를 더하는 <code>add</code> 와, 순서를 지키지 않고 원소 하나를 지우는 <code>swap_remove</code> 를 써라. 세 배열의 길이가 언제나 같다는 불변식을 어떻게 지키는가? 지운 뒤 바깥이 쥐고 있던 색인에는 무슨 일이 생기는가? (<a href="answers.html#ans-8-55">해답</a>)</div><div id="ex-8-56">문제 8-45 · 개념 ★ · 51장<br>AoS 와 SoA 를 <code>-O0</code> 으로 견주었더니 차이가 거의 없어 「배치는 상관없다」고 결론 냈다. 무엇이 틀렸는가? (<a href="answers.html#ans-8-56">해답</a>)</div><div id="ex-8-58"><p>문제 8-46 · 실전 ★★★ · 51장<br>암호 라이브러리에 다음 코드가 들어왔다. 「표 찾기라 분기가 없으니 빠르고 안전하다」는 설명이 붙어 있다. 리뷰 의견을 적어라.</p><pre><code data-lang="c"><strong><span class="tok-k">static</span></strong> <strong><span class="tok-k">const</span></strong> <strong><span class="tok-t">uint8_t</span></strong> sbox<span class="tok-x">[</span><span class="tok-n">256</span><span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> <span class="tok-x">{</span> <em><span class="tok-c">/*</span></em><em><span class="tok-c"> ... </span></em><em><span class="tok-c">*/</span></em> <span class="tok-x">}</span><span class="tok-x">;</span>
+<strong><span class="tok-t">uint8_t</span></strong> <strong>sub</strong><span class="tok-x">(</span><strong><span class="tok-t">uint8_t</span></strong> key_byte<span class="tok-x">,</span> <strong><span class="tok-t">uint8_t</span></strong> in<span class="tok-x">)</span> <span class="tok-x">{</span> <strong><span class="tok-k">return</span></strong> sbox<span class="tok-x">[</span>key_byte <strong><span class="tok-x">^</span></strong> in<span class="tok-x">]</span><span class="tok-x">;</span> <span class="tok-x">}</span></code></pre><p>(<a href="answers.html#ans-8-58">해답</a>)</p></div><div id="ex-8-59">문제 8-47 · 실전 ★ · 51장<br>열린 주소법 해시 표를 쓰는 웹 서버가, 열쇠 4000 개짜리 요청 하나에 CPU 를 오래 붙잡혔다. 평소에는 같은 개수의 열쇠가 4000 번 남짓의 탐색으로 들어갔는데, 이번에는 800 만 번이 들었다. 무슨 일인가? 처방 둘을 들어라. (<a href="answers.html#ans-8-59">해답</a>)</div><div id="ex-8-60">문제 8-48 · 작성 ★ · 51장<br>코어 8 개가 각자 요청 수를 세고, 가끔 한 스레드가 모두 더해 읽는다. 계수기들이 같은 캐시 라인을 두고 다투지 않도록 계수기 배열을 선언하라(라인은 64 바이트). 원소 하나의 크기는 얼마가 되는가? 라인 크기가 다른 기계에서는 무엇을 확인하는가? (<a href="answers.html#ans-8-60">해답</a>)</div><h3 id="sx1">섞어 풀기<a class="plink" href="#sx1" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><div id="ex-8-26"><p>문제 8-49 · 실전 ★★<br>캐시의 열쇠로 쓰려고 구조체의 바이트를 통째로 해시하는 함수가 들어왔다. 리뷰 의견을 적어라.</p><pre><code data-lang="c"><strong><span class="tok-t">struct</span></strong> key <span class="tok-x">{</span> <strong><span class="tok-t">char</span></strong> kind<span class="tok-x">;</span> <strong><span class="tok-t">int</span></strong> id<span class="tok-x">;</span> <strong><span class="tok-t">short</span></strong> port<span class="tok-x">;</span> <span class="tok-x">}</span><span class="tok-x">;</span>
+<strong><span class="tok-t">uint32_t</span></strong> <strong>key_hash</strong><span class="tok-x">(</span><strong><span class="tok-k">const</span></strong> <strong><span class="tok-t">struct</span></strong> key <strong><span class="tok-x">*</span></strong>k<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-k">return</span></strong> <strong>fnv1a</strong><strong><span class="tok-x">(</span></strong><strong>k</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-k">sizeof</span></strong><strong> </strong><strong><span class="tok-x">*</span></strong><strong>k</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>    <em><span class="tok-c">/*</span></em><em><span class="tok-c"> 바이트를 모두 섞는다 </span></em><em><span class="tok-c">*/</span></em>
+<span class="tok-x">}</span></code></pre><p>(<a href="answers.html#ans-8-26">해답</a>)</p></div><div id="ex-8-6">문제 8-50 · 실전 ★★<br><code>float</code> 의 비트를 보려고 <code>uint32_t bits = *(uint32_t *)&amp;f;</code> 라고 썼다. <code>-O0</code> 에서는 맞는데 <code>-O2</code> 에서 가끔 틀린다. 왜 그런가? 어떻게 적어야 하는가? (<a href="answers.html#ans-8-6">해답</a>)</div><div id="ex-8-49">문제 8-51 · 실전 ★★<br>이미지 헤더의 너비 65536 과 높이 16385 를 읽어 <code>uint32_t size = w * h * 4;</code> 로 자리를 잡고, 픽셀을 그 줄 수만큼 읽어 넣다가 힙이 무너졌다. <code>size</code> 는 얼마가 되었는가? 어떻게 막는가? (<a href="answers.html#ans-8-49">해답</a>)</div><div id="ex-8-17"><p>문제 8-52 · 실전 ★★<br>다음 코드는 무엇을 찍는가? 「구조체 대입은 통째로 복사한다」는 말에서 무엇을 놓쳤는가?</p><pre><code data-lang="c"><strong><span class="tok-t">struct</span></strong> label <span class="tok-x">{</span> <strong><span class="tok-t">char</span></strong> <strong><span class="tok-x">*</span></strong>text<span class="tok-x">;</span> <strong><span class="tok-t">int</span></strong> n<span class="tok-x">;</span> <span class="tok-x">}</span><span class="tok-x">;</span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">char</span></strong> buf<span class="tok-x">[</span><span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> <span class="tok-s">"</span><span class="tok-s">cat</span><span class="tok-s">"</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">struct</span></strong> label a <strong><span class="tok-x">=</span></strong> <span class="tok-x">{</span> <span class="tok-x">.</span>text <strong><span class="tok-x">=</span></strong> buf<span class="tok-x">,</span> <span class="tok-x">.</span>n <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span> <span class="tok-x">}</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">struct</span></strong> label b <strong><span class="tok-x">=</span></strong> a<span class="tok-x">;</span>
+    b<span class="tok-x">.</span>text<span class="tok-x">[</span><span class="tok-n">0</span><span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> <span class="tok-s">'</span><span class="tok-s">b</span><span class="tok-s">'</span><span class="tok-x">;</span>
+    b<span class="tok-x">.</span>n <strong><span class="tok-x">=</span></strong> <span class="tok-n">2</span><span class="tok-x">;</span>
+    <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">%s</span></strong><strong><span class="tok-s"> </span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> a</strong><strong><span class="tok-x">.</span></strong><strong>text</strong><strong><span class="tok-x">,</span></strong><strong> a</strong><strong><span class="tok-x">.</span></strong><strong>n</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span></code></pre><p>(<a href="answers.html#ans-8-17">해답</a>)</p></div><div id="ex-8-57">문제 8-53 · 실전 ★★<br>같은 노드 백만 개, 같은 값의 연결 목록을 훑는데, 노드를 차례로 이은 목록보다 <strong>연결 순서만 섞은</strong> 목록이 수십 배 느렸다. 노드 수도, 더하는 횟수도 같다. 왜인가? 연결 목록을 꼭 써야 한다면 무엇을 바꾸는가? (<a href="answers.html#ans-8-57">해답</a>)</div><div id="ex-8-36"><p>문제 8-54 · 실전 ★★★<br><code>bool</code> 객체에 바이트 <code>2</code> 를 <code>memcpy</code> 로 넣고 <code>if (x)</code> 와 <code>if (!x)</code> 를 차례로 시험했다. 이 기계에서 GCC <code>-O0</code> 빌드는 <strong>둘 다</strong> 참으로 갔고, <code>-O2</code> 빌드는 <code>x</code> 만 참이었고, Clang 빌드는 <code>!x</code> 만 참이었다. 어느 컴파일러가 틀렸는가? 무엇이 이런 일을 허락하는가?</p><pre><code data-lang="c"><strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">unsigned</span></strong> <strong><span class="tok-t">char</span></strong> b <strong><span class="tok-x">=</span></strong> <span class="tok-n">2</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">bool</span></strong> x<span class="tok-x">;</span>
+    <strong>memcpy</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">&amp;</span></strong><strong>x</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-x">&amp;</span></strong><strong>b</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-n">1</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>x<span class="tok-x">)</span> <strong>puts</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">x</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">!</span></strong>x<span class="tok-x">)</span> <strong>puts</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">!x</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span></code></pre><p>(<a href="answers.html#ans-8-36">해답</a>)</p></div><div id="ex-8-28">문제 8-55 · 실전 ★★★<br><code>lib.h</code> 가 <code>#pragma pack(push, 1)</code> 로 시작하는데 끝에 <code>pop</code> 이 없다. <code>main.c</code> 는 <code>lib.h</code> 다음에 <code>rec.h</code>(<code>struct rec { char tag; int value; };</code>)를 포함하고, <code>a.c</code> 는 <code>rec.h</code> 만 포함한다. <code>main.c</code> 가 만든 <code>struct rec</code> 를 <code>a.c</code> 의 함수에 넘기자, 이 기계에서 <code>main.c</code> 의 <code>sizeof</code> 는 5, <code>a.c</code> 의 <code>sizeof</code> 는 8 이었고 <code>value</code> 는 42 가 아니라 GCC 빌드에서 256, Clang 빌드에서 0 이었다. Clang 만 <code>-Wpragma-pack</code> 경고를 냈다. 무슨 일인가? (<a href="answers.html#ans-8-28">해답</a>)</div><div id="ex-8-42">문제 8-56 · 실전 ★★<br>바이트 넷을 <code>uint32_t v = b[0] | b[1] &lt;&lt; 8 | b[2] &lt;&lt; 16 | b[3] &lt;&lt; 24;</code> 로 조립했다. 값은 맞게 나왔는데, <code>-fsanitize=undefined</code> 로 빌드하자 두 컴파일러 모두 <code>left shift of 128 by 24 places cannot be represented in type 'int'</code> 를 냈다. <code>b</code> 는 <code>unsigned char</code> 배열인데 왜 <code>int</code> 인가? 어떻게 고치는가? (<a href="answers.html#ans-8-42">해답</a>)</div><div id="ex-8-61"><p>문제 8-57 · 실전 ★★<br>포인터 대신 32 비트 색인으로 노드를 잇도록 바꾼 저장 형식을 읽는 코드다. 리뷰 의견을 적어라.</p><pre><code data-lang="c"><strong><span class="tok-t">struct</span></strong> node <span class="tok-x">{</span> <strong><span class="tok-t">uint32_t</span></strong> next<span class="tok-x">;</span> <strong><span class="tok-t">int</span></strong> value<span class="tok-x">;</span> <span class="tok-x">}</span><span class="tok-x">;</span>
+<strong><span class="tok-t">int</span></strong> <strong>sum_from</strong><span class="tok-x">(</span><strong><span class="tok-k">const</span></strong> <strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong>pool<span class="tok-x">,</span> <strong><span class="tok-t">uint32_t</span></strong> head<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> s <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">uint32_t</span></strong> i <strong><span class="tok-x">=</span></strong> head<span class="tok-x">;</span> i <strong><span class="tok-x">!=</span></strong> UINT32_MAX<span class="tok-x">;</span> i <strong><span class="tok-x">=</span></strong> pool<span class="tok-x">[</span>i<span class="tok-x">]</span><span class="tok-x">.</span>next<span class="tok-x">)</span>   <em><span class="tok-c">/*</span></em><em><span class="tok-c"> 파일에서 읽은 색인 </span></em><em><span class="tok-c">*/</span></em>
+        s <strong><span class="tok-x">+=</span></strong> pool<span class="tok-x">[</span>i<span class="tok-x">]</span><span class="tok-x">.</span>value<span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> s<span class="tok-x">;</span>
+<span class="tok-x">}</span></code></pre><p>(<a href="answers.html#ans-8-61">해답</a>)</p></div><div id="ex-8-18">문제 8-58 · 실전 ★★★<br><code>struct s2 { uint16_t a; uint32_t b; uint16_t c; char data[]; };</code> 레코드를 받아 원소 수를 <code>(len - sizeof(struct s2))</code> 로 셈했다. 13 바이트짜리 레코드에서 원소가 하나로 나왔는데, 보낸 쪽은 셋을 보냈다고 한다. 이 기계에서 <code>sizeof(struct s2)</code> 는 12, <code>offsetof(struct s2, data)</code> 는 10 이다. 무엇이 틀렸는가? 원소가 없는 10 바이트 레코드를 <code>len >= sizeof(struct s2)</code> 로 거르면 어떻게 되는가? (<a href="answers.html#ans-8-18">해답</a>)</div><div id="ex-8-40">문제 8-59 · 실전 ★★<br>조합형 한글로 적힌 옛 파일에서 영어 낱말 <code>a</code> 를 찾으려고 <code>strchr(line, 'a')</code> 를 썼는데, 영어가 없는 줄에서도 찾았다고 나왔다. <code>가</code> 는 조합형으로 <code>0x8861</code> 이다. 무슨 일인가? (<a href="answers.html#ans-8-40">해답</a>)</div><div id="ex-8-44"><p>문제 8-60 · 실전 ★★★<br>가변 길이 정수를 읽는 다음 함수에 리뷰 의견을 적어라.</p><pre><code data-lang="c"><strong><span class="tok-t">uint64_t</span></strong> <strong>get_varint</strong><span class="tok-x">(</span><strong><span class="tok-t">struct</span></strong> reader <strong><span class="tok-x">*</span></strong>r<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">uint64_t</span></strong> v <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> shift <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span> <span class="tok-x">;</span> shift <strong><span class="tok-x">+=</span></strong> <span class="tok-n">7</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-t">uint8_t</span></strong> b <strong><span class="tok-x">=</span></strong> <strong>get_u8</strong><strong><span class="tok-x">(</span></strong><strong>r</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>            <em><span class="tok-c">/*</span></em><em><span class="tok-c"> 끈적한 오류: 넘치면 0 </span></em><em><span class="tok-c">*/</span></em>
+        v <strong><span class="tok-x">|=</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">uint64_t</span></strong><span class="tok-x">)</span><span class="tok-x">(</span>b <strong><span class="tok-x">&amp;</span></strong> <span class="tok-x">0x</span><span class="tok-n">7F</span><span class="tok-x">)</span> <strong><span class="tok-x">&lt;&lt;</span></strong> shift<span class="tok-x">;</span>
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">!</span></strong><span class="tok-x">(</span>b <strong><span class="tok-x">&amp;</span></strong> <span class="tok-x">0x</span><span class="tok-n">80</span><span class="tok-x">)</span><span class="tok-x">)</span>
+            <strong><span class="tok-k">return</span></strong> v<span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+<span class="tok-x">}</span></code></pre><p>(<a href="answers.html#ans-8-44">해답</a>)</p></div><div id="ex-8-37"><p>문제 8-61 · 개념 ★★★<br>「해제한 포인터를 <strong>따라가지만</strong> 않으면 된다. 값을 비교하는 것쯤은 괜찮다」 — 다음 코드로 판정하라.</p><pre><code data-lang="c"><strong>free</strong><strong><span class="tok-x">(</span></strong><strong>p</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>p <strong><span class="tok-x">==</span></strong> q<span class="tok-x">)</span> <strong>puts</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">same block</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span></code></pre><p>(<a href="answers.html#ans-8-37">해답</a>)</p></div>
+<div class="nav"><a href="ch51.html">← 이전</a><span class="sp"></span><a href="index.html">목차로</a><span class="sp"></span><a href="ch52.html">다음 →</a></div>
+</div></main>
+<script>(function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('here-panel');function open(o){if(!p)return;p.hidden=!o;if(b)b.setAttribute('aria-expanded',o);}if(b)b.addEventListener('click',function(){open(p.hidden);});if(p)p.addEventListener('click',function(e){if(e.target.tagName==='A'&&e.target.getAttribute('href').charAt(0)==='#')open(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p&&!p.hidden){open(false);if(b)b.focus();}});document.addEventListener('click',function(e){if(p&&!p.hidden&&!p.contains(e.target)&&!(b&&b.contains(e.target)))open(false);});var bk=document.querySelector('.bar .back');if(bk)bk.addEventListener('click',function(e){if(history.length>1&&document.referrer){e.preventDefault();history.back();}});var box=document.getElementById('setbox');if(!box)return;var r=document.documentElement;function load(){try{return JSON.parse(localStorage.getItem('doc-read')||'{}');}catch(e){return {};}}function save(s){try{localStorage.setItem('doc-read',JSON.stringify(s));}catch(e){}}function css(n){return getComputedStyle(r).getPropertyValue(n).trim();}function col(i,v){var e=document.getElementById(i);if(e)e.value=v;}function paint(){var s=load();var t=s.theme||'auto',w=s.width==='fit'?'fit':'960';[].forEach.call(box.querySelectorAll('.segb[data-theme]'),function(x){x.setAttribute('aria-pressed',x.dataset.theme===t);});[].forEach.call(box.querySelectorAll('.segb[data-width]'),function(x){x.setAttribute('aria-pressed',x.dataset.width===w);});var ly=s.layout||'auto';[].forEach.call(box.querySelectorAll('.segb[data-layout]'),function(x){x.setAttribute('aria-pressed',x.dataset.layout===ly);});col('s-fg',s.fg||hex(css('--fg')));col('s-bg',s.bg||hex(css('--bg')));col('s-link',s.link||hex(css('--link')));}function hex(v){var m=v.match(/^rgba?\((\d+)[ ,]+(\d+)[ ,]+(\d+)/);if(!m)return v.charAt(0)==='#'?v:'#000000';return '#'+[1,2,3].map(function(i){return ('0'+parseInt(m[i],10).toString(16)).slice(-2);}).join('');}paint();[].forEach.call(box.querySelectorAll('.segb[data-width]'),function(x){x.addEventListener('click',function(){var s=load();if(x.dataset.width==='fit'){s.width='fit';r.setAttribute('data-measure','fit');}else{delete s.width;r.removeAttribute('data-measure');}save(s);setTimeout(paint,0);});});[].forEach.call(box.querySelectorAll('.segb[data-layout]'),function(x){x.addEventListener('click',function(){var s=load(),v=x.dataset.layout;if(v==='auto'){delete s.layout;r.removeAttribute('data-layout');}else{s.layout=v;r.setAttribute('data-layout',v);}save(s);var m=document.querySelector('meta[name=viewport]');var want=v==='desktop'?'width=1100':'width=device-width, initial-scale=1';if(m&&m.getAttribute('content')!==want)location.reload();else setTimeout(paint,0);});});[].forEach.call(box.querySelectorAll('.segb[data-theme]'),function(x){x.addEventListener('click',function(){var s=load();s.theme=x.dataset.theme;delete s.fg;delete s.bg;delete s.link;save(s);['--fg','--bg','--link'].forEach(function(n){r.style.removeProperty(n);});if(s.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',s.theme);setTimeout(paint,0);});});[['s-fg','--fg','fg'],['s-bg','--bg','bg'],['s-link','--link','link']].forEach(function(a){var e=document.getElementById(a[0]);if(e)e.addEventListener('input',function(){var s=load();s[a[2]]=this.value;save(s);r.style.setProperty(a[1],this.value);});});})();</script><script>
+(function(){
+  var q=document.getElementById('q'), out=document.getElementById('qr');
+  if(!q||!out) return;
+  var data=null, NONE="\ucc3e\uc740 \uac83\uc774 \uc5c6\ub2e4";
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+  function run(){
+    var v=q.value.trim().toLowerCase();
+    out.innerHTML='';
+    if(!v||!data) return;
+    var hits=[];
+    for(var i=0;i<data.length && hits.length<40;i++){
+      if(data[i][0].toLowerCase().indexOf(v)>=0) hits.push(data[i]);
+    }
+    if(!hits.length){ out.innerHTML='<li>'+NONE+'</li>'; return; }
+    out.innerHTML=hits.map(function(h){
+      return '<li><a href="'+h[1]+'">'+esc(h[0])+'</a>'+
+             (h[2]?'<span class="where">'+esc(h[2])+'</span>':'')+'</li>';
+    }).join('');
+  }
+  q.addEventListener('input',function(){
+    if(data){ run(); return; }
+    fetch('search-index.json').then(function(r){return r.json();})
+      .then(function(j){ data=j; run(); })
+      .catch(function(){ out.innerHTML='<li>'+NONE+'</li>'; });
+  });
+})();
+</script></body></html>
