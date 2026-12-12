@@ -53,7 +53,14 @@ python3 - "$kit/tools" "$out" <<'PY'
 import pathlib, sys
 sys.path.insert(0, sys.argv[1])
 from build import redirect
+from docweb import favicon_link
 out = pathlib.Path(sys.argv[2])
+icon = "favicon.svg"
+if (out / "assets" / icon).read_bytes() != pathlib.Path("docs/assets", icon).read_bytes():
+    raise SystemExit("stage-pages: 첫 쪽과 웹판의 파비콘이 다르다")
+spec = out / "ko/book/style-specimen.html"
+spec.write_text(spec.read_text(encoding="utf-8").replace(
+    "</head>", favicon_link(icon, "../../") + "</head>", 1), encoding="utf-8")
 n = 0
 for lang in ("ko", "en"):
     for page in sorted((out / lang / "book").glob("*.html")):
@@ -62,9 +69,10 @@ for lang in ("ko", "en"):
         old = out / lang / page.name
         if old.exists():
             raise SystemExit(f"stage-pages: {old} 가 이미 있다 --- 넘김 쪽이 진짜 쪽을 덮을 뻔했다")
-        old.write_text(redirect(f"book/{page.name}"), encoding="utf-8")
+        old.write_text(redirect(f"book/{page.name}", favicon_link(icon, "../")), encoding="utf-8")
         n += 1
-(out / "style-specimen.html").write_text(redirect("ko/book/style-specimen.html"), encoding="utf-8")
+(out / "style-specimen.html").write_text(
+    redirect("ko/book/style-specimen.html", favicon_link(icon)), encoding="utf-8")
 print(f"stage-pages: 옛 주소 넘김 쪽 {n + 1}개")
 PY
 

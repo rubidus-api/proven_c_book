@@ -6,6 +6,11 @@ This project follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [v0.113.1] - 2026-12-13
+
+### Changed
+- 책 아이콘의 책등과 표지를 다듬고 작은 크기에 맞춘 도안을 따로 그렸다. 한국어판과 영어판의 모든 웹 페이지에 새 파비콘을 적용했다.
+
 ## [v0.113.0] - 2026-12-11
 
 ### Changed
