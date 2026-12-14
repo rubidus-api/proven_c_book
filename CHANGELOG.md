@@ -6,6 +6,11 @@ This project follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [v0.113.4] - 2026-12-14
+
+### Changed
+- 한국어·영어 PDF판 표지와 서식 견본의 부제목 아래·상태 상자 위에 벡터 책 아이콘을 배치했다.
+
 ## [v0.113.3] - 2026-12-13
 
 ### Changed
