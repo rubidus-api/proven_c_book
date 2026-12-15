@@ -1,4 +1,4 @@
-[한국어](README.md) | **English** — **Proven C Book v0.113.4** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.4/proven_c_book-v0.113.4-en.pdf) · [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.4/proven_c_book-v0.113.4-ko.pdf) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.4/proven_c_book-v0.113.4-en-html.zip) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.4/proven_c_book-v0.113.4-ko-html.zip) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/)
+[한국어](README.md) | **English** — **Proven C Book v0.113.5** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-en.pdf) · [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-ko.pdf) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-en-html.zip) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-ko-html.zip) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/)
 
 # Proven C Book — An Introduction to Modern C with the Proven C Library
 
@@ -17,9 +17,9 @@ foundation to memory management, error handling, libraries and project structure
 > [proven C library](https://github.com/rubidus-api/proven_c_lib) and comparative
 > examples to show **how those rules inform program design**.
 
-- **Current edition**: v0.113.4 — **draft**
-- **Download the PDF** — [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.4/proven_c_book-v0.113.4-en.pdf) · [Korean PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.4/proven_c_book-v0.113.4-ko.pdf) (GitHub release)
-- **HTML edition (zip)** — [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.4/proven_c_book-v0.113.4-en-html.zip) · [Korean](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.4/proven_c_book-v0.113.4-ko-html.zip) (web edition, fonts, licences; unzip and open `en/book/index.html` or `ko/book/index.html`)
+- **Current edition**: v0.113.5 — **draft**
+- **Download the PDF** — [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-en.pdf) · [Korean PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-ko.pdf) (GitHub release)
+- **HTML edition (zip)** — [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-en-html.zip) · [Korean](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-ko-html.zip) (web edition, fonts, licences; unzip and open `en/book/index.html` or `ko/book/index.html`)
 - **Read on the web** — [English](https://rubidus-api.github.io/proven_c_book/en/) · [한국어](https://rubidus-api.github.io/proven_c_book/ko/)
 - **Style specimen** — every device the book uses, gathered in one place, with each
   element labelled by its own name (CSS selector on the web, function name in the
@@ -29,7 +29,7 @@ foundation to memory management, error handling, libraries and project structure
 - 15 parts, 121 chapters, appendices A–Q and an index — 1,830 pages in English, 1,697 in Korean
 - The change log lives in [CHANGELOG.md](CHANGELOG.md).
 
-## Why this book
+## Background
 
 C, and the computers it runs on, have changed a great deal over the past decades. After C99 the standard went through C11, C17 and C23, gaining tools such as `bool`, `nullptr` and overflow-checked arithmetic in `<stdckdint.h>`; machines gained multi-level caches and multiple cores, and the demand for safety grew. Yet a good number of books still teach C99 or earlier standards and conventions. A textbook built on the current standard and today's machines seemed worth writing.
 

@@ -6,6 +6,11 @@ This project follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [v0.113.5] - 2026-12-15
+
+### Changed
+- README(한국어): 문장 끝을 존댓말(「~합니다」)로 바꾸고, 「이 책을 쓴 까닭」 절 제목을 「배경」으로 바꿨다. 영어 README 의 「Why this book」도 「Background」로 맞췄다. 본문은 v0.113.4 와 같다.
+
 ## [v0.113.4] - 2026-12-14
 
 ### Changed
