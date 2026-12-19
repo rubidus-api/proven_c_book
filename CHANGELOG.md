@@ -6,6 +6,12 @@ This project follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [v0.113.6] - 2026-12-20
+
+### Changed
+- **아이콘·마스코트**: 새 책 아이콘(`docs/assets/icon.svg`, 원본 `docs/assets/icon-20261220.svg` 보존)과 걷는 책 마스코트 찰리(`docs/assets/mascot-charlie.svg`, 원본 `docs/assets/mascot-20261220.svg` 보존)를 경량화해 반영했다. 정방향 저해상도 아이콘(`docs/assets/icon-small.svg`, `docs/assets/favicon.svg`)은 `512×512` SVG로 확대하고, 16·32·48 px PNG와 `docs/assets/favicon.ico`는 6색 정밀 도트 픽셀 아트로 제작했으며, 64–512 px(`180`·`192` 포함) PNG와 PDF 표지·웹판 파비콘을 함께 갱신했다.
+- **README·웹판**: 한국어·영어 README 상단 아이콘 배치와 끝 절(「저작권과 라이선스」 / 「Copyright and license」), 평문 연락처 표기를 정리하고, 웹판과 오프라인 HTML 묶음에 공유 스타일·스크립트 런타임(`/kit/v1/`, 오프라인 폴백 `assets/kit/v1/`)을 적용했다.
+
 ## [v0.113.5] - 2026-12-15
 
 ### Changed

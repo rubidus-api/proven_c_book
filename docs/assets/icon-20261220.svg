@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254">
+<title>Proven C — Book icon</title>
+<defs>
+ <linearGradient id="ruby" x2="0" y2="1"><stop stop-color="#8a1133"/><stop offset="1" stop-color="#850e31"/></linearGradient>
+ <linearGradient id="pink" x2=".2" y2="1"><stop stop-color="#e98289"/><stop offset="1" stop-color="#e78990"/></linearGradient>
+</defs>
+<rect id="background" width="1254" height="1254" fill="url(#ruby)"/>
+<g id="book" transform="translate(627 627) scale(1.25) translate(-592.907 -532.0985)">
+ <path id="cover" fill="#fff" d="M336 186 L815 113 Q864 106 872 160 L944 665 Q949 696 925 700 L416 767 C335 782 357 910 436 901 L930 837 C945 850 935 875 916 876 L732 900 L693 888 L664 908 L434 938 Q340 950 324 846 L243 338 Q227 219 336 186Z"/>
+ <path id="spine" fill="#f3d7ab" d="M336 186L362 181L450 763L423 766Z"/>
+ <path id="C" fill="#93112d" d="M773 305 Q751 328 729 363 Q724 371 719 367 C696 347 670 337 654 337 C609 337 563 383 563 435 C563 485 602 531 654 531 Q701 531 733 478 Q737 471 744 476 L809 520 Q814 522 810 528 C773 583 710 619 649 619 C544 619 472 536 472 436 C472 335 561 256 654 256 Q713 256 771 296 Q777 300 773 305Z"/>
+ <path id="paper" fill="#f1d4ad" d="M430 793L918 728 Q882 772 918 812 L436 874 C383 880 375 801 430 793Z"/>
+ <path id="bookmark" fill="url(#pink)" d="M596 820L762 798L783 936L697 897L617 952Z"/>
+</g>
+</svg>

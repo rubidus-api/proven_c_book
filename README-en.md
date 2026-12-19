@@ -1,10 +1,8 @@
-[한국어](README.md) | **English** — **Proven C Book v0.113.5** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-en.pdf) · [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-ko.pdf) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-en-html.zip) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-ko-html.zip) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/)
+[한국어](README.md) | **English** — **Proven C Book v0.113.6** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-en.pdf) · [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-ko.pdf) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-en-html.zip) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-ko-html.zip) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/)
 
 # Proven C Book — An Introduction to Modern C with the Proven C Library
 
-<img src="docs/assets/icon.svg" alt="" width="112" align="right">
-
-**Learn how C works, then use that understanding to design C programs.**
+<img src="docs/assets/icon.svg" alt="Proven C Book icon" width="128" height="128" align="right"> **Learn how C works, then use that understanding to design C programs.**
 For a first-time programmer, the book builds a foundation in the machine and the
 language. For readers who have finished an introductory text, it connects that
 foundation to memory management, error handling, libraries and project structure.
@@ -17,9 +15,9 @@ foundation to memory management, error handling, libraries and project structure
 > [proven C library](https://github.com/rubidus-api/proven_c_lib) and comparative
 > examples to show **how those rules inform program design**.
 
-- **Current edition**: v0.113.5 — **draft**
-- **Download the PDF** — [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-en.pdf) · [Korean PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-ko.pdf) (GitHub release)
-- **HTML edition (zip)** — [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-en-html.zip) · [Korean](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.5/proven_c_book-v0.113.5-ko-html.zip) (web edition, fonts, licences; unzip and open `en/book/index.html` or `ko/book/index.html`)
+- **Current edition**: v0.113.6 — **draft**
+- **Download the PDF** — [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-en.pdf) · [Korean PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-ko.pdf) (GitHub release)
+- **HTML edition (zip)** — [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-en-html.zip) · [Korean](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-ko-html.zip) (web edition, fonts, licences; unzip and open `en/book/index.html` or `ko/book/index.html`)
 - **Read on the web** — [English](https://rubidus-api.github.io/proven_c_book/en/) · [한국어](https://rubidus-api.github.io/proven_c_book/ko/)
 - **Style specimen** — every device the book uses, gathered in one place, with each
   element labelled by its own name (CSS selector on the web, function name in the
@@ -226,7 +224,7 @@ or report an incorrect explanation or typo in an [issue](https://github.com/rubi
 Korean and English are both welcome. The author responds as time allows and
 keeps a record of answers and corrections.
 
-## Licence
+## Copyright and license
 
 - **The text** (the generated PDF and HTML): **CC BY-NC-SA 4.0** —
   [LICENSE](LICENSE) in this repository is authoritative. You may share and

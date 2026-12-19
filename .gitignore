@@ -126,6 +126,7 @@ examples-en/build-test/stale/demo
 /docs/ko/
 /docs/en/
 /docs/fonts/
+/docs/assets/kit/
 /docs/.nojekyll
 /docs/index.html
 /docs/style-specimen.html
