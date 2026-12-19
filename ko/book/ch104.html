@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>104 파일 나누기, 빌드, 골든 시험과 실패 재현 검증 — Proven C Book</title><link rel="alternate" hreflang="en" href="../../en/book/ch104.html"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'">
+<script>(function(){try{var L=localStorage,o='pcb-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="메뉴" title="메뉴">☰</button><a class="back" href="index.html" title="뒤로">← <span class="lbl">뒤로</span></a><span class="place"><strong><a href="index.html">Proven C Book</a></strong><span class="cur"> › 104장</span></span><span class="bar-nav"><a class="nb prev" href="ch103.html">‹ <span class="lbl">이전</span></a><a class="nb toc" href="index.html"><span class="lbl">목차</span></a><a class="nb next" href="ch105.html"><span class="lbl">다음</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>이 장의 차례</strong></div><div class="here-body"><a class="lv3" href="#s104-1"><span class="tf-no">104.1</span>한 파일에서 네 파일로 — 계약과 구현 가르기</a><a class="lv3" href="#s104-2"><span class="tf-no">104.2</span>헤더 의존을 놓치지 않는 Makefile 과 자동 시험</a><a class="lv3" href="#s104-3"><span class="tf-no">104.3</span>출력 셋을 함께 굳히는 골든 시험과 고치기 전 실패 확인</a></div></div>
+<main id="content"><div class="wrap">
+<h2>104 파일 나누기, 빌드, 골든 시험과 실패 재현 검증</h2><div></div><div class="dev open prereq"><p class="dev-label">먼저 알아야 할 것</p><div class="open-body"><div>103장 입출력의 경계 · 입출력 경계와 0바이트 규칙</div><div>60장 여러 파일 · 헤더와 번역 단위</div><div>18장 개발환경 구축 · <code>make</code> 와 경고 옵션</div><div>55장 오류와 계약 · <code>[[nodiscard]]</code> 와 계약</div></div></div><div class="dev open deepqa"><p class="dev-label">돌아보기</p><div class="open-body"><p>103장 까지의 <code>sumcsv</code> 는 한 파일 <code>sumcsv_io.c</code> 184줄 안에 들어 있다. 한 사람이 읽고 고치기에 그리 길지도 않은데, 왜 굳이 <code>sumcsv.h</code>·<code>parse.c</code>·<code>sum.c</code>· <code>main.c</code> 네 파일과 <code>Makefile</code> 로 쪼개고 입출력 정답 파일까지 스물네 개나 만드는가?</p><div class="qa-a"><p><p><span class="dev-label">답.</span> 한 줄 입력 계약이 <strong>호출 가능한 부품</strong>이 되는 순간부터 입출력(<code>stdin</code>/<code>stdout</code>)과 계산(<code>parse</code>/<code>sum</code>)은 서로 다른 속도로 바뀐다. 파일이 하나일 때는 <code>sum_line</code> 만 단위 시험하거나 다른 도구가 가져다 쓸 틈이 없고, <code>fprintf</code> 와 파싱 규칙이 뒤섞인다.</p><p>★ 파일을 나누면 <strong>헤더의 변화</strong>를 <code>make</code> 가 놓칠 위험이 새로 생긴다(118장에서 정면으로 다룬다). 그래서 다중 파일 프로젝트는 「파일 나누기 + 헤더 의존 추적 + 입출력 전체를 고정한 골든 시험 + 고치기 전 실패 확인」이 한 묶음으로 따라다닌다.</p></p></div></div></div><div class="dev open why"><p class="dev-label">이 장의 필요성과 맥락</p><div class="open-body">이 장은 103장 에서 완성한 한 줄 합산기를 <strong>작지만 완성된 C 프로젝트</strong>로 세우는 자리다. 60장 의 번역 단위 분리와 18장 의 엄격한 빌드 옵션을 실물에 적용하고, 뒤의 제15부 118장·119장 에서 큰 팀 규모로 넓혀 다룰 <code>-MMD -MP</code> 와 골든 시험·자동 시험을 작은 코드베이스에서 먼저 손에 익힌다.</div></div><div class="dev open organizer"><p class="dev-label">이 장이 끝나면</p><div class="open-body">이 장을 마치면 공개 인터페이스 <code>sumcsv.h</code>, 번역 단위 셋(<code>parse.c</code>·<code>sum.c</code>· <code>main.c</code>), 의존을 추적하는 <code>Makefile</code>, 8건의 입출력/종료 코드 골든 시험, 그리고 고치기 전 판으로 먼저 실패를 확인하는 검증까지 한 번의 <code>run.sh</code> 로 돌려 확인한다.</div></div><div class="dev open questions"><p class="dev-label">이 장에서 답할 질문</p><div class="open-body"><ol class="qlist"><li>테스트가 통과한 <code>run.sh</code> 끝에서 <code>sumcsv-buggy</code> 와 <code>tests/tmp</code> 를 지우는 까닭은 무엇인가?</li><li>1판 프로젝트에서 <code>main.c</code> 를 <code>LINE_CAP = 4096</code> 으로 두었다. 헤더·소스 분리 뒤에 바꾸고 싶다면 어디만 고치면 되는가?</li></ol></div></div><div></div><h3 id="s104-1">104.1 한 파일에서 네 파일로 — 계약과 구현 가르기<a class="plink" href="#s104-1" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>먼저 헤더 <code>sumcsv.h</code> 가 바깥에 약속하는 경계부터 본다.</p><pre><code data-lang="c"><strong><span class="tok-k">#ifndef</span></strong><span class="tok-p"> SUMCSV_H</span>
+<strong><span class="tok-k">#define</span></strong><span class="tok-p"> </span><span class="tok-p">SUMCSV_H</span>
+
+<strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stddef.h</span><span class="tok-s">></span>
+<strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdint.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">typedef</span></strong> <strong><span class="tok-t">enum</span></strong> <span class="tok-x">{</span>
+    SUMCSV_OK <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">,</span>
+    SUMCSV_ERR_EMPTY<span class="tok-x">,</span>
+    SUMCSV_ERR_EMPTY_FIELD<span class="tok-x">,</span>
+    SUMCSV_ERR_BAD_NUMBER<span class="tok-x">,</span>
+    SUMCSV_ERR_RANGE<span class="tok-x">,</span>
+    SUMCSV_ERR_OVERFLOW<span class="tok-x">,</span>
+    SUMCSV_ERR_TRAILING<span class="tok-x">,</span>
+<span class="tok-x">}</span> <strong><span class="tok-t">sumcsv_err_t</span></strong><span class="tok-x">;</span>
+
+<em><span class="tok-c">/*</span></em><em><span class="tok-c"> 한 줄 합산 결과와 오류 위치(바이트 오프셋) </span></em><em><span class="tok-c">*/</span></em>
+<strong><span class="tok-t">struct</span></strong> sumcsv_res <span class="tok-x">{</span>
+    sumcsv_err_t err<span class="tok-x">;</span>
+    <strong><span class="tok-t">int64_t</span></strong>      sum<span class="tok-x">;</span>
+    <strong><span class="tok-t">size_t</span></strong>       pos<span class="tok-x">;</span>
+<span class="tok-x">}</span><span class="tok-x">;</span>
+
+<strong><span class="tok-k">const</span></strong> <strong><span class="tok-t">char</span></strong> <strong><span class="tok-x">*</span></strong><strong>sumcsv_err_str</strong><span class="tok-x">(</span>sumcsv_err_t err<span class="tok-x">)</span><span class="tok-x">;</span>
+
+<span class="tok-x">[</span><span class="tok-x">[</span>nodiscard<span class="tok-x">]</span><span class="tok-x">]</span>
+sumcsv_err_t <strong>sumcsv_parse_i64</strong><span class="tok-x">(</span><strong><span class="tok-k">const</span></strong> <strong><span class="tok-t">char</span></strong> <strong><span class="tok-x">*</span></strong>start<span class="tok-x">,</span> <strong><span class="tok-k">const</span></strong> <strong><span class="tok-t">char</span></strong> <strong><span class="tok-x">*</span></strong><strong><span class="tok-x">*</span></strong>out_rest<span class="tok-x">,</span>
+                              <strong><span class="tok-t">int64_t</span></strong> <strong><span class="tok-x">*</span></strong>out_val<span class="tok-x">)</span><span class="tok-x">;</span>
+
+<span class="tok-x">[</span><span class="tok-x">[</span>nodiscard<span class="tok-x">]</span><span class="tok-x">]</span>
+<strong><span class="tok-t">struct</span></strong> sumcsv_res <strong>sumcsv_sum_line</strong><span class="tok-x">(</span><strong><span class="tok-k">const</span></strong> <strong><span class="tok-t">char</span></strong> <strong><span class="tok-x">*</span></strong>line<span class="tok-x">)</span><span class="tok-x">;</span>
+
+<strong><span class="tok-k">#endif</span></strong></code></pre><p>두 함수 모두 반환값을 무시하면 컴파일러가 경고하도록 <code>[[nodiscard]]</code> 를 달았고, <code>sumcsv_sum_line</code> 은 <code>sumcsv_err_t</code> 열거형, 합계 <code>sum</code>, 막힌 바이트 오프셋 <code>pos</code> 세 가지를 구조체 값으로 묶어 돌려준다. 문자열 포인터가 아니라 열거형 코드라 호출자가 기계적으로 갈래를 탈 수 있고, <code>sumcsv_err_str</code> 로 사람 읽는 문구로 바꾼다.</p><p>네 파일이 각각 맡는 일은 다음과 같다.</p><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>파일</strong></th><th><strong>맡는 일</strong></th><th><strong>바뀌는 이유</strong></th></tr><tr><td><code>sumcsv.h</code></td><td>오류 열거형·결과 구조체·공개 함수 선언</td><td>파서와 <code>main</code> 사이의 공개 계약이 변할 때</td></tr><tr><td><code>parse.c</code></td><td><code>sumcsv_parse_i64</code> — 단일 64비트 정수 필드 해석</td><td>정수 구문·공백·범위 정책이 바뀔 때</td></tr><tr><td><code>sum.c</code></td><td><code>sumcsv_sum_line</code> · <code>sumcsv_err_str</code> — 쉼표·넘침 검사</td><td>구분자·합산 규칙·오류 문구가 바뀔 때</td></tr><tr><td><code>main.c</code></td><td><code>read_single_line</code> · <code>stdout</code>/<code>stderr</code> · 종료 코드</td><td>입출력·명령줄 인자 계약이 바뀔 때</td></tr></table></div><span id="doc-float-536"></span><p class="float-caption">표 104.1 — <code>05-project</code> 의 파일 구성과 역할</p></figure><h3 id="s104-2">104.2 헤더 의존을 놓치지 않는 <code>Makefile</code> 과 자동 시험<a class="plink" href="#s104-2" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>파일이 여럿이 되면 <code>Makefile</code> 은 컴파일 옵션만이 아니라 <code>.h</code> 의존까지 기록해야 한다. <code>05-project/Makefile</code> 은 핵심 열아홉 줄이다.</p><pre><code data-lang="make">CC     <strong><span class="tok-x">?=</span></strong> <span class="tok-s">gcc</span>
+CFLAGS  <strong><span class="tok-x">=</span></strong> <span class="tok-s">-std=c23 -Wall -Wextra -Werror -MMD -MP</span>
+OBJS    <strong><span class="tok-x">=</span></strong> <span class="tok-s">main.o parse.o sum.o</span>
+DEPS    <strong><span class="tok-x">=</span></strong> <strong><span class="tok-k">$(</span></strong>OBJS<span class="tok-x">:</span>.o<span class="tok-x">=</span>.d<strong><span class="tok-k">)</span></strong>
+
+<strong>all</strong><strong><span class="tok-x">:</span></strong> <span class="tok-s">sumcsv</span>
+
+<strong>sumcsv</strong><strong><span class="tok-x">:</span></strong> <strong><span class="tok-k">$(</span></strong>OBJS<strong><span class="tok-k">)</span></strong>
+  <strong><span class="tok-k">$(</span></strong>CC<strong><span class="tok-k">)</span></strong> <strong><span class="tok-k">$(</span></strong>CFLAGS<strong><span class="tok-k">)</span></strong> <strong>-o</strong><strong> </strong><strong>$@</strong><strong> </strong><strong><span class="tok-k">$(</span></strong><strong>OBJS</strong><strong><span class="tok-k">)</span></strong>
+
+<strong>%</strong><strong>.o</strong><strong><span class="tok-x">:</span></strong> %<span class="tok-s">.c</span>
+  <strong><span class="tok-k">$(</span></strong>CC<strong><span class="tok-k">)</span></strong> <strong><span class="tok-k">$(</span></strong>CFLAGS<strong><span class="tok-k">)</span></strong> <strong>-c</strong><strong><span class="tok-x"> -</span></strong><strong>o</strong><strong> </strong><strong>$@</strong><strong> </strong><strong>$&lt;</strong>
+
+<strong>test</strong><strong><span class="tok-x">:</span></strong> <span class="tok-s">all</span>
+  <strong>sh</strong><strong> ./run.sh</strong>
+
+<strong>clean</strong><strong><span class="tok-x">:</span></strong>
+  <strong>rm</strong><strong><span class="tok-x"> -</span></strong><strong>f</strong><strong> sumcsv sumcsv-buggy </strong><strong><span class="tok-k">$(</span></strong><strong>OBJS</strong><strong><span class="tok-k">)</span></strong><strong> </strong><strong><span class="tok-k">$(</span></strong><strong>DEPS</strong><strong><span class="tok-k">)</span></strong>
+
+<strong><span class="tok-k">-include</span></strong> <strong><span class="tok-k">$(</span></strong>DEPS<strong><span class="tok-k">)</span></strong></code></pre><p><code>-MMD -MP</code> 는 컴파일러가 <code>.c</code> 를 읽으면서 열어 본 헤더 목록을 <code>.o</code> 와 나란히 <code>.d</code> 파일에 적어 내게 한다. <code>-include $(DEPS)</code> 가 그 규칙을 읽으므로 <code>sumcsv.h</code> 의 열거형 순서나 구조체 멤버가 바뀌면 그것을 포함한 <code>main.o</code>·<code>parse.o</code>·<code>sum.o</code> 가 모두 빠짐없이 다시 지어진다(118장에서 이 규칙이 빠졌을 때 실제로 터지는 버퍼 넘침 사고를 본다).</p><p>이제 이 프로젝트를 빌드하고 8개 골든 시험과 실패 확인 검사를 한꺼번에 돌린다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/sumcsv/05-project/run.sh</code></p><div class="demo-body"><pre><code data-lang="c">#<strong><span class="tok-x">!</span></strong><strong><span class="tok-x">/</span></strong>bin<strong><span class="tok-x">/</span></strong>sh
+# <span class="tok-x">0</span><span class="tok-n">5</span><strong><span class="tok-x">-</span></strong>project<strong><span class="tok-x">:</span></strong> 여러 파일 빌드 <strong><span class="tok-x">+</span></strong> 골든 시험 <span class="tok-n">8건</span><span class="tok-x">(</span>stdout<strong><span class="tok-x">/</span></strong>stderr<strong><span class="tok-x">/</span></strong>종료코드<span class="tok-x">)</span> <strong><span class="tok-x">+</span></strong> 고치기 전 회귀 시험 실패 확인<span class="tok-x">.</span>
+set <strong><span class="tok-x">-</span></strong>eu
+cd <span class="tok-s">"</span><span class="tok-s">$(dirname </span><span class="tok-s">"</span>$<span class="tok-n">0</span><span class="tok-s">"</span><span class="tok-s">)</span><span class="tok-s">"</span>
+CC<strong><span class="tok-x">=</span></strong>$<span class="tok-x">{</span>CC<strong><span class="tok-x">:</span></strong><strong><span class="tok-x">-</span></strong>gcc<span class="tok-x">}</span>
+make <strong><span class="tok-x">-</span></strong>s CC<strong><span class="tok-x">=</span></strong><span class="tok-s">"</span><span class="tok-s">$CC</span><span class="tok-s">"</span> clean all
+mkdir <strong><span class="tok-x">-</span></strong>p tests<strong><span class="tok-x">/</span></strong>tmp
+
+fail<strong><span class="tok-x">=</span></strong><span class="tok-n">0</span>
+<strong><span class="tok-k">for</span></strong> input in tests<strong><span class="tok-x">/</span></strong>in<em><span class="tok-c">/*</span></em><em><span class="tok-c">.txt; do</span></em>
+<em><span class="tok-c">    name=$(basename "$input" .txt)</span></em>
+<em><span class="tok-c">    rc=0</span></em>
+<em><span class="tok-c">    ./sumcsv &lt; "$input" > "tests/tmp/$name.out" 2> "tests/tmp/$name.err" || rc=$?</span></em>
+<em><span class="tok-c">    printf '%s\n' "$rc" > "tests/tmp/$name.rc"</span></em>
+<em><span class="tok-c">    if cmp -s "tests/expected/$name.out" "tests/tmp/$name.out" &amp;&amp;</span></em>
+<em><span class="tok-c">       cmp -s "tests/expected/$name.err" "tests/tmp/$name.err" &amp;&amp;</span></em>
+<em><span class="tok-c">       cmp -s "tests/expected/$name.rc"  "tests/tmp/$name.rc"; then</span></em>
+<em><span class="tok-c">        printf '  PASS golden %s\n' "$name"</span></em>
+<em><span class="tok-c">    else</span></em>
+<em><span class="tok-c">        printf '  FAIL golden %s\n' "$name"</span></em>
+<em><span class="tok-c">        fail=1</span></em>
+<em><span class="tok-c">    fi</span></em>
+<em><span class="tok-c">done</span></em>
+
+<em><span class="tok-c">$CC -std=c23 -Wall -Wextra -Werror -o sumcsv-buggy main.c parse.c sum_buggy.c</span></em>
+<em><span class="tok-c">brc=0</span></em>
+<em><span class="tok-c">./sumcsv-buggy &lt; tests/in/06_trailing_comma.txt > tests/tmp/bug.out 2> tests/tmp/bug.err || brc=$?</span></em>
+<em><span class="tok-c">printf '%s\n' "$brc" > tests/tmp/bug.rc</span></em>
+<em><span class="tok-c">if cmp -s tests/expected/06_trailing_comma.out tests/tmp/bug.out &amp;&amp;</span></em>
+<em><span class="tok-c">   cmp -s tests/expected/06_trailing_comma.err tests/tmp/bug.err &amp;&amp;</span></em>
+<em><span class="tok-c">   cmp -s tests/expected/06_trailing_comma.rc  tests/tmp/bug.rc; then</span></em>
+<em><span class="tok-c">    printf '  FAIL regression-before: buggy binary unexpectedly passed\n'</span></em>
+<em><span class="tok-c">    fail=1</span></em>
+<em><span class="tok-c">else</span></em>
+<em><span class="tok-c">    printf '  PASS regression-before: buggy caught by 06_trailing_comma (rc=%d, out=%s)\n' \</span></em>
+<em><span class="tok-c">        "$brc" "$(tr -d '\n\r' &lt; tests/tmp/bug.out)"</span></em>
+<em><span class="tok-c">fi</span></em>
+
+<em><span class="tok-c">if cmp -s tests/expected/06_trailing_comma.rc tests/tmp/06_trailing_comma.rc; then</span></em>
+<em><span class="tok-c">    printf '  PASS regression-after: fixed passes 06_trailing_comma (rc=%s)\n' \</span></em>
+<em><span class="tok-c">        "$(tr -d '\n\r' &lt; tests/tmp/06_trailing_comma.rc)"</span></em>
+<em><span class="tok-c">fi</span></em>
+
+<em><span class="tok-c">make -s CC="$CC" clean</span></em>
+<em><span class="tok-c">rm -rf sumcsv-buggy tests/tmp</span></em>
+<em><span class="tok-c">exit "$fail"</span></em>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>  PASS golden 01_basic
+  PASS golden 02_spaces_crlf
+  PASS golden 03_negatives
+  PASS golden 04_empty
+  PASS golden 05_empty_field
+  PASS golden 06_trailing_comma
+  PASS golden 07_bad_token
+  PASS golden 08_overflow
+  PASS regression-before: buggy caught by 06_trailing_comma (rc=0, out=30)
+  PASS regression-after: fixed passes 06_trailing_comma (rc=1)
+</code></pre></div></div><h3 id="s104-3">104.3 출력 셋을 함께 굳히는 골든 시험과 고치기 전 실패 확인<a class="plink" href="#s104-3" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p><code>run.sh</code> 가 확인하는 시험은 두 층이다.</p><p>첫째는 <strong>골든 시험 여덟 건</strong>(<code>01_basic</code>   <code>08_overflow</code>)이다. <code>tests/in/*.txt</code> 입력 하나마다 기대하는 표준 출력(<code>.out</code>), 표준 오류(<code>.err</code>), 종료 코드(<code>.rc</code>) 파일 셋을 모두 <code>cmp -s</code> 로 맞대어 본다. 정상 입력(<code>01_basic</code>, <code>02_spaces_crlf</code>, <code>03_negatives</code>)은 <code>.err</code> 가 0바이트이고 <code>.rc</code> 가 <code>0</code> 이어야 통과하며, 실패 입력 다섯 건(<code>04_empty</code>   <code>08_overflow</code>)은 <code>.out</code> 이 정확히 0바이트이고 <code>.err</code> 문구와 <code>.rc=1</code> 이 일치해야 통과한다. stdout 만 비교했더라면 오류 상태에서 부분 출력이나 잘못된 종료 코드를 흘리는 결함을 놓친다.</p><p>둘째는 <strong>고치기 전 실패 확인</strong>(<code>regression-before</code> → <code>regression-after</code>)이다. <code>sum_buggy.c</code> 는 후행 쉼표(<code>at_eol(skip_ws(p))</code>) 검사를 일부러 뺀 옛 판이다. <code>run.sh</code> 는 먼저 <code>sumcsv-buggy</code> 를 빌드해 <code>06_trailing_comma.txt</code> 에 대고 돌려 실제로 실패함(<code>rc=0, out=30</code>)을 확인한 뒤, 고친 바이너리 <code>./sumcsv</code> 가 같은 입력을 <code>rc=1</code> 로 막는 것을 확인한다. 고쳤던 결함이 나중에 다시 살아나는 현상을 <span id="idx-entry-311"></span><strong>회귀</strong>(regression — 고쳤던 결함이 되돌아오는 것)라 부르며, 119장 에서 이 회귀 시험 순서를 팀 전체의 시험 규율로 정식으로 다룬다.</p><div class="dev misconception"><p class="dev-label">흔한 오해. <strong>“골든 시험은 표준 출력(<code>.out</code>)만 비교하면 된다”</strong></p><div class="dev-body">명령줄 도구에서 계약은 <code>stdout</code>·<code>stderr</code>·종료 상태 세 줄의 짝이다. <code>06_trailing_comma</code> 에서 <code>sumcsv-buggy</code> 는 <code>stderr</code> 에 아무것도 안 적고 <code>stdout</code> 에 <code>30</code> 을 내며 <code>0</code> 으로 끝난다. 반대로 어떤 버그는 <code>stderr</code> 에 메시지를 내고 <code>stdout</code> 에도 쓰레기 숫자를 흘리거나, 메시지는 맞는데 종료 <code>0</code> 을 돌려주기도 한다. 세 파일(<code>.out</code>·<code>.err</code>·<code>.rc</code>)을 함께 비교해야 스트림 분리 계약까지 지켜진다.</div></div><div class="qa-box"><div class="dev qa-q"><p><span class="dev-label">문.</span> 테스트가 통과한 <code>run.sh</code> 끝에서 <code>sumcsv-buggy</code> 와 <code>tests/tmp</code> 를 지우는 까닭은 무엇인가?</p></div><div class="dev qa-a"><p><span class="dev-label">답.</span> 시험이 남긴 임시 산출물이 다음 시험이나 다른 도구의 작업 폴더를 오염시키지 않게 하기 위해서다. 시험 입력(<code>tests/in</code>)과 기대 결과(<code>tests/expected</code>)는 고정된 준비물로 남고, 실행 중에 만든 임시 파일은 깔끔히 치운다.</p></div></div><div class="qa-box"><div class="dev qa-q"><p><span class="dev-label">문.</span> 1판 프로젝트에서 <code>main.c</code> 를 <code>LINE_CAP = 4096</code> 으로 두었다. 헤더·소스 분리 뒤에 바꾸고 싶다면 어디만 고치면 되는가?</p></div><div class="dev qa-a"><p><span class="dev-label">답.</span> 줄을 읽는 정책은 <code>main.c</code> 에만 들어 있고, <code>sumcsv.h</code> 와 <code>parse.c</code>·<code>sum.c</code> 는 널로 끝나는 한 줄 문자열 <code>const char *</code> 만 받는다. 그래서 입출력 버퍼 방식을 고정 배열에서 동적 버퍼로 바꾸더라도 파서와 합산 모듈은 건드리지 않거나 별개로 시험할 수 있다.</p></div></div><div class="dev recap"><p class="dev-label">복습 정리</p><div class="dev-body"><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>기억할 것</strong></th><th><strong>요지</strong></th></tr><tr><td>계약과 구현 분리</td><td><code>sumcsv.h</code> 에 열거형·<code>struct sumcsv_res</code>·<code>[[nodiscard]]</code> 를 고정한다</td></tr><tr><td>헤더 의존 추적</td><td><code>CFLAGS</code> 에 <code>-MMD -MP</code> 와 <code>-include $(DEPS)</code> 를 넣어 헤더 변경을 놓치지 않는다</td></tr><tr><td>세 줄 골든 시험</td><td>명령줄 필터는 <code>.out</code>·<code>.err</code>·<code>.rc</code> 셋을 함께 비교한다</td></tr><tr><td>고치기 전 먼저 실패</td><td><code>sum_buggy.c</code> 로 시험이 결함을 정말 무는지 확인한 뒤 고친 판을 본다</td></tr></table></div><span id="doc-float-537"></span><p class="float-caption">표 104.2 — 파일 나누기·빌드·시험 — 기억할 것</p></figure></div></div><p><code>sumcsv</code> 1판이 멀티파일 구조와 자동 시험까지 갖추어 끝났다. 이제 1판을 닫는 마지막 물음이 남는다 — 여러 줄, 열 번호 선택, 따옴표 감싼 필드, 임의 길이 줄이라는 새 요구가 들어올 때 순수 C 코드에는 어떤 부담이 쌓이는가. 다음 장이자 이 부의 마지막 장(105장)에서 직접 2판을 짜며 그 비용을 잰다.</p><div>이 장의 연습문제: <a href="ex13.html#ex-13-23">13-19</a> · <a href="ex13.html#ex-13-31">13-20</a> · <a href="ex13.html#ex-13-7">13-21</a> · <a href="ex13.html#ex-13-22">13-22</a> · <a href="ex13.html#ex-13-6">13-23</a></div>
+<div class="nav"><a href="ch103.html">← 이전</a><span class="sp"></span><a href="index.html">목차로</a><span class="sp"></span><a href="ch105.html">다음 →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "ko", "other": "../../en/book/ch104.html", "ver": "v0.113.6", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-ko.pdf", "repo": "https://github.com/rubidus-api/proven_c_book", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "이 책의 GitHub 저장소", "t_home": "rubidus-api.github.io --- 공개된 모든 프로젝트", "t_repos": "github.com/rubidus-api --- 모든 저장소", "links": [], "colors": true, "search_none": "찾은 것이 없다"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>

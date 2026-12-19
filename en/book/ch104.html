@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>104 Splitting files, the build, golden and regression tests — Proven C Book</title><link rel="alternate" hreflang="ko" href="../../ko/book/ch104.html"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'">
+<script>(function(){try{var L=localStorage,o='pcb-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="Menu" title="Menu">☰</button><a class="back" href="index.html" title="Back">← <span class="lbl">Back</span></a><span class="place"><strong><a href="index.html">Proven C Book</a></strong><span class="cur"> › ch. 104</span></span><span class="bar-nav"><a class="nb prev" href="ch103.html">‹ <span class="lbl">Prev</span></a><a class="nb toc" href="index.html"><span class="lbl">TOC</span></a><a class="nb next" href="ch105.html"><span class="lbl">Next</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>Contents of this chapter</strong></div><div class="here-body"><a class="lv3" href="#s104-1"><span class="tf-no">104.1</span>From one file to four — separating contract and implementation</a><a class="lv3" href="#s104-2"><span class="tf-no">104.2</span>A Makefile that tracks headers, plus automated tests</a><a class="lv3" href="#s104-3"><span class="tf-no">104.3</span>Three-stream golden tests and failing before fixing</a></div></div>
+<main id="content"><div class="wrap">
+<h2>104 Splitting files, the build, golden and regression tests</h2><div></div><div class="dev open prereq"><p class="dev-label">What to know first</p><div class="open-body"><div>chapter 103, I/O boundaries · stream checks and zero-byte rule</div><div>chapter 60, Several files · headers and translation units</div><div>chapter 18, Setting up a development environment · <code>make</code> and warning flags</div><div>chapter 55, Errors and contracts · <code>[[nodiscard]]</code> and contracts</div></div></div><div class="dev open deepqa"><p class="dev-label">Looking back</p><div class="open-body"><p>Up through chapter 103, <code>sumcsv</code> fits inside one 184-line file, <code>sumcsv_io.c</code>. For a single programmer that is not even very long — so why split it into <code>sumcsv.h</code>, <code>parse.c</code>, <code>sum.c</code> and <code>main.c</code>, write a <code>Makefile</code>, and keep twenty-four expected-output files?</p><div class="qa-a"><p><p><span class="dev-label">A.</span> The moment the line-summing logic becomes a <strong>callable component</strong>, stream I/O (<code>stdin</code>/ <code>stdout</code>) and parsing/summing begin changing at different speeds. Inside one file, <code>sum_line</code> cannot be tested in isolation or reused by another entry point without pulling in <code>fprintf</code> and process exits.</p><p>★ Yet splitting files creates a new hazard: <code>make</code> can quietly skip rebuilding files when a header changes (a failure demonstrated head-on in chapter 118). So a multi-file C project travels as a bundle: split interfaces, track header dependencies, lock all three output streams with golden fixtures, and confirm regression tests catch the unfixed defect first.</p></p></div></div></div><div class="dev open why"><p class="dev-label">The need for this chapter, and its context</p><div class="open-body">This chapter turns the single-line summer finished in chapter 103 into a <strong>small but complete C project</strong>. We apply translation-unit separation from chapter 60 and strict warning flags from chapter 18 to our own code, practising on one manageable codebase the <code>-MMD -MP</code> rules, golden suites and red-before-green regression checks that Part XV (chapter 118 and chapter 119) later scales up to team repositories.</div></div><div class="dev open organizer"><p class="dev-label">By the end of this chapter</p><div class="open-body">By the end of this chapter you inspect and run <code>05-project</code>: public header <code>sumcsv.h</code>, three C sources (<code>parse.c</code>, <code>sum.c</code>, <code>main.c</code>), a dependency-tracking <code>Makefile</code>, eight three-stream golden tests, and a regression verification proving <code>sum_buggy.c</code> is caught before testing the fix.</div></div><div class="dev open questions"><p class="dev-label">The questions this chapter answers</p><div class="open-body"><ol class="qlist"><li>Why does <code>run.sh</code> clean up <code>sumcsv-buggy</code> and <code>tests/tmp</code> at the end?</li><li>If <code>LINE_CAP = 4096</code> in <code>main.c</code> later needs to grow dynamically, which files change?</li></ol></div></div><div></div><h3 id="s104-1">104.1 From one file to four — separating contract and implementation<a class="plink" href="#s104-1" aria-label="Link to this section" title="Link to this section">#</a></h3><div></div><p>Begin with <code>sumcsv.h</code>, the boundary visible across translation units.</p><pre><code data-lang="c"><strong><span class="tok-k">#ifndef</span></strong><span class="tok-p"> SUMCSV_H</span>
+<strong><span class="tok-k">#define</span></strong><span class="tok-p"> </span><span class="tok-p">SUMCSV_H</span>
+
+<strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stddef.h</span><span class="tok-s">></span>
+<strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdint.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">typedef</span></strong> <strong><span class="tok-t">enum</span></strong> <span class="tok-x">{</span>
+    SUMCSV_OK <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">,</span>
+    SUMCSV_ERR_EMPTY<span class="tok-x">,</span>
+    SUMCSV_ERR_EMPTY_FIELD<span class="tok-x">,</span>
+    SUMCSV_ERR_BAD_NUMBER<span class="tok-x">,</span>
+    SUMCSV_ERR_RANGE<span class="tok-x">,</span>
+    SUMCSV_ERR_OVERFLOW<span class="tok-x">,</span>
+    SUMCSV_ERR_TRAILING<span class="tok-x">,</span>
+<span class="tok-x">}</span> <strong><span class="tok-t">sumcsv_err_t</span></strong><span class="tok-x">;</span>
+
+<em><span class="tok-c">/*</span></em><em><span class="tok-c"> Line-sum result and failing byte offset </span></em><em><span class="tok-c">*/</span></em>
+<strong><span class="tok-t">struct</span></strong> sumcsv_res <span class="tok-x">{</span>
+    sumcsv_err_t err<span class="tok-x">;</span>
+    <strong><span class="tok-t">int64_t</span></strong>      sum<span class="tok-x">;</span>
+    <strong><span class="tok-t">size_t</span></strong>       pos<span class="tok-x">;</span>
+<span class="tok-x">}</span><span class="tok-x">;</span>
+
+<strong><span class="tok-k">const</span></strong> <strong><span class="tok-t">char</span></strong> <strong><span class="tok-x">*</span></strong><strong>sumcsv_err_str</strong><span class="tok-x">(</span>sumcsv_err_t err<span class="tok-x">)</span><span class="tok-x">;</span>
+
+<span class="tok-x">[</span><span class="tok-x">[</span>nodiscard<span class="tok-x">]</span><span class="tok-x">]</span>
+sumcsv_err_t <strong>sumcsv_parse_i64</strong><span class="tok-x">(</span><strong><span class="tok-k">const</span></strong> <strong><span class="tok-t">char</span></strong> <strong><span class="tok-x">*</span></strong>start<span class="tok-x">,</span> <strong><span class="tok-k">const</span></strong> <strong><span class="tok-t">char</span></strong> <strong><span class="tok-x">*</span></strong><strong><span class="tok-x">*</span></strong>out_rest<span class="tok-x">,</span>
+                              <strong><span class="tok-t">int64_t</span></strong> <strong><span class="tok-x">*</span></strong>out_val<span class="tok-x">)</span><span class="tok-x">;</span>
+
+<span class="tok-x">[</span><span class="tok-x">[</span>nodiscard<span class="tok-x">]</span><span class="tok-x">]</span>
+<strong><span class="tok-t">struct</span></strong> sumcsv_res <strong>sumcsv_sum_line</strong><span class="tok-x">(</span><strong><span class="tok-k">const</span></strong> <strong><span class="tok-t">char</span></strong> <strong><span class="tok-x">*</span></strong>line<span class="tok-x">)</span><span class="tok-x">;</span>
+
+<strong><span class="tok-k">#endif</span></strong></code></pre><p>Both core functions carry <code>[[nodiscard]]</code> so ignoring their return values draws a compiler diagnostic, and <code>sumcsv_sum_line</code> returns an error enum, the <code>int64_t</code> total, and the failing byte offset <code>pos</code> in one struct value. Callers dispatch cleanly on <code>sumcsv_err_t</code> codes and call <code>sumcsv_err_str</code> only when formatting text for a user.</p><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>File</strong></th><th><strong>Responsibility</strong></th><th><strong>Reason it changes</strong></th></tr><tr><td><code>sumcsv.h</code></td><td>Error enum, <code>struct sumcsv_res</code>, public declarations</td><td>Public contract between caller and parser changes</td></tr><tr><td><code>parse.c</code></td><td><code>sumcsv_parse_i64</code> — single signed 64-bit field parser</td><td>Integer syntax, whitespace or range rules change</td></tr><tr><td><code>sum.c</code></td><td><code>sumcsv_sum_line</code> and <code>sumcsv_err_str</code> — comma and <code>ckd_add</code> checks</td><td>Delimiter rules, sum checks or diagnostics change</td></tr><tr><td><code>main.c</code></td><td><code>read_single_line</code>, <code>stdout</code>/<code>stderr</code>, process exit codes</td><td>Stream reading, CLI options or I/O policy changes</td></tr></table></div><span id="doc-float-536"></span><p class="float-caption">Table 104.1 — File layout and responsibilities in <code>05-project</code></p></figure><h3 id="s104-2">104.2 A <code>Makefile</code> that tracks headers, plus automated tests<a class="plink" href="#s104-2" aria-label="Link to this section" title="Link to this section">#</a></h3><div></div><p>Once sources split across <code>.c</code> and <code>.h</code> files, a <code>Makefile</code> must track header dependencies automatically. Nineteen lines in <code>05-project/Makefile</code> settle the build.</p><pre><code data-lang="make">CC     <strong><span class="tok-x">?=</span></strong> <span class="tok-s">gcc</span>
+CFLAGS  <strong><span class="tok-x">=</span></strong> <span class="tok-s">-std=c23 -Wall -Wextra -Werror -MMD -MP</span>
+OBJS    <strong><span class="tok-x">=</span></strong> <span class="tok-s">main.o parse.o sum.o</span>
+DEPS    <strong><span class="tok-x">=</span></strong> <strong><span class="tok-k">$(</span></strong>OBJS<span class="tok-x">:</span>.o<span class="tok-x">=</span>.d<strong><span class="tok-k">)</span></strong>
+
+<strong>all</strong><strong><span class="tok-x">:</span></strong> <span class="tok-s">sumcsv</span>
+
+<strong>sumcsv</strong><strong><span class="tok-x">:</span></strong> <strong><span class="tok-k">$(</span></strong>OBJS<strong><span class="tok-k">)</span></strong>
+  <strong><span class="tok-k">$(</span></strong>CC<strong><span class="tok-k">)</span></strong> <strong><span class="tok-k">$(</span></strong>CFLAGS<strong><span class="tok-k">)</span></strong> <strong>-o</strong><strong> </strong><strong>$@</strong><strong> </strong><strong><span class="tok-k">$(</span></strong><strong>OBJS</strong><strong><span class="tok-k">)</span></strong>
+
+<strong>%</strong><strong>.o</strong><strong><span class="tok-x">:</span></strong> %<span class="tok-s">.c</span>
+  <strong><span class="tok-k">$(</span></strong>CC<strong><span class="tok-k">)</span></strong> <strong><span class="tok-k">$(</span></strong>CFLAGS<strong><span class="tok-k">)</span></strong> <strong>-c</strong><strong><span class="tok-x"> -</span></strong><strong>o</strong><strong> </strong><strong>$@</strong><strong> </strong><strong>$&lt;</strong>
+
+<strong>test</strong><strong><span class="tok-x">:</span></strong> <span class="tok-s">all</span>
+  <strong>sh</strong><strong> ./run.sh</strong>
+
+<strong>clean</strong><strong><span class="tok-x">:</span></strong>
+  <strong>rm</strong><strong><span class="tok-x"> -</span></strong><strong>f</strong><strong> sumcsv sumcsv-buggy </strong><strong><span class="tok-k">$(</span></strong><strong>OBJS</strong><strong><span class="tok-k">)</span></strong><strong> </strong><strong><span class="tok-k">$(</span></strong><strong>DEPS</strong><strong><span class="tok-k">)</span></strong>
+
+<strong><span class="tok-k">-include</span></strong> <strong><span class="tok-k">$(</span></strong>DEPS<strong><span class="tok-k">)</span></strong></code></pre><p><code>-MMD -MP</code> asks the compiler to emit <code>.d</code> dependency files naming every header each <code>.c</code> translation unit included, and <code>-include $(DEPS)</code> loads them back into <code>make</code>. Edit <code>sumcsv.h</code> and all three <code>.o</code> targets rebuild cleanly (chapter 118 demonstrates the stack buffer overflow that happens when this tracking is left out).</p><p>Now build the project and run all eight golden fixtures plus the regression check.</p><div class="demo demo-src"><p class="demo-head"><code>examples-en/sumcsv/05-project/run.sh</code></p><div class="demo-body"><pre><code data-lang="c">#<strong><span class="tok-x">!</span></strong><strong><span class="tok-x">/</span></strong>bin<strong><span class="tok-x">/</span></strong>sh
+# <span class="tok-x">0</span><span class="tok-n">5</span><strong><span class="tok-x">-</span></strong>project<strong><span class="tok-x">:</span></strong> multi<strong><span class="tok-x">-</span></strong>file build <strong><span class="tok-x">+</span></strong> <span class="tok-n">8</span> golden <strong>tests</strong><strong> </strong><strong><span class="tok-x">(</span></strong><strong>stdout</strong><strong><span class="tok-x">/</span></strong><strong>stderr</strong><strong><span class="tok-x">/</span></strong><strong>rc</strong><strong><span class="tok-x">)</span></strong> <strong><span class="tok-x">+</span></strong> pre<strong><span class="tok-x">-</span></strong>fix regression failure verification<span class="tok-x">.</span>
+set <strong><span class="tok-x">-</span></strong>eu
+cd <span class="tok-s">"</span><span class="tok-s">$(dirname </span><span class="tok-s">"</span>$<span class="tok-n">0</span><span class="tok-s">"</span><span class="tok-s">)</span><span class="tok-s">"</span>
+CC<strong><span class="tok-x">=</span></strong>$<span class="tok-x">{</span>CC<strong><span class="tok-x">:</span></strong><strong><span class="tok-x">-</span></strong>gcc<span class="tok-x">}</span>
+make <strong><span class="tok-x">-</span></strong>s CC<strong><span class="tok-x">=</span></strong><span class="tok-s">"</span><span class="tok-s">$CC</span><span class="tok-s">"</span> clean all
+mkdir <strong><span class="tok-x">-</span></strong>p tests<strong><span class="tok-x">/</span></strong>tmp
+
+fail<strong><span class="tok-x">=</span></strong><span class="tok-n">0</span>
+<strong><span class="tok-k">for</span></strong> input in tests<strong><span class="tok-x">/</span></strong>in<em><span class="tok-c">/*</span></em><em><span class="tok-c">.txt; do</span></em>
+<em><span class="tok-c">    name=$(basename "$input" .txt)</span></em>
+<em><span class="tok-c">    rc=0</span></em>
+<em><span class="tok-c">    ./sumcsv &lt; "$input" > "tests/tmp/$name.out" 2> "tests/tmp/$name.err" || rc=$?</span></em>
+<em><span class="tok-c">    printf '%s\n' "$rc" > "tests/tmp/$name.rc"</span></em>
+<em><span class="tok-c">    if cmp -s "tests/expected/$name.out" "tests/tmp/$name.out" &amp;&amp;</span></em>
+<em><span class="tok-c">       cmp -s "tests/expected/$name.err" "tests/tmp/$name.err" &amp;&amp;</span></em>
+<em><span class="tok-c">       cmp -s "tests/expected/$name.rc"  "tests/tmp/$name.rc"; then</span></em>
+<em><span class="tok-c">        printf '  PASS golden %s\n' "$name"</span></em>
+<em><span class="tok-c">    else</span></em>
+<em><span class="tok-c">        printf '  FAIL golden %s\n' "$name"</span></em>
+<em><span class="tok-c">        fail=1</span></em>
+<em><span class="tok-c">    fi</span></em>
+<em><span class="tok-c">done</span></em>
+
+<em><span class="tok-c">$CC -std=c23 -Wall -Wextra -Werror -o sumcsv-buggy main.c parse.c sum_buggy.c</span></em>
+<em><span class="tok-c">brc=0</span></em>
+<em><span class="tok-c">./sumcsv-buggy &lt; tests/in/06_trailing_comma.txt > tests/tmp/bug.out 2> tests/tmp/bug.err || brc=$?</span></em>
+<em><span class="tok-c">printf '%s\n' "$brc" > tests/tmp/bug.rc</span></em>
+<em><span class="tok-c">if cmp -s tests/expected/06_trailing_comma.out tests/tmp/bug.out &amp;&amp;</span></em>
+<em><span class="tok-c">   cmp -s tests/expected/06_trailing_comma.err tests/tmp/bug.err &amp;&amp;</span></em>
+<em><span class="tok-c">   cmp -s tests/expected/06_trailing_comma.rc  tests/tmp/bug.rc; then</span></em>
+<em><span class="tok-c">    printf '  FAIL regression-before: buggy binary unexpectedly passed\n'</span></em>
+<em><span class="tok-c">    fail=1</span></em>
+<em><span class="tok-c">else</span></em>
+<em><span class="tok-c">    printf '  PASS regression-before: buggy caught by 06_trailing_comma (rc=%d, out=%s)\n' \</span></em>
+<em><span class="tok-c">        "$brc" "$(tr -d '\n\r' &lt; tests/tmp/bug.out)"</span></em>
+<em><span class="tok-c">fi</span></em>
+
+<em><span class="tok-c">if cmp -s tests/expected/06_trailing_comma.rc tests/tmp/06_trailing_comma.rc; then</span></em>
+<em><span class="tok-c">    printf '  PASS regression-after: fixed passes 06_trailing_comma (rc=%s)\n' \</span></em>
+<em><span class="tok-c">        "$(tr -d '\n\r' &lt; tests/tmp/06_trailing_comma.rc)"</span></em>
+<em><span class="tok-c">fi</span></em>
+
+<em><span class="tok-c">make -s CC="$CC" clean</span></em>
+<em><span class="tok-c">rm -rf sumcsv-buggy tests/tmp</span></em>
+<em><span class="tok-c">exit "$fail"</span></em>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">Output</p><div class="demo-body"><pre><code>  PASS golden 01_basic
+  PASS golden 02_spaces_crlf
+  PASS golden 03_negatives
+  PASS golden 04_empty
+  PASS golden 05_empty_field
+  PASS golden 06_trailing_comma
+  PASS golden 07_bad_token
+  PASS golden 08_overflow
+  PASS regression-before: buggy caught by 06_trailing_comma (rc=0, out=30)
+  PASS regression-after: fixed passes 06_trailing_comma (rc=1)
+</code></pre></div></div><h3 id="s104-3">104.3 Three-stream golden tests and failing before fixing<a class="plink" href="#s104-3" aria-label="Link to this section" title="Link to this section">#</a></h3><div></div><p><code>run.sh</code> runs two layers of checks.</p><p>First come <strong>eight golden fixtures</strong> (<code>01_basic</code> through <code>08_overflow</code>). For every file in <code>tests/in/*.txt</code>, the runner compares all three outputs — <code>stdout</code> (<code>.out</code>), <code>stderr</code> (<code>.err</code>) and exit status (<code>.rc</code>) — byte for byte with <code>cmp -s</code>. Valid cases (<code>01_basic</code>, <code>02_spaces_crlf</code>, <code>03_negatives</code>) must yield an empty <code>.err</code> and exit <code>0</code>; failing cases (<code>04_empty</code> through <code>08_overflow</code>) must leave <code>.out</code> at zero bytes, print the exact expected message on <code>stderr</code>, and exit <code>1</code>. Checking <code>stdout</code> alone would let silent zero exits or stale output slip past.</p><p>Second is the <strong>red-before-green regression check</strong> (<code>regression-before</code> then <code>regression-after</code>). <code>sum_buggy.c</code> omits the <code>at_eol(skip_ws(p))</code> check after a comma. <code>run.sh</code> compiles <code>sumcsv-buggy</code> first and runs <code>06_trailing_comma.txt</code> against it to prove the test catches the bug (<code>rc=0, out=30</code>), before confirming that fixed <code>./sumcsv</code> rejects it with <code>rc=1</code>. chapter 119 expands this rule into a repository-wide habit.</p><div class="dev misconception"><p class="dev-label">A common misconception. <strong>“Comparing <code>.out</code> on <code>stdout</code> is enough for golden tests”</strong></p><div class="dev-body">For a command-line filter, the contract is a triple: <code>stdout</code>, <code>stderr</code> and exit code. On <code>06_trailing_comma</code>, <code>sumcsv-buggy</code> prints nothing to <code>stderr</code>, prints <code>30</code> to <code>stdout</code>, and exits <code>0</code>. Other defects print diagnostics to <code>stderr</code> yet still leak partial digits to <code>stdout</code> or exit <code>0</code>. Freezing <code>.out</code>, <code>.err</code> and <code>.rc</code> together enforces the whole contract.</div></div><div class="qa-box"><div class="dev qa-q"><p><span class="dev-label">Q.</span> Why does <code>run.sh</code> clean up <code>sumcsv-buggy</code> and <code>tests/tmp</code> at the end?</p></div><div class="dev qa-a"><p><span class="dev-label">A.</span> So temporary outputs never pollute the next run or an unrelated build. The inputs (<code>tests/in</code>) and expected triples (<code>tests/expected</code>) remain fixed provisions, while scratch artefacts vanish when the run ends.</p></div></div><div class="qa-box"><div class="dev qa-q"><p><span class="dev-label">Q.</span> If <code>LINE_CAP = 4096</code> in <code>main.c</code> later needs to grow dynamically, which files change?</p></div><div class="dev qa-a"><p><span class="dev-label">A.</span> Line reading lives exclusively inside <code>main.c</code>; <code>sumcsv.h</code>, <code>parse.c</code> and <code>sum.c</code> work on any NUL-terminated string <code>const char *</code>. Swapping fixed-buffer I/O for a dynamically grown buffer leaves the parser and summer modules intact and independently testable.</p></div></div><div class="dev recap"><p class="dev-label">Recap</p><div class="dev-body"><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>What to remember</strong></th><th><strong>In brief</strong></th></tr><tr><td>Interface boundary</td><td>Put <code>sumcsv_err_t</code>, <code>struct sumcsv_res</code> and <code>[[nodiscard]]</code> in <code>sumcsv.h</code></td></tr><tr><td>Header dependencies</td><td>Pass <code>-MMD -MP</code> and <code>-include $(DEPS)</code> so <code>make</code> catches header edits</td></tr><tr><td>Three-stream fixtures</td><td>Compare <code>.out</code>, <code>.err</code> and <code>.rc</code> together for CLI tools</td></tr><tr><td>Red before green</td><td>Run <code>sum_buggy.c</code> first to prove the regression check actually bites</td></tr></table></div><span id="doc-float-537"></span><p class="float-caption">Table 104.2 — Splitting files, building and testing — what to remember</p></figure></div></div><p><code>sumcsv</code> v1 is now a tested, multi-file program. One closing question remains for this part: when requirements expand to multiple lines, column selection, quoted cells and unbounded lines, what friction gathers in manual C? We build v2 by hand in the next and final chapter of this part (chapter 105) to measure that cost directly.</p><div>Exercises for this chapter: <a href="ex13.html#ex-13-23">13-19</a> · <a href="ex13.html#ex-13-31">13-20</a> · <a href="ex13.html#ex-13-7">13-21</a> · <a href="ex13.html#ex-13-22">13-22</a> · <a href="ex13.html#ex-13-6">13-23</a></div>
+<div class="nav"><a href="ch103.html">← Prev</a><span class="sp"></span><a href="index.html">Contents</a><span class="sp"></span><a href="ch105.html">Next →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "en", "other": "../../ko/book/ch104.html", "ver": "v0.113.6", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-en.pdf", "repo": "https://github.com/rubidus-api/proven_c_book", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "This book on GitHub", "t_home": "rubidus-api.github.io --- every published project", "t_repos": "github.com/rubidus-api --- every repository", "links": [], "colors": true, "search_none": "Nothing found"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>
