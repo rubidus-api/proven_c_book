@@ -251,7 +251,7 @@
 <text x="520.5" y="703" font-size="10" fill="#d8e4f0">2 절</text>
 <rect x="720.8" y="674" width="123.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="726.8" y="689" font-size="12" fill="#222"><tspan font-weight="bold">61</tspan> 링크와 ABI</text>
-<text x="726.8" y="703" font-size="10" fill="#777">7 절</text>
+<text x="726.8" y="703" font-size="10" fill="#777">8 절</text>
 <rect x="849.8" y="674" width="207.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="855.8" y="689" font-size="12" fill="#222"><tspan font-weight="bold">62</tspan> 이름이 쓰일 수 있는 범위</text>
 <text x="855.8" y="703" font-size="10" fill="#777">6 절</text>
@@ -266,7 +266,7 @@
 <text x="560.3" y="743" font-size="10" fill="#777">8 절</text>
 <rect x="741.9" y="714" width="169.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="747.9" y="729" font-size="12" fill="#222"><tspan font-weight="bold">66</tspan> 함수 선언과 호출식</text>
-<text x="747.9" y="743" font-size="10" fill="#777">10 절</text>
+<text x="747.9" y="743" font-size="10" fill="#777">11 절</text>
 <rect x="917.5" y="714" width="145.6" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="923.5" y="729" font-size="12" fill="#222"><tspan font-weight="bold">67</tspan> 가변 인자 함수</text>
 <text x="923.5" y="743" font-size="10" fill="#777">7 절</text>
@@ -293,7 +293,7 @@
 <text x="863.5" y="829" font-size="10" fill="#777">9 절</text>
 <rect x="1021.1" y="800" width="159.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="1027.1" y="815" font-size="12" fill="#222"><tspan font-weight="bold">74</tspan> C 로 지은 객체들</text>
-<text x="1027.1" y="829" font-size="10" fill="#777">12 절</text>
+<text x="1027.1" y="829" font-size="10" fill="#777">13 절</text>
 <rect x="360.0" y="840" width="176.3" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="366.0" y="855" font-size="12" fill="#222"><tspan font-weight="bold">75</tspan> 한계와 쓰지 않을 때</text>
 <text x="366.0" y="869" font-size="10" fill="#777">9 절</text>

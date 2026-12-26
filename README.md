@@ -1,4 +1,4 @@
-**한국어** | [English](README-en.md) — **Proven C Book v0.113.6** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-ko.pdf) · [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-en.pdf) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-ko-html.zip) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-en-html.zip) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/)
+**한국어** | [English](README-en.md) — **Proven C Book v0.114.0** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.0/proven_c_book-v0.114.0-ko.pdf) · [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.0/proven_c_book-v0.114.0-en.pdf) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.0/proven_c_book-v0.114.0-ko-html.zip) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.0/proven_c_book-v0.114.0-en-html.zip) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/)
 
 # Proven C Book — 프로븐 C 라이브러리와 함께하는 현대적 C 입문
 
@@ -13,16 +13,16 @@
 > 기계의 표현과 C의 규칙을 연결하고, [proven](https://github.com/rubidus-api/proven_c_lib)
 > C 라이브러리와 비교 예제로 **그 규칙을 프로그램 설계에 옮기는 과정**을 보여 드립니다.
 
-- **현재 판**: v0.113.6 — **초안(draft)**
-- **PDF 바로 받기** — [한국어 PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-ko.pdf) · [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-en.pdf) (GitHub 릴리스)
-- **HTML판 묶음(zip)** — [한국어](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-ko-html.zip) · [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.113.6/proven_c_book-v0.113.6-en-html.zip) (웹판 · 글꼴 · 라이선스. 풀어서 `ko/book/index.html` · `en/book/index.html` 을 엽니다)
+- **현재 판**: v0.114.0 — **초안(draft)**
+- **PDF 바로 받기** — [한국어 PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.0/proven_c_book-v0.114.0-ko.pdf) · [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.0/proven_c_book-v0.114.0-en.pdf) (GitHub 릴리스)
+- **HTML판 묶음(zip)** — [한국어](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.0/proven_c_book-v0.114.0-ko-html.zip) · [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.0/proven_c_book-v0.114.0-en-html.zip) (웹판 · 글꼴 · 라이선스. 풀어서 `ko/book/index.html` · `en/book/index.html` 을 엽니다)
 - **웹으로 읽기** — [한국어](https://rubidus-api.github.io/proven_c_book/ko/) · [English](https://rubidus-api.github.io/proven_c_book/en/)
 - **서식 예시(style specimen)** — 책에 쓰이는 모든 장치를 한자리에 모아 둔 견본입니다.
   각 요소 옆에 그 이름(웹은 CSS 선택자, 텍스트 판은 함수 이름)이 붙어 있습니다.
   판을 낼 때 웹판과 함께 갱신됩니다:
   [웹](https://rubidus-api.github.io/proven_c_book/ko/book/style-specimen.html) ·
   [PDF](https://rubidus-api.github.io/proven_c_book/ko/book/style-specimen.pdf)
-- 15부 121장 + 부록 A~Q + 찾아보기 — 한국어판 1,697쪽, 영어판 1,830쪽
+- 15부 121장 + 부록 A~Q + 찾아보기 — 한국어판 1,708쪽, 영어판 1,842쪽
 - 갱신 내역은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
 
 ## 배경
@@ -122,7 +122,7 @@ proven은 호출자의 수명 위반이나 잘못된 할당기 사용을 모두 
 
 ## 이 책이 다른 점
 
-- **실행 결과를 예제에서 가져옵니다.** 지면에 실리는 예제 377개의 실행 결과는
+- **실행 결과를 예제에서 가져옵니다.** 지면에 실리는 예제 380개의 실행 결과는
   검증 스크립트가 캡처합니다. GCC 14 기준 전수 검증과 Clang 22.1 교차 검증을 기록하며,
   교차에서 건너뛴 5건의 이유는 [건너뜀 목록](docs/example-cross-skip.tsv)에 남깁니다.
 - **표준의 규칙과 실측을 구분합니다.** 최적화 수준에 따라 달라지는 실행이나

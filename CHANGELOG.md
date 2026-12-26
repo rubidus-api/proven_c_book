@@ -6,6 +6,17 @@ This project follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [v0.114.0] - 2026-12-27
+
+### Added
+- 66장 새 절 「규약마다 얻는 것과 치르는 것」(두 판): System V x86-64 · Microsoft x64 · AAPCS64 · cdecl · stdcall · fastcall · thiscall 의 장단점과 주의점, `WINAPI`·`CALLBACK` 이 무엇으로 펼쳐지는지, 콜백의 규약이 어긋날 때 32비트와 64비트 윈도용 기계어가 어떻게 다른지(예제 `examples/call-machinery/winconv/`).
+- 61장 새 절 「경계를 넘는 API 의 규약」(두 판): 누가 해제하는가, 누가 자리를 잡는가, `FILE *` 와 `errno`, 타입의 폭, 콜백.
+- 74장 새 절 「사례의 비용」(두 판): Xt · CPython · 리눅스 커널 · COM · SQLite · OpenSSL · Objective-C 의 객체와 표의 크기, 잴 수 있는 사례의 시간(예제 `examples/oop/costs/`). GObject 의 비용도 같은 도형으로 재어 실었다(예제 `examples/oop/gobject/`).
+- 제11부에 머리글을 새로 썼다. 객체 지향 전체를 옮기지 않고 필요한 부분만 C 의 방식으로 바꿔 쓴다는 방침을 밝힌다.
+
+### Changed
+- 70 · 74 · 75장의 흐름과 맺음말을 그 방침에 맞춰 다듬었다.
+
 ## [v0.113.6] - 2026-12-20
 
 ### Changed

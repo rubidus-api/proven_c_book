@@ -4,7 +4,7 @@
 `scripts/sync-status.py --write` 가 자동으로 갱신한다.
 The Korean edition is the source; this table is generated.
 
-- **synced** 164 · **stale** 0 · **pending** 0
+- **synced** 165 · **stale** 0 · **pending** 0
 
 | 원본 / source | 상태 / state |
 |---|---|
@@ -131,6 +131,7 @@ The Korean edition is the source; this table is generated.
 | `book/chapters/ch121.typ` | ✅ synced |
 | `book/parts/part01.typ` | ✅ synced |
 | `book/parts/part02.typ` | ✅ synced |
+| `book/parts/part11-oop.typ` | ✅ synced |
 | `book/parts/part11s.typ` | ✅ synced |
 | `book/parts/part12.typ` | ✅ synced |
 | `book/parts/part13-sumcsv.typ` | ✅ synced |

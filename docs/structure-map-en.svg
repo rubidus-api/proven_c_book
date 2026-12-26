@@ -252,7 +252,7 @@
 <text x="586.7" y="903" font-size="10" fill="#d8e4f0">2 §</text>
 <rect x="816.7" y="874" width="187.8" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="822.7" y="889" font-size="12" fill="#222"><tspan font-weight="bold">61</tspan> Linking and the ABI</text>
-<text x="822.7" y="903" font-size="10" fill="#777">7 §</text>
+<text x="822.7" y="903" font-size="10" fill="#777">8 §</text>
 <rect x="360.0" y="914" width="221.4" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="366.0" y="929" font-size="12" fill="#222"><tspan font-weight="bold">62</tspan> Where a name may be used</text>
 <text x="366.0" y="943" font-size="10" fill="#777">6 §</text>
@@ -267,7 +267,7 @@
 <text x="366.0" y="983" font-size="10" fill="#777">8 §</text>
 <rect x="596.0" y="954" width="230.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="602.0" y="969" font-size="12" fill="#222"><tspan font-weight="bold">66</tspan> Declarations and call expres…</text>
-<text x="602.0" y="983" font-size="10" fill="#777">10 §</text>
+<text x="602.0" y="983" font-size="10" fill="#777">11 §</text>
 <rect x="832.0" y="954" width="181.1" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="838.0" y="969" font-size="12" fill="#222"><tspan font-weight="bold">67</tspan> Variadic functions</text>
 <text x="838.0" y="983" font-size="10" fill="#777">7 §</text>
@@ -294,7 +294,7 @@
 <text x="366.0" y="1109" font-size="10" fill="#777">9 §</text>
 <rect x="596.0" y="1080" width="181.1" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="602.0" y="1095" font-size="12" fill="#222"><tspan font-weight="bold">74</tspan> Objects built in C</text>
-<text x="602.0" y="1109" font-size="10" fill="#777">12 §</text>
+<text x="602.0" y="1109" font-size="10" fill="#777">13 §</text>
 <rect x="783.1" y="1080" width="214.7" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="789.1" y="1095" font-size="12" fill="#222"><tspan font-weight="bold">75</tspan> Limits, and when not to</text>
 <text x="789.1" y="1109" font-size="10" fill="#777">9 §</text>
