@@ -7,11 +7,12 @@
 사고 ②: `memrow` 도해가 조판 전용 요소(grid·box)로만 그려져 HTML 에서는
         캡션만 남고 그림이 사라졌다.
 
-그래서 셋을 검사한다.
+그래서 넷을 검사한다.
   1. 두 판의 장 파일 집합이 같은가.
   2. 영어판 `translated` 목록이 존재하는 모든 장을 담고 있는가.
   3. (docs 가 빌드돼 있으면) 원고의 표·도해·그림 개수가 HTML 산출물의
      개수와 같은가 — 조판에만 나오고 HTML 에서 사라지는 장치를 잡는다.
+  4. 부의 제목과 서문이 웹판에서 그 부 첫 장의 맨 위에 있는가.
 
 사용법:  python3 scripts/check-editions.py
 """
@@ -19,6 +20,7 @@ import glob
 import pathlib
 import re
 import sys
+from html import unescape
 from chapters import is_draft   # chapters/ 안의 작업 폴더는 원고가 아니다
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -67,6 +69,49 @@ def float_counts(edition, web):
     return src, out, len(pages)
 
 
+def plain_runs(typ):
+    """부 서문 원고의 문단마다, 마크업이 없는 가장 긴 글 토막 하나를 고른다."""
+    body = "\n".join(l for l in typ.splitlines()
+                     if not l.startswith(("#import", "//")))
+    for para in re.split(r"\n\s*\n", body):
+        runs = re.split(r"#[a-z-]+\([^)]*\)|---?|[*_`#\[\]\\~'\"$<>@]|\n", para)
+        best = max((r.strip() for r in runs), key=len, default="")
+        if len(best) >= 8:
+            yield best
+
+
+def part_problems(edition, web, lang):
+    """부의 제목과 서문이 그 부 첫 장의 쪽 맨 위에 있는가 (2026-12-27).
+
+    조판의 부 표제지는 `align` 안에 있어 HTML 내보내기가 통째로 버렸고, 여섯 부의
+    서문이 웹판에 한 번도 실리지 않았는데 아무도 경고하지 않았다."""
+    reg = (ROOT / "book" / "registry.typ").read_text(encoding="utf-8")
+    found = re.findall(r'\(ko: "([^"]*)",\s*en: "([^"]*)",\s*intro: (none|"[^"]*"),'
+                       r'.*?chapters: \(([^)]*)\)', reg, re.S)
+    if len(found) != len(re.findall(r"^\s*\(ko:", reg, re.M)):
+        return ["book/registry.typ: 부 목록을 다 읽지 못했다"]
+    out, first = [], 1
+    for ko, en, intro, chs in found:
+        page = f"ch{first:02d}.html"
+        first += len(re.findall(r'"[^"]+"', chs))
+        html = (ROOT / "docs" / web / page).read_text(encoding="utf-8")
+        mo = re.search(r'<div class="wrap">\s*<section class="part-open">(.*?)</section>\s*<h2',
+                       html, re.S)
+        if not mo:
+            out.append(f"{web}/{page}: 장 제목 앞에 부 표제가 없다")
+            continue
+        text = " ".join(unescape(re.sub(r"<[^>]+>", "", mo.group(1))).split())
+        if (ko if lang == "ko" else en) not in text:
+            out.append(f"{web}/{page}: 부 제목이 다르다")
+        if intro != "none":
+            name = intro.strip('"') + ".typ"
+            typ = (ROOT / edition / "parts" / name).read_text(encoding="utf-8")
+            for run in plain_runs(typ):
+                if " ".join(run.split()) not in text:
+                    out.append(f"{web}/{page}: 부 서문({name})에서 빠진 글: {run[:40]}")
+    return out
+
+
 def main() -> int:
     problems = []
 
@@ -92,6 +137,7 @@ def main() -> int:
         src, out, pages = float_counts(edition, web)
         if pages == 0:
             continue
+        problems += part_problems(edition, web, web[:2])
         for name, _ in FLOATS:
             if src[name] != out[name]:
                 problems.append(
@@ -162,7 +208,7 @@ def main() -> int:
         print(f"check-editions: {len(problems)} 건")
         return 1
     print(f"check-editions: 두 판의 장 {len(ko)}개가 모두 빌드에 들어가고, "
-          f"표·도해·그림이 HTML 에도 그대로 나온다")
+          f"표·도해·그림과 부 서문이 HTML 에도 그대로 나온다")
     return 0
 
 
