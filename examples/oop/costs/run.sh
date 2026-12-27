@@ -30,7 +30,8 @@ measure xt.c XT xt Xt
 
 # Objective-C: 컴파일러와 런타임이 따로 필요하다. 있는지 먼저 묻고, 있으면 실패는 실패다
 objcc=${OBJC:-clang}
-objcf="-fobjc-runtime=gcc ${OBJC_CFLAGS:-}"
+# objc/runtime.h 는 GCC 의 폴더에 있어 Clang 이 모른다. 맨 뒤에 찾게 해 Clang 자신의 헤더를 가리지 않는다
+objcf="-fobjc-runtime=gcc ${OBJC_CFLAGS:--idirafter $(gcc -print-file-name=include 2>/dev/null)}"
 objlb=${OBJC_LIBS:--lobjc}
 printf '#include <objc/runtime.h>\nint main(void){return objc_getClass("X") != 0;}\n' >"$tmp/probe.m"
 # shellcheck disable=SC2086

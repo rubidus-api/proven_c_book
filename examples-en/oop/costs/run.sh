@@ -30,7 +30,8 @@ measure xt.c XT xt Xt
 
 # Objective-C: needs its own compiler and runtime. Ask first whether they exist; if they do, a failure is a failure
 objcc=${OBJC:-clang}
-objcf="-fobjc-runtime=gcc ${OBJC_CFLAGS:-}"
+# objc/runtime.h sits in GCC's own folder, unknown to Clang. Searched last, so it hides none of Clang's headers
+objcf="-fobjc-runtime=gcc ${OBJC_CFLAGS:--idirafter $(gcc -print-file-name=include 2>/dev/null)}"
 objlb=${OBJC_LIBS:--lobjc}
 printf '#include <objc/runtime.h>\nint main(void){return objc_getClass("X") != 0;}\n' >"$tmp/probe.m"
 # shellcheck disable=SC2086
