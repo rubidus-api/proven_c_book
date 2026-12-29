@@ -76,9 +76,12 @@ for lang in ("ko", "en"):
 print(f"stage-pages: 옛 주소 넘김 쪽 {n + 1}개")
 PY
 
+# 4b. 검색 엔진: canonical · hreflang 을 절대 주소로 적고, 번호가 밀려 사라진 부록 쪽(docs/old-pages.tsv)의 넘김 쪽을 만든다
+python3 scripts/pages-head.py "$out" || { echo "stage-pages: canonical · 옛 주소 처리 실패" >&2; exit 1; }
+
 # 5. 체계 검사(DS-G12): 언어 고르기 · 언어의 홈 · 웹판 자리 · 옛 주소가 살아 있는가
 python3 "$kit/tools/check_layout.py" "$out" --langs ko,en \
-  --old index.html --old en.html --old ko/ch16.html --old en/ch16.html --old ko/answers.html --old style-specimen.html >&2 \
+  --old index.html --old en.html --old ko/ch16.html --old en/ch16.html --old ko/answers.html --old ko/sec103.html --old en/sec103.html --old style-specimen.html >&2 \
   || { echo "stage-pages: 체계 검사 실패" >&2; exit 1; }
 find "$out" -name __pycache__ -prune -exec rm -rf {} +
 
