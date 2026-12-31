@@ -14,6 +14,8 @@ rm -f ./trace
 echo
 echo "== QEMU virt (emulated RISC-V): the same driver on the 16550 model =="
 ws=$(cd ../../../.. && pwd)
+# The workspace may be one level further up than the project's parent.
+[ -d "$ws/usr/toolchains" ] || ws=$(cd "$ws/.." && pwd)
 rv="$ws/usr/toolchains/riscv-gcc/bin/riscv-none-elf-gcc"
 qemu="$ws/usr/toolchains/qemu-riscv/bin/qemu-system-riscv64"
 if [ ! -x "$rv" ] || [ ! -x "$qemu" ]; then

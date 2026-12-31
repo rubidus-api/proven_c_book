@@ -30,6 +30,40 @@ NO = {cid: i + 1 for i, cid in enumerate(_ids)}
 #: 읽기 순서대로의 장 id
 IDS = list(_ids)
 
+#: 부 id 를 읽는 차례로 (부 번호 = 자리 + 1). 부 제목과 짝이 맞게 `id:` 줄에서 읽는다.
+PART_IDS = re.findall(r'^\s*id:\s*"([a-z0-9-]+)"', _text, re.M)
+_PREF = re.compile(r'#(partref|partrefs|partrange)\(([^()]*)\)(?:/\*\*/)?')
+
+
+def roman(n):
+    out = ""
+    for v, r in ((10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while n >= v:
+            out, n = out + r, n - v
+    return out
+
+
+def _part(m, lang):
+    kind, args = m.group(1), m.group(2)
+    ns = [PART_IDS.index(i) + 1 for i in re.findall(r'"([a-z0-9-]+)"', re.sub(r'\w+:\s*"[^"]*"', "", args)) if i in PART_IDS]
+    if not ns:
+        return m.group(0)
+    if lang == "en":
+        rs = [roman(n) for n in ns]
+        if kind == "partref":
+            return "Part " + rs[0]
+        if kind == "partrange":
+            return "Parts " + (" to " if "words: true" in args else "–").join(rs)
+        return "Parts " + ", ".join(rs[:-1]) + " and " + rs[-1]
+    head = "" if "bare: true" in args else "제"
+    return head + ("–" if kind == "partrange" else "·").join(map(str, ns)) + "부"
+
+
+def expand_parts(text, lang="ko"):
+    """부 참조만 편다 --- 장 참조를 따로 세는 도구가 쓴다."""
+    return _PREF.sub(lambda m: _part(m, lang), text)
+
+
 _REF = re.compile(r'#(chref|chrefs|chrange)\(([^()]*)\)(?:/\*\*/)?')
 
 
@@ -38,7 +72,7 @@ def _nums(args):
 
 
 def expand(text, lang="ko"):
-    """`#chref("loops")` 를 `32장` / `chapter 32` 로 편다 (분석용)."""
+    """`#chref("loops")` 를 `32장` / `chapter 32` 로 편다 (분석용). 부 참조 `#partref` 도 편다."""
     def one(m):
         kind, args = m.group(1), m.group(2)
         ns = _nums(args)
@@ -57,6 +91,7 @@ def expand(text, lang="ko"):
         if kind == "chrange":
             return f"{ns[0]}–{ns[-1]}장"
         return "·".join(str(n) for n in ns) + "장"
+    text = expand_parts(text, lang)
     return _REF.sub(one, text)
 
 

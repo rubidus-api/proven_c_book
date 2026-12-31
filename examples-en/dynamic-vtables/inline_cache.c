@@ -7,7 +7,7 @@
    - Megamorphic: once a full PIC misses, the site stops comparing and goes to
      the per-class cache.
    Each entry records the generation number, for the same reason as lookup.c in
-   chapter 72: a method changed at run time must not stay in the cache. */
+   the method-lookup demo: a method changed at run time must not stay in the cache. */
 #include <stdio.h>
 
 struct object;

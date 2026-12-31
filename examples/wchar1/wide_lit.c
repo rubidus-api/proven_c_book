@@ -6,7 +6,7 @@
 #include <wchar.h>
 
 /* 어떤 배열이든 요소 하나씩 16진수로 늘어놓는다.
-   char 은 부호 있는 구현이 흔하므로(27장) 요소 크기만큼 잘라 낸다 —
+   char 은 부호 있는 구현이 흔하므로 요소 크기만큼 잘라 낸다 —
    그러지 않으면 0xED 가 FFFFFFED 로 늘어나 보인다. */
 #define DUMP(label, arr)                                                     \
     do {                                                                     \

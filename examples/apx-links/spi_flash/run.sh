@@ -15,6 +15,8 @@ rm -f ./trace
 echo
 echo "== QEMU sifive_u (emulated RISC-V): the same driver on the SPI controller and flash models =="
 ws=$(cd ../../../.. && pwd)
+# 작업공간이 프로젝트의 바로 위가 아니라 한 단계 더 위일 수도 있다.
+[ -d "$ws/usr/toolchains" ] || ws=$(cd "$ws/.." && pwd)
 rv="$ws/usr/toolchains/riscv-gcc/bin/riscv-none-elf-gcc"
 qemu="$ws/usr/toolchains/qemu-riscv/bin/qemu-system-riscv64"
 if [ ! -x "$rv" ] || [ ! -x "$qemu" ]; then

@@ -25,6 +25,8 @@
   4. `#qa[` 가 하나 이상 (질문 목록이 비지 않도록).
   5. `prereq` 항목이 하나 이상이고, 번호와 장 이름을 함께 적었는가.
   6. 한국어판과 영어판 양쪽에 같은 규칙.
+  7. 장 끝의 요점 표(`#recap[`)가 하나 (RFC-0072 §2). 책을 여는 장과 닫는 장,
+     첫걸음 부, 그리고 「짜 보기」 장은 뺀다 --- 거기서는 만든 것이 요점이다.
 
 어긴 곳이 있으면 목록을 찍고 1을 돌려준다.
 """
@@ -45,6 +47,17 @@ DEVICES = [
     ("organizer", "#organizer[", True),
     ("chapter-questions", "#chapter-questions()", True),
 ]
+
+RECAP_EXEMPT = {"intro", "wrapup",
+                "first-run", "count-change", "ask-and-decide", "keep-asking",
+                "draw-shapes", "many-at-once", "split-the-work", "finish-one",
+                "flags-and-menus", "reading-with-states", "grouping-data", "splitting-files"}
+
+
+def needs_recap(path: pathlib.Path) -> bool:
+    cid = chapters.IDS[int(path.stem[2:]) - 1]
+    return cid not in RECAP_EXEMPT
+
 
 # prereq 항목이 "5장 워드와 주소" / "chapter 5, Words and addresses" 꼴인지
 REF_KO = re.compile(r"\[\s*\d+장\s+\S")
@@ -98,6 +111,10 @@ def check_file(path: pathlib.Path, rel: str, is_first: bool, lang: str) -> list[
 
     if len(re.findall(r"#qa\[", text)) == 0:
         problems.append(f"{rel}: 문답(#qa)이 하나도 없어 질문 목록이 비어 버린다")
+
+    recaps = text.count("#recap[")
+    if needs_recap(path) and recaps != 1:
+        problems.append(f"{rel}: 장 끝의 요점 표(#recap)가 {recaps}개다 — 하나여야 한다")
 
     if "#prereq(" in text:
         start = text.index("#prereq(")

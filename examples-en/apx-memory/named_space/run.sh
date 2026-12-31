@@ -8,6 +8,8 @@
 set -eu
 cd "$(dirname "$0")"
 ws=$(cd ../../../.. && pwd)
+# The workspace may be one level further up than the project's parent.
+[ -d "$ws/usr/toolchains" ] || ws=$(cd "$ws/.." && pwd)
 avr="$ws/usr/toolchains/avr-gcc-16.1.0-x64-linux/bin/avr-gcc"
 
 if [ ! -x "$avr" ]; then

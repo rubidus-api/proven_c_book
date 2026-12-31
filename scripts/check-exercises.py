@@ -4,7 +4,7 @@
 문제는 `book/exercises/exNN.typ`(부마다), 해답은 `book/back/answers.typ` 에 있고, 영어판도
 같은 자리에 있다. 모든 부에 거는 검사:
   ① 문제마다 같은 id 의 해답이 있고, 해답마다 같은 id 의 문제가 있다.
-  ② id 는 그 파일의 부 번호로 시작한다(ex07.typ 의 문제는 "7-…").
+  ② id 는 그 파일의 번호로 시작한다(ex07.typ 의 문제는 "7-…").
   ③ 두 판의 id 목록이 같다.
   ④ (--check 에서만) 빈자리 표시 `#exercises-pending()` 가 하나도 남지 않았다.
 
@@ -34,7 +34,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from chapters import IDS  # noqa: E402
+from chapters import IDS, expand  # noqa: E402
+import page_names  # noqa: E402
 
 DONE = ROOT / "docs" / "exercises-done.txt"
 PENDING = "#exercises-pending()"
@@ -60,12 +61,21 @@ CORE = {"addresses", "regions", "integers-repr", "floats-repr", "charsets", "mem
 META = {"intro", "stdlib-tour", "wrapup"}
 
 
+# 부의 역할마다 종류의 띠 (RFC-0065 §2, RFC-0068 §6). 여기에 없는 부는 원리 · 참고 · 맺음이다.
+BACKGROUND = {"ground", "machine-truth"}
+BUILDING = {"first-steps", "building"}           # 새 부 둘(RFC-0069 · 0071)
+MIX = {"background": {"concept": (.4, .6), "applied": (.2, .4), "write": (.1, .3)},
+       "building": {"concept": (.1, .3), "applied": (.2, .4), "write": (.4, .6)},
+       "principle": {"concept": (.2, .4), "applied": (.3, .5), "write": (.2, .4)}}
+
+
+def role(pid):
+    return "background" if pid in BACKGROUND else "building" if pid in BUILDING else "principle"
+
+
 def parts_of_registry():
-    text = (ROOT / "book" / "registry.typ").read_text(encoding="utf-8")
-    out = {}
-    for i, m in enumerate(re.finditer(r'chapters:\s*\(([^)]*)\)', text), 1):
-        out[i] = re.findall(r'"([^"]+)"', m.group(1))
-    return out
+    """문제 파일의 번호(exNN 의 NN) → (그 부의 장들, 역할). 번호는 열쇠일 뿐 부의 자리가 아니다(RFC-0067)."""
+    return {int(ex[2:]): (chs, role(pid)) for pid, ex, chs in page_names.registry()}
 
 
 def chapter_minimum(ch):
@@ -98,7 +108,7 @@ def parse_exercises(text):
     return out, problems, len(MIXED.findall(text))
 
 
-def check_part(part, chapters, text, answers, lang="ko"):
+def check_part(part, chapters, text, answers, mix="principle"):
     """RFC-0065 §6.1 ⑤–⑫ for one part. Returns (problems, signature)."""
     P = []
     exs, pr, n_mixed = parse_exercises(text)
@@ -123,8 +133,7 @@ def check_part(part, chapters, text, answers, lang="ko"):
     if P:
         return P, sig
     # ⑥ 비율
-    want = ({"concept": (.4, .6), "applied": (.2, .4), "write": (.1, .3)} if part <= 2 else
-            {"concept": (.2, .4), "applied": (.3, .5), "write": (.2, .4)})
+    want = MIX[mix]
     for k, (lo, hi) in want.items():
         c = sum(1 for s in sig if s[2] == k)
         a, b = band(n, lo, hi)
@@ -169,7 +178,7 @@ def check_part(part, chapters, text, answers, lang="ko"):
     # ⑪ ⑫ 해답
     for s in sig:
         body = answers.get(s[0], "")
-        if s[2] == "write" and part >= 3 and not re.search(r'#demo\("|^```(c|sh|make)\b', body, re.M):
+        if s[2] == "write" and mix != "background" and not re.search(r'#demo\("|^```(c|sh|make)\b', body, re.M):
             P.append(f"해답 {s[0]}: 작성 문제의 참고 답안(#demo 또는 코드 블록)이 없다")
         if not body.lstrip().startswith("*"):
             P.append(f"해답 {s[0]}: 첫 문장이 굵은 요점(*…*)이 아니다")
@@ -304,11 +313,19 @@ def main():
         for n, line in enumerate(f.read_text(encoding="utf-8").split("\n"), 1):
             if '#demo("examples/' in line:
                 problems.append(f"{f.relative_to(ROOT)}:{n}: 영어판이 한국어 예제 트리를 싣는다 --- examples-en/")
+    # 제목은 `#partref("id")` 로 적는다(RFC-0074). 펴서 *맞는 부*를 가리키는지 본다
+    roman = "I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX".split()
+    for k, (_, ex, _) in enumerate(page_names.registry()):
+        for tree, want in (("book", f"제{k + 1}부"), ("book-en", f"Part {roman[k]} ")):
+            for path, mark in ((f"exercises/{ex}.typ", f"<exercises-{ex}>"), ("back/answers.typ", f"<answers-{ex}>")):
+                head = [l for l in expand((ROOT / tree / path).read_text(encoding="utf-8"), "ko" if tree == "book" else "en").split("\n") if l.startswith("=") and l.endswith(mark)]
+                if len(head) != 1 or want not in head[0] + " ":
+                    problems.append(f"{tree}/{path}: {mark} 의 제목이 「{want.strip()}」이 아니다: {head}")
     reg = parts_of_registry()
     targets = set(t_ko) if strict else done_parts()
     for part in sorted(targets):
-        pk, sk = check_part(part, reg[part], t_ko.get(part, ""), a_ko)
-        pe, se = check_part(part, reg[part], t_en.get(part, ""), a_en)
+        pk, sk = check_part(part, reg[part][0], t_ko.get(part, ""), a_ko, reg[part][1])
+        pe, se = check_part(part, reg[part][0], t_en.get(part, ""), a_en, reg[part][1])
         problems += [f"(한) {p}" for p in pk] + [f"(영) {p}" for p in pe]
         for tree, sig in (("book", sk), ("book-en", se)):
             if answer_order(tree, part) != [x[0] for x in sig]:

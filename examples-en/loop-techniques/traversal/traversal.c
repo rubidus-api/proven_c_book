@@ -1,6 +1,6 @@
 /* Same sum, different order --- ask the machine what traversal order changes.
    ★ This example measures time. The numbers differ by machine, by run, and by *optimization
-     level*. It keeps the same discipline as order.c in chapter 12 --- no absolute times,
+     level*. It keeps the same discipline as order.c, which measured the cache --- no absolute times,
      only ratios. An absolute time means nothing unless you say whose machine
      it came from.
    ★ Both loops are made to do exactly the same work. If all values were equal the compiler

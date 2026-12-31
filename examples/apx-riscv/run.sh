@@ -9,6 +9,8 @@
 set -eu
 cd "$(dirname "$0")"
 ws=$(cd ../../.. && pwd)
+# 작업공간이 프로젝트의 바로 위가 아니라 한 단계 더 위일 수도 있다.
+[ -d "$ws/usr/toolchains" ] || ws=$(cd "$ws/.." && pwd)
 rv="$ws/usr/toolchains/riscv-gcc/bin/riscv-none-elf-gcc"
 qemu="$ws/usr/toolchains/qemu-riscv/bin/qemu-system-riscv64"
 

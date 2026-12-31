@@ -1,4 +1,4 @@
-/* Naive first draft built directly from chapter 44's parser ---
+/* Naive first draft built directly from the parser of "Safe input" ---
    without explicit policies, malformed inputs still print a partial sum and exit 0. */
 #include <errno.h>
 #include <stdio.h>

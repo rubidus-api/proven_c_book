@@ -24,7 +24,7 @@ int main(void)
     printf("file_only=%d shared=%d per_thread=%d local=%d hot=%d fixed=%d\n",
            file_only, shared, per_thread, local, hot, fixed);
     /* Calling it several times in one statement leaves the order unspecified
-       (chapter 34), so call it once per line. */
+       (evaluation order), so call it once per line. */
     int b1 = bump(), b2 = bump(), b3 = bump();
     printf("bump() three times: %d %d %d   <- a static local survives\n", b1, b2, b3);
 

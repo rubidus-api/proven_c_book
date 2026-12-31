@@ -2,7 +2,7 @@
 
 int main(void)
 {
-    char line[100] = "";   /* room for 100 characters — properly explained in chapter 39. It starts
+    char line[100] = "";   /* room for 100 characters — properly explained under "Arrays". It starts
                               empty: if input ends before a single character, fgets leaves it as is */
     int n = 0;
 

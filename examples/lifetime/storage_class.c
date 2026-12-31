@@ -22,7 +22,7 @@ int main(void)
 
     printf("file_only=%d shared=%d per_thread=%d local=%d hot=%d fixed=%d\n",
            file_only, shared, per_thread, local, hot, fixed);
-    /* 한 문장에 여러 번 부르면 평가 순서가 미지정이라 순서가 뒤집힌다(34장).
+    /* 한 문장에 여러 번 부르면 평가 순서가 미지정이라 순서가 뒤집힌다.
        그래서 한 줄에 하나씩 부른다. */
     int b1 = bump(), b2 = bump(), b3 = bump();
     printf("bump() three times: %d %d %d   <- a static local survives\n", b1, b2, b3);

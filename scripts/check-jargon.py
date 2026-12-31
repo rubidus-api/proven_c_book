@@ -111,7 +111,7 @@ def main():
     print(f"낱말 {len(seen)}개 검사 · 설명 없는 자리 {len(missing)}건\n")
     for term, (n, ok, ctx, memo) in sorted(seen.items(), key=lambda kv: kv[1][0]):
         mark = "  " if ok else "★ "
-        print(f"{mark}{n:3d}장 {term:<8} {'설명 있음' if ok else '설명 없음'}  …{ctx[:70]}…")
+        print(f"{mark}{n!s:>4} {term:<8} {'설명 있음' if ok else '설명 없음'}  …{ctx[:70]}…")
     return 0
 
 

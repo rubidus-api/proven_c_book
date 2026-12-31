@@ -49,13 +49,13 @@ CPU	book	중앙 처리 장치	central processing unit
 GPU	book	그래픽 처리 장치	graphics processing unit
 RAM	book	임의 접근 기억 장치	random-access memory
 DRAM	book	동적 임의 접근 기억 장치	dynamic random-access memory
-OS	book:115	운영체제	operating system
+OS	book:132	운영체제	operating system
 JSON	book	자바스크립트 객체 표기	JavaScript Object Notation
 HTTP	book	하이퍼텍스트 전송 규약	Hypertext Transfer Protocol
 UTC	book	협정 세계시	coordinated universal time
 ASCII	book	미국 정보 교환 표준 부호	American Standard Code for Information Interchange
 EBCDIC	book	확장 이진화 십진 교환 부호	extended binary coded decimal interchange code
-UTF	book:8	유니코드 변환 형식	Unicode transformation format
+UTF	book:16	유니코드 변환 형식	Unicode transformation format
 EUC	book	확장 유닉스 부호	extended Unix code
 # RISC·CISC 는 이 책이 가르치는 개념이 아니다 --- 「RISC-V」처럼 이름의 일부로만 나온다.
 RISC	skip	---	---
@@ -65,7 +65,7 @@ GNU	book	GNU 는 유닉스가 아니다	GNU's Not Unix
 ANSI	book	미국 표준 협회	American National Standards Institute
 ISO	book	국제 표준화 기구	International Organization for Standardization
 IEC	book	국제 전기 기술 위원회	International Electrotechnical Commission
-IEEE	book:7	전기전자기술자협회	Institute of Electrical and Electronics Engineers
+IEEE	book:15	전기전자기술자협회	Institute of Electrical and Electronics Engineers
 CERT	book	컴퓨터 비상 대응 팀	Computer Emergency Response Team
 SEI	skip	---	---
 # ★ book:N 의 N 은 *장 번호*라 장을 끼우면 낡는다. 장을 옮긴 뒤에는 이 표를 본다.

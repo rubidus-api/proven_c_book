@@ -6,7 +6,7 @@
 #include <wchar.h>
 
 /* Lay out any array, one element at a time, in hex.
-   char is signed on many implementations (chapter 27), so mask to the element
+   char is signed on many implementations, so mask to the element
    width — otherwise 0xED shows up as FFFFFFED. */
 #define DUMP(label, arr)                                                     \
     do {                                                                     \

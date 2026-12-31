@@ -9,6 +9,8 @@
 set -eu
 cd "$(dirname "$0")"
 ws=$(cd ../../.. && pwd)
+# The workspace may be one level further up than the project's parent.
+[ -d "$ws/usr/toolchains" ] || ws=$(cd "$ws/.." && pwd)
 rv="$ws/usr/toolchains/riscv-gcc/bin/riscv-none-elf-gcc"
 qemu="$ws/usr/toolchains/qemu-riscv/bin/qemu-system-riscv64"
 

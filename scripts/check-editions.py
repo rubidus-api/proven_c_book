@@ -21,6 +21,7 @@ import pathlib
 import re
 import sys
 from html import unescape
+import page_names
 from chapters import is_draft   # chapters/ 안의 작업 폴더는 원고가 아니다
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -54,7 +55,9 @@ def float_counts(edition, web):
     src = {}
     for name, _ in FLOATS:
         # 장치는 `#name(` 로도 `#name[` 로도 불린다 — 둘 다 센다.
-        pat = r"#" + re.escape(name) + r"[(\[]"
+        # 부록 R 의 표는 자료에서 짓는 장치(tasks · symptoms · results)로 불린다.
+        names = "dtable|tasks|symptoms|results" if name == "dtable" else re.escape(name)
+        pat = r"#(?:" + names + r")[(\[]"
         src[name] = sum(
             len(re.findall(pat, pathlib.Path(f).read_text(encoding="utf-8")))
             for f in glob.glob(str(ROOT / edition / "**" / "*.typ"), recursive=True)
@@ -90,10 +93,9 @@ def part_problems(edition, web, lang):
                        r'.*?chapters: \(([^)]*)\)', reg, re.S)
     if len(found) != len(re.findall(r"^\s*\(ko:", reg, re.M)):
         return ["book/registry.typ: 부 목록을 다 읽지 못했다"]
-    out, first = [], 1
+    out = []
     for ko, en, intro, chs in found:
-        page = f"ch{first:02d}.html"
-        first += len(re.findall(r'"[^"]+"', chs))
+        page = re.findall(r'"([^"]+)"', chs)[0] + ".html"
         html = (ROOT / "docs" / web / page).read_text(encoding="utf-8")
         mo = re.search(r'<div class="wrap">\s*<section class="part-open">(.*?)</section>\s*<h2',
                        html, re.S)
@@ -148,12 +150,13 @@ def main() -> int:
     #   부 구성을 읽던 정규식이 헛돌자 표지·상세 차례에서 98개 장이 통째로
     #   사라졌는데 --- 장 파일은 멀쩡했으므로 위의 검사들이 전부 통과했다.
     #   그래서 「차례에서 각 장으로 가는 길이 있는가」를 따로 묻는다.
+    chapter_pages = {c for _, _, chs in page_names.registry() for c in chs}
     for web, n_ch in (("docs/ko/book", len(ko)), ("docs/en/book", len(en))):
         idx = ROOT / web / "index.html"
         if not idx.exists():
             continue
         html = idx.read_text(encoding="utf-8")
-        links = len(re.findall(r'href="ch\d+\.html"', html))
+        links = len(set(re.findall(r'href="([a-z0-9-]+)\.html"', html)) & chapter_pages)
         if links < n_ch:
             problems.append(
                 f"{web}/index.html: 차례에 장 링크가 {links}개뿐이다 "

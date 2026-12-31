@@ -13,6 +13,8 @@ set -eu
 cd "$(dirname "$0")"
 cc=${CC:-gcc}
 ws=$(cd ../../../.. && pwd)
+# The workspace may be one level further up than the project's parent.
+[ -d "$ws/usr/toolchains" ] || ws=$(cd "$ws/.." && pwd)
 tools="$ws/usr/toolchains/disk-tools/root"
 if command -v sfdisk >/dev/null 2>&1; then sfdisk=sfdisk
 elif [ -x "$tools/usr/sbin/sfdisk" ]; then

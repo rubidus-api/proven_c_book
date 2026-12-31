@@ -11,6 +11,8 @@ set -eu
 cd "$(dirname "$0")"
 cc=${CC:-gcc}
 ws=$(cd ../../../.. && pwd)
+# 작업공간이 프로젝트의 바로 위가 아니라 한 단계 더 위일 수도 있다.
+[ -d "$ws/usr/toolchains" ] || ws=$(cd "$ws/.." && pwd)
 tools="$ws/usr/toolchains/disk-tools/root"
 if command -v sfdisk >/dev/null 2>&1; then sfdisk=sfdisk
 elif [ -x "$tools/usr/sbin/sfdisk" ]; then

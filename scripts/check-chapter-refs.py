@@ -19,11 +19,11 @@
 import pathlib
 import re
 import sys
-from chapters import is_draft   # chapters/ 안의 작업 폴더는 원고가 아니다
+from chapters import PART_IDS, is_draft, roman   # chapters/ 안의 작업 폴더는 원고가 아니다
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KO, EN = ROOT / "book", ROOT / "book-en"
-SKIP = {"lib.typ", "registry.typ", "style.typ", "main.typ"}
+SKIP = {"lib.typ", "registry.typ", "style.typ", "main.typ", "style-specimen.typ"}
 
 FENCE = re.compile(r"```[\s\S]*?```")
 INLINE = re.compile(r"`[^`\n]*`")
@@ -61,6 +61,23 @@ def main():
                 bad += 1
                 print(f"  ⚠️  맨 숫자 참조  {path.relative_to(ROOT)}: {m.group(0).strip()}")
 
+    # ★ 두 자리가 더 있었다(2026-12-30). 「네 장(6\\~9)」처럼 「장」이 *괄호 앞*에 오면
+    #   위의 꼴에 안 걸리고, 코드 블록 안의 주석(「(3장)」)은 통째로 지워져 안 보인다.
+    #   코드 안에서는 `#chref` 를 쓸 수 없으므로 번호 대신 주제의 이름을 적는다.
+    RANGE = {KO: re.compile(r"장\s*\(\d{1,3}\s*\\?[~–-]\s*\d{1,3}\)"),
+             EN: re.compile(r"chapters\s*\(\d{1,3}\s*(?:to|\\?[~–-])\s*\d{1,3}\)")}
+    for base, pat in ((KO, BARE_KO), (EN, BARE_EN)):
+        for path in [p for p in sorted(base.rglob("*.typ")) if not is_draft(p)]:
+            if path.name in SKIP:
+                continue
+            text = path.read_text(encoding="utf-8")
+            hits = list(RANGE[base].finditer(text))
+            for block in FENCE.finditer(text):
+                hits += pat.finditer(block.group(0))
+            for m in hits:
+                bad += 1
+                print(f"  ⚠️  맨 숫자 참조(괄호·코드)  {path.relative_to(ROOT)}: {m.group(0).strip()}")
+
     # ★ *표·그림* 참조 뒤에는 「이/가」·「은/는」·「을/를」을 붙이지 않는다.
     #   그 참조는 숫자로 끝나서(「표 40.7」) 번호가 바뀌면 받침이 바뀌고, 조사가
     #   틀리게 된다 --- 실제로 「표 40.7가」가 인쇄됐다. 「에」·「에서」처럼 변하지
@@ -88,6 +105,31 @@ def main():
                 bad += 1
                 print(f"  \u26a0\ufe0f  구간에 물결표  {path.relative_to(ROOT)}: "
                       f"{m.group(0).strip()} --- en dash 로 적는다")
+
+    # ★ 부 번호도 글자로 적지 않는다 --- `#partref("storage")` 로 적는다(RFC-0074 §2).
+    #   부를 끼우면 글자로 적은 번호는 *조용히 다른 부*를 가리킨다.
+    #   「0부터」 · 「15부로 이루어진」처럼 부를 가리키지 않는 말은 걸지 않는다.
+    BARE_PART = {KO: re.compile(r"제\s*\d+(?:\s*[–~·]\s*\d+)?\s*부|(?<![\d.+])\d{1,2}부(?=[를가는은의에와 ])(?!로)"),
+                 EN: re.compile(r"\bParts?\s+[IVX]+\b")}
+    PART_ARG = re.compile(r"#(?:partref|partrefs|partrange)\(([^()]*)\)")
+    for base, pat in BARE_PART.items():
+        for path in [p for p in sorted(base.rglob("*.typ")) if not is_draft(p)]:
+            if path.name in SKIP:
+                continue
+            for m in pat.finditer(prose(path)):
+                bad += 1
+                print(f"  ⚠️  글자로 적은 부 번호  {path.relative_to(ROOT)}: {m.group(0).strip()}")
+            for m in PART_ARG.finditer(path.read_text(encoding="utf-8")):
+                for pid in re.findall(r'"([^"]+)"', m.group(1)):
+                    if pid not in PART_IDS:
+                        bad += 1
+                        print(f"  ⚠️  없는 부 id  {path.relative_to(ROOT)}: {pid}")
+    # 등록부의 부 *제목*은 번호를 글자로 갖는다(제목을 읽는 도구가 여럿이다). 자리와 맞는지만 본다.
+    reg_text = (ROOT / "book" / "registry.typ").read_text(encoding="utf-8")
+    for i, (k, e) in enumerate(zip(re.findall(r'ko: "제(\d+)부', reg_text), re.findall(r'en: "Part ([IVX]+)', reg_text)), 1):
+        if int(k) != i or e != roman(i):
+            bad += 1
+            print(f"  ⚠️  부 제목의 번호가 자리와 다르다  registry.typ: {i}번째가 제{k}부 / Part {e}")
 
     # ★ 목록(`#chrefs`)의 장 번호가 오름차순인가.
     #   내림차순이면 두 가지가 걸린다 --- 읽는 사람이 순서를 근거로 짚지 못하고,

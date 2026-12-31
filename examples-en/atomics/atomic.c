@@ -1,5 +1,5 @@
 /* Atomic update — four threads bump one counter, only with an indivisible operation.
-   The race on an unprotected counter was shown by chapter 94's first demo. It is not
+   The race on an unprotected counter was shown by the first demo of the threads chapter. It is not
    mixed into this run: one race makes the whole run undefined, so the atomic counter
    beside it would prove nothing either. */
 #include <stdatomic.h>

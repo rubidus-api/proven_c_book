@@ -27,13 +27,20 @@ import pathlib
 import re
 import sys
 
+from chapters import expand
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # 「자기가 마지막이다」라고 말하는 꼴만 잡는다.
 CLAIM_KO = re.compile(r"(?<![다은는])\s*(이 부의 마지막 장이다|제?\d+부의 마지막 장이다"
-                      r"|== 제?\d+부를 닫으며|== 이 부를 닫으며)")
+                      r"|== 제?\d+부를 닫으며|== 이 부를 닫으며|제?\d+부[^\n가-힣]{0,3}의 마무리다)")
 CLAIM_EN = re.compile(r"(The last chapter of (?:this part|[Pp]art [IVX0-9]+)\."
-                      r"|^== Closing Part [IVX]+)", re.M)
+                      r"|^== Closing Part [IVX]+|\bPart [IVX]+['’]s finish\.)", re.M)
+
+# ★ 「…는 그 두 장으로 닫는다」 --- 뒤의 두 장이 부의 끝이라는 말이다. 짜 보기 장이
+#   끝에 붙은 뒤로 59장에서 거짓이 되었는데 여기서 보지 않았다(2026-12-30).
+TWO_KO = re.compile(r"(그 두 장으로 닫는다)")
+TWO_EN = re.compile(r"(closes with those two chapters)")
 
 
 def parts():
@@ -59,7 +66,8 @@ def main():
             if not path.exists():
                 continue
             name, first, last = next(p for p in ranges if p[1] <= i <= p[2])
-            text = path.read_text(encoding="utf-8")
+            # 부 번호는 `#partref("id")` 로 적혀 있다(RFC-0074) --- 글자로 펴서 본다
+            text = expand(path.read_text(encoding="utf-8"), "ko" if ed == "book" else "en")
             for m in pat.finditer(text):
                 # ★ 「…」 안에 든 것은 *예시*이지 주장이 아니다. 102장이 이 검사가
                 #   무엇을 보는지 설명하며 그 문장을 그대로 인용한다.
@@ -69,6 +77,16 @@ def main():
                     bad += 1
                     print(f"  \u26a0\ufe0f  {path.relative_to(ROOT)}: "
                           f"「{m.group(0).strip()}」 --- {name} 의 마지막은 {last}장이다")
+    for ed, pat in (("book", TWO_KO), ("book-en", TWO_EN)):
+        for i in range(1, ranges[-1][2] + 1):
+            path = ROOT / ed / "chapters" / f"ch{i:03d}.typ"
+            if not path.exists() or not pat.search(path.read_text(encoding="utf-8")):
+                continue
+            name, _, last = next(p for p in ranges if p[1] <= i <= p[2])
+            if last - i != 2:
+                bad += 1
+                print(f"  \u26a0\ufe0f  {path.relative_to(ROOT)}: 「그 두 장으로 닫는다」 --- "
+                      f"{name} 에는 뒤로 {last - i}장이 남았다")
     if bad:
         print(f"check-part-position: 자리에 대한 서술이 낡았다 {bad}건")
         return 1

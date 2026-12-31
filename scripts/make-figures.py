@@ -1817,6 +1817,202 @@ def fig_turing_machine(L):
     out.append(TAIL)
     return "".join(out)
 
+# ── 짜 보기: 한 줄을 읽는 상태 기계 (reading-with-states) ─────
+def fig_split_states(L):
+    """상태 넷을 한 줄로 놓고, 머무는 글자는 위 고리로, 물리치는 길은 아래로."""
+    w, h = 760, 262
+    out = [HEAD.format(w=w, h=h, f=FONT), DEFS]
+    bw, bh, x0, y0 = 112, 54, 18, 92
+    gap = (w - 2 * x0 - 4 * bw) / 3
+    for i, key in enumerate(("before", "digits", "gap", "name")):
+        x = x0 + i * (bw + gap)
+        out.append(box(x, y0, bw, bh, sw=2.6 if key == "name" else 1.6))
+        out.append(text(x + bw / 2, y0 + 23, key.upper(), 12, "bold"))
+        out.append(text(x + bw / 2, y0 + 42, L[key], 10.5))
+        cx = x + bw / 2
+        out.append(f'<path d="M{cx - 20},{y0} C{cx - 34},{y0 - 42} {cx + 34},{y0 - 42} {cx + 20},{y0 - 2}" '
+                   f'fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>')
+        out.append(text(cx, y0 - 40, L[key + "_stay"], 10.5))
+        if i < 3:
+            out.append(arrow(x + bw + 2, y0 + bh / 2, x + bw + gap - 2, y0 + bh / 2))
+            out.append(text(x + bw + gap / 2, y0 + bh / 2 - 8, L[key + "_go"], 10.5))
+        if key in ("before", "digits"):
+            out.append(arrow(cx, y0 + bh + 2, cx, y0 + bh + 44))
+            out.append(text(cx + 6, y0 + bh + 26, L[key + "_no"], 10.5, anchor="start"))
+    out.append(box(x0, y0 + bh + 46, 2 * bw + gap, 30, dash="5 4"))
+    out.append(text(x0 + bw + gap / 2, y0 + bh + 66, L["no"], 11))
+    out.append(text(w / 2, h - 12, L["note"], 11, "bold"))
+    out.append(TAIL)
+    return "".join(out)
+
+
+# ── 「짓기」 부의 그림 다섯 (RFC-0071) ─────────────────────────
+def fig_ring_queue(L):
+    """고리 모양 큐: 끝까지 찬 뒤 앞의 빈칸으로 돌아간다."""
+    w, h = 760, 226
+    out = [HEAD.format(w=w, h=h, f=FONT), DEFS]
+    x0, y, cw, ch, n = 60, 88, 80, 50, 8
+    held = {5: "A", 6: "B", 7: "C", 0: "D"}
+    for i in range(n):
+        x = x0 + i * cw
+        out.append(box(x, y, cw, ch, fill="none" if i in held else "url(#hatch)"))
+        if i in held:
+            out.append(text(x + cw / 2, y + 31, held[i], 17, "bold"))
+        out.append(text(x + cw / 2, y + ch + 17, str(i), 11))
+    fx, nx = x0 + 5.5 * cw, x0 + 1.5 * cw
+    out.append(arrow(fx, y - 34, fx, y - 3))
+    out.append(text(fx, y - 42, L["first"], 11.5, "bold"))
+    out.append(arrow(nx, y - 34, nx, y - 3))
+    out.append(text(nx, y - 42, L["next"], 11.5, "bold"))
+    yb = y + ch + 24
+    out.append(f'<path d="M{x0 + 7.5 * cw},{yb} C{x0 + 7 * cw},{yb + 44} {x0 + cw},{yb + 44} {x0 + 0.5 * cw},{yb + 2}" '
+               'fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>')
+    out.append(text(w / 2, yb + 27, L["wrap"], 11))
+    out.append(text(w / 2, h - 8, L["note"], 11.5, "bold"))
+    out.append(TAIL)
+    return "".join(out)
+
+
+def _cells(out, x, y, value, w1=46, w2=30, h=36, dash=None):
+    """값 칸과 화살표 칸이 붙은 노드 하나."""
+    out.append(box(x, y, w1, h, dash=dash))
+    out.append(box(x + w1, y, w2, h, dash=dash))
+    out.append(text(x + w1 / 2, y + h / 2 + 5, value, 14, "bold"))
+
+
+def fig_list_unlink(L):
+    """리스트에서 하나 빼기: link 는 노드가 아니라 화살표가 든 칸을 가리킨다."""
+    w, h = 760, 306
+    out = [HEAD.format(w=w, h=h, f=FONT), DEFS]
+    step, x0, nw = 152, 128, 76
+    for row, y in (("before", 78), ("after", 206)):
+        out.append(text(16, y - 48, L[row], 12.5, "bold", anchor="start"))
+        out.append(box(22, y, 54, 36))
+        out.append(text(49, y + 54, "head", 11.5))
+        for i, v in enumerate(("40", "30", "20", "10")):
+            x = x0 + i * step
+            _cells(out, x, y, v, dash="5 4" if row == "after" and i == 2 else None)
+            if i == 3:
+                out.append(text(x + 61, y + 23, "×", 15, "bold"))
+        tails = [49] + [x0 + i * step + 61 for i in range(3)]
+        for i, tx in enumerate(tails):
+            tip = x0 + i * step - 3
+            if row == "after" and i == 2:
+                over = x0 + 3 * step + 20
+                out.append(f'<path d="M{tx},{y + 6} C{tx + 40},{y - 44} {over - 30},{y - 44} {over},{y - 3}" '
+                           'fill="none" stroke="#111" stroke-width="2.4" marker-end="url(#a)"/>')
+            elif row == "after" and i == 3:
+                continue
+            else:
+                out.append(arrow(tx, y + 18, tip, y + 18))
+        if row == "before":
+            lx = tails[2]
+            out.append(arrow(lx, y + 76, lx, y + 39))
+            out.append(text(lx + 8, y + 74, L["link"], 11.5, "bold", anchor="start"))
+        else:
+            gx = x0 + 2 * step + nw / 2
+            out.append(text(gx, y + 54, L["gone"], 11.5))
+    out.append(text(w / 2, h - 8, L["note"], 11.5, "bold"))
+    out.append(TAIL)
+    return "".join(out)
+
+
+def _ring(x, y, value, r=19):
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="#111" stroke-width="1.6"/>'
+            + text(x, y + 5, value, 13.5, "bold"))
+
+
+def _edge(x1, y1, x2, y2, r=19):
+    """동그라미 둘의 가장자리를 잇는 선."""
+    d = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
+    ux, uy = (x2 - x1) / d, (y2 - y1) / d
+    return arrow(x1 + ux * r, y1 + uy * r, x2 - ux * (r + 2), y2 - uy * (r + 2), 1.4)
+
+
+def fig_tree_shapes(L):
+    """같은 일곱 수, 넣은 순서만 다른 두 나무."""
+    w, h = 760, 330
+    out = [HEAD.format(w=w, h=h, f=FONT), DEFS]
+    out.append(text(190, 24, L["mixed"], 12.5, "bold"))
+    out.append(text(590, 24, L["sorted"], 12.5, "bold"))
+    at = {50: (190, 66), 30: (105, 136), 70: (275, 136), 20: (62, 206), 40: (148, 206), 60: (232, 206), 80: (318, 206)}
+    for a, b in ((50, 30), (50, 70), (30, 20), (30, 40), (70, 60), (70, 80)):
+        out.append(_edge(*at[a], *at[b]))
+    for v, (x, y) in at.items():
+        out.append(_ring(x, y, str(v)))
+    pts = [(456 + i * 43, 58 + i * 36) for i in range(7)]
+    for a, b in zip(pts, pts[1:]):
+        out.append(_edge(*a, *b, r=17))
+    for i, (x, y) in enumerate(pts):
+        out.append(_ring(x, y, str((i + 2) * 10), 17))
+    out.append(text(190, 262, L["h3"], 12))
+    out.append(text(520, 262, L["h7"], 12))
+    out.append(text(w / 2, h - 10, L["note"], 11.5, "bold"))
+    out.append(TAIL)
+    return "".join(out)
+
+
+def fig_heap_array(L):
+    """배열 한 줄이 곧 나무다: 위는 읽는 법, 아래는 기억에 놓인 모습."""
+    w, h = 760, 346
+    out = [HEAD.format(w=w, h=h, f=FONT), DEFS]
+    v = [9, 7, 8, 4, 1, 2, 3]
+    at = [(380, 44), (220, 112), (540, 112), (140, 180), (300, 180), (460, 180), (620, 180)]
+    for i in range(1, 7):
+        out.append(_edge(*at[(i - 1) // 2], *at[i]))
+    for i, (x, y) in enumerate(at):
+        out.append(_ring(x, y, str(v[i])))
+        left = i in (1, 3, 5)
+        out.append(text(x - 25 if left else x + 25, y - 9, f"[{i}]", 11, anchor="end" if left else "start"))
+    x0, y0, cw = 100, 246, 80
+    for i in range(7):
+        out.append(box(x0 + i * cw, y0, cw, 40))
+        out.append(text(x0 + i * cw + cw / 2, y0 + 26, str(v[i]), 15, "bold"))
+        out.append(text(x0 + i * cw + cw / 2, y0 + 56, f"[{i}]", 11))
+    out.append(text(x0 - 12, y0 + 26, L["items"], 12, anchor="end"))
+    out.append(text(w / 2, h - 10, L["note"], 11.5, "bold"))
+    out.append(TAIL)
+    return "".join(out)
+
+
+def fig_hash_buckets(L):
+    """해시 표: 표가 노드를 갖고, 정렬용 배열은 빌려서 가리키기만 한다."""
+    w, h = 760, 372
+    out = [HEAD.format(w=w, h=h, f=FONT), DEFS]
+    x0, y0, rh = 96, 48, 34
+    chains = {0: ["book"], 1: ["bus", "cake"], 5: ["used book"], 7: ["lunch"]}
+    out.append(text(x0 + 22, y0 - 14, "buckets", 12, "bold"))
+    out.append(text(300, y0 - 14, L["own"], 12, "bold"))
+    where = {}
+    for b in range(8):
+        y = y0 + b * rh
+        out.append(box(x0, y, 44, rh))
+        out.append(text(x0 - 10, y + 22, str(b), 11.5, anchor="end"))
+        x = x0 + 22
+        if b not in chains:
+            out.append(text(x, y + 22, "×", 13))
+            continue
+        for k, name in enumerate(chains[b]):
+            nx = 184 + k * 142
+            out.append(arrow(x, y + rh / 2, nx - 3, y + rh / 2))
+            out.append(box(nx, y + 4, 106, rh - 8))
+            out.append(text(nx + 53, y + 22, name, 12.5, "bold"))
+            where[name] = (nx + 106, y + rh / 2)
+            x = nx + 106
+    ox = 640
+    out.append(text(ox + 25, y0 - 14, "order", 12, "bold"))
+    for i, name in enumerate(("lunch", "book", "bus", "used book", "cake")):
+        y = y0 + 34 + i * 40
+        out.append(box(ox, y, 50, 40))
+        out.append(text(ox + 60, y + 25, str(i), 11.5, anchor="start"))
+        tx, ty = where[name]
+        out.append(f'<line x1="{ox + 6}" y1="{y + 20}" x2="{tx + 5}" y2="{ty}" stroke="#111" stroke-width="1.3" '
+                   'stroke-dasharray="5 4" marker-end="url(#a)"/>')
+    out.append(text(w / 2, h - 34, L["note1"], 11.5))
+    out.append(text(w / 2, h - 12, L["note2"], 11.5, "bold"))
+    out.append(TAIL)
+    return "".join(out)
+
 
 FIGS = {
     "simple-machine": (fig_simple_machine, {
@@ -2572,6 +2768,46 @@ FIGS = {
                    super="the first field, superclass, points to the parent record",
                    note1="hatched parts follow the parents' layout --- a derived record starts with its parent record's exact shape",
                    note2="so my widget class read as a Core class still has the right front part"),
+    }),
+    "split-states": (fig_split_states, {
+        "ko": dict(before="아직 시작 전", digits="금액을 읽는 중", gap="사이의 빈칸", name="이름을 읽는 중",
+                   before_stay="빈칸", digits_stay="숫자", gap_stay="빈칸", name_stay="무엇이든",
+                   before_go="숫자", digits_go="빈칸", gap_go="빈칸 아닌 것",
+                   before_no="그 밖의 글자", digits_no="그 밖의 글자, 너무 큰 수",
+                   no="물리친다", note="줄이 끝났을 때 NAME 에 있어야 성공이다. 다른 곳에 있으면 물리친다"),
+        "en": dict(before="not started", digits="reading the amount", gap="spaces between", name="reading the name",
+                   before_stay="space", digits_stay="digit", gap_stay="space", name_stay="anything",
+                   before_go="digit", digits_go="space", gap_go="not a space",
+                   before_no="anything else", digits_no="anything else, or too large",
+                   no="turned away", note="when the line ends it must be in NAME; anywhere else, it is turned away"),
+    }),
+    "ring-queue": (fig_ring_queue, {
+        "ko": dict(first="first: 다음에 꺼낼 자리", next="다음에 넣을 자리 (5 + 4) % 8 = 1", wrap="7 다음은 0이다",
+                   note="A, B, C, D 의 순서로 나온다. 비어 있을 때와 가득 찼을 때를 가르는 것은 count 다"),
+        "en": dict(first="first: the next to come out", next="where the next goes: (5 + 4) % 8 = 1", wrap="after 7 comes 0",
+                   note="They come out as A, B, C, D. What tells empty from full is count"),
+    }),
+    "list-unlink": (fig_list_unlink, {
+        "ko": dict(before="빼기 전", after="20을 뺀 뒤", link="link: 30의 화살표가 든 칸을 가리킨다", gone="돌려준다",
+                   note="*link = gone->next; 가 굵은 화살표 하나를 바꾼다. 첫 노드를 뺄 때는 link 가 head 를 가리킬 뿐이다"),
+        "en": dict(before="before", after="after removing 20", link="link: points at the cell holding 30's arrow", gone="given back",
+                   note="*link = gone->next; changes the one thick arrow. To remove the first node, link simply points at head"),
+    }),
+    "tree-shapes": (fig_tree_shapes, {
+        "ko": dict(mixed="50 30 70 20 40 60 80 순서로 넣었다", sorted="20 30 40 … 80 순서로 넣었다", h3="높이 3", h7="높이 7",
+                   note="왼쪽은 작은 것, 오른쪽은 큰 것이라는 약속은 둘 다 지킨다. 다른 것은 높이뿐이다"),
+        "en": dict(mixed="put in as 50 30 70 20 40 60 80", sorted="put in as 20 30 40 … 80", h3="height 3", h7="height 7",
+                   note="Both keep the promise, smaller to the left and larger to the right. Only the height differs"),
+    }),
+    "heap-array": (fig_heap_array, {
+        "ko": dict(items="items", note="i 의 부모는 (i - 1) / 2, 자식은 2 * i + 1 과 2 * i + 2. 화살표는 어디에도 적혀 있지 않다"),
+        "en": dict(items="items", note="the parent of i is (i - 1) / 2, its children 2 * i + 1 and 2 * i + 2; the arrows are stored nowhere"),
+    }),
+    "hash-buckets": (fig_hash_buckets, {
+        "ko": dict(own="표가 소유하는 기록", note1="bus 와 cake 는 같은 칸에 걸려 한 줄로 이어진다",
+                   note2="실선은 소유, 점선은 빌린 것이다. 돌려주는 일은 실선을 따라 한 번만 한다"),
+        "en": dict(own="the items the table owns", note1="bus and cake fall in the same bucket, so they hang on one chain",
+                   note2="solid arrows own, dashed ones borrow; giving back follows the solid arrows, once"),
     }),
 }
 

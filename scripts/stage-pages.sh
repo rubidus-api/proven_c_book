@@ -14,6 +14,7 @@
 #     <lang>/index.html     그 언어의 홈          (make-home.sh)
 #     <lang>/book/          웹판                  (build-html.sh)
 #     <lang>.html · <lang>/<쪽>.html   옛 주소의 넘김 쪽 --- 낼 때마다 여기서 만든다(DS-G4)
+#     <lang>/book/ch33.html …   번호로 된 옛 주소의 넘김 쪽(RFC-0067)
 #
 #   여기서는 모으고 확인만 한다. 아무것도 올리지 않는다.
 set -eu
@@ -46,8 +47,7 @@ cp docs/style-specimen.pdf "$out/"
 cp -R build/front/. "$out/"
 : > "$out/.nojekyll"
 
-# 4. 옛 주소: v0.111.1 까지 웹판 쪽은 <lang>/<쪽>.html 이었다. 그 자리에 새 쪽으로 넘기는 쪽을 둔다.
-#    <lang>/index.html 은 이제 그 언어의 홈이므로 건드리지 않는다.
+# 4. 견본의 파비콘과, 뿌리에 있던 견본의 옛 주소. 나머지 옛 주소는 4b 가 표(docs/old-pages.tsv)대로 만든다(DS-G4).
 kit=$(. "$root/scripts/ws-tools.sh"; doc_kit)
 python3 - "$kit/tools" "$out" <<'PY'
 import pathlib, sys
@@ -61,27 +61,16 @@ if (out / "assets" / icon).read_bytes() != pathlib.Path("docs/assets", icon).rea
 spec = out / "ko/book/style-specimen.html"
 spec.write_text(spec.read_text(encoding="utf-8").replace(
     "</head>", favicon_link(icon, "../../") + "</head>", 1), encoding="utf-8")
-n = 0
-for lang in ("ko", "en"):
-    for page in sorted((out / lang / "book").glob("*.html")):
-        if page.name == "index.html":
-            continue
-        old = out / lang / page.name
-        if old.exists():
-            raise SystemExit(f"stage-pages: {old} 가 이미 있다 --- 넘김 쪽이 진짜 쪽을 덮을 뻔했다")
-        old.write_text(redirect(f"book/{page.name}", favicon_link(icon, "../")), encoding="utf-8")
-        n += 1
 (out / "style-specimen.html").write_text(
     redirect("ko/book/style-specimen.html", favicon_link(icon)), encoding="utf-8")
-print(f"stage-pages: 옛 주소 넘김 쪽 {n + 1}개")
 PY
 
-# 4b. 검색 엔진: canonical · hreflang 을 절대 주소로 적고, 번호가 밀려 사라진 부록 쪽(docs/old-pages.tsv)의 넘김 쪽을 만든다
+# 4b. 옛 주소(번호로 된 쪽 이름, RFC-0067)의 넘김 쪽을 만들고, 검색 엔진이 읽는 canonical · hreflang 을 절대 주소로 적는다
 python3 scripts/pages-head.py "$out" || { echo "stage-pages: canonical · 옛 주소 처리 실패" >&2; exit 1; }
 
 # 5. 체계 검사(DS-G12): 언어 고르기 · 언어의 홈 · 웹판 자리 · 옛 주소가 살아 있는가
 python3 "$kit/tools/check_layout.py" "$out" --langs ko,en \
-  --old index.html --old en.html --old ko/ch16.html --old en/ch16.html --old ko/answers.html --old ko/sec103.html --old en/sec103.html --old style-specimen.html >&2 \
+  --old index.html --old en.html --old ko/ch16.html --old en/ch16.html --old ko/book/ch16.html --old en/book/ch121.html --old ko/book/ex06.html --old ko/book/sec131.html --old ko/answers.html --old ko/sec103.html --old en/sec103.html --old style-specimen.html >&2 \
   || { echo "stage-pages: 체계 검사 실패" >&2; exit 1; }
 find "$out" -name __pycache__ -prune -exec rm -rf {} +
 

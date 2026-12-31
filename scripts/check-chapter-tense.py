@@ -32,8 +32,9 @@ SKIP = {"lib.typ", "registry.typ", "style.typ", "main.typ", "style-specimen.typ"
 REF = r'#chref\("([a-z0-9-]+)"[^()]*\)(?:/\*\*/)?'
 # 조사·따옴표·강조 기호 몇 글자까지는 「바로 붙었다」고 본다.
 PAST_KO = re.compile(REF + r"(?:에서|에)\s*\*?(?:이미\s*)?(본|보았|봤|배운|배웠|다룬|다뤘|다루었|만난|만났|"
-                     r"말한|말했|쓴|썼|만든|만들었|익힌|살핀|살폈|읽은|읽었|세운|세웠|미뤄 둔|약속한)(?!다)")
+                     r"말한|말했|쓴|썼|만든|만들었|익힌|살핀|살폈|읽은|읽었|세운|세웠|미뤄 둔|약속한)(?!(?<=[본룬난한쓴든힌핀은운둔])다)")
 # ★ 「본다」·「다룬다」는 지금 시제다 --- 뒷장을 가리켜도 맞는 말이라 잡지 않는다.
+#   「보았다」·「배웠다」는 지난 일이다. 한때 `(?!다)` 가 이것까지 뺐다(60장이 73장을 「보았다」고 적은 채 통과했다).
 FUTURE_KO = re.compile(REF + r"(?:에서|에)\s*\*?(볼|보게|배울|다룰|다루게|만날|만나게|쓸|쓰게|만들|살필|읽을|세울|갚|돌아온다|이어진다)(?![가-힣])")
 NEXT_KO = re.compile(r"(?:바로\s*)?다음 장(?:\(|인\s*|,\s*)" + REF)
 PREV_KO = re.compile(r"(?:바로\s*)?(?:앞|지난|직전) 장(?:\(|인\s*|,\s*)" + REF)
@@ -42,6 +43,7 @@ PREV_KO = re.compile(r"(?:바로\s*)?(?:앞|지난|직전) 장(?:\(|인\s*|,\s*)
 PAST_EN = re.compile(r"(?:(?:(?:\b(?:we|you|I)\s+(?:\w+\s+)?(?:saw|met|learned|learnt|covered|built|read|used))"
                      r"|(?:\b(?:as|already|was|were|been|just)\s+(?:seen|met|learned|learnt|covered|built|introduced|described|discussed)))"
                      r"(?:\s+\w+){0,3}?\s+(?:back\s+)?in\s+)" + REF
+                     + r"|\bseen in\s+" + REF
                      + r"|\bAs\s+" + REF + r"\s+(?:showed|taught|explained)\b", re.I)
 FUTURE_EN = re.compile(r"(?:(?:will|shall)\s+(?:see|meet|learn|cover|build|read|use|return to)(?:\s+\w+){0,3}\s+in\s+)" + REF
                        + r"|" + REF + r"\s+(?:will|takes up|returns to)\b"
@@ -123,6 +125,9 @@ def self_test():
         (f'바로 다음 장(#chref("{c}"))이다', 1.0, "ko", 1),        # 두 장 뒤를 「다음 장」
         (f'#chref("{a}")에서 본 대로다', 2.0, "ko", 0),
         (f'다음 장(#chref("{b}"))에서', 1.0, "ko", 0),
+        (f'#chref("{c}")에서 보았다', 2.0, "ko", 1),              # 「보았다」도 지난 일
+        (f'#chref("{c}")에서 본다', 2.0, "ko", 0),
+        (f'the corruption seen in #chref("{c}")', 2.0, "en", 1),
         (f'as we saw in #chref("{c}")', 2.0, "en", 1),
         (f'the next chapter (#chref("{b}"))', 1.0, "en", 0),
         (f'we will see it in #chref("{a}")', 2.0, "en", 1),

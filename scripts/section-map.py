@@ -27,7 +27,7 @@ import pathlib
 import re
 import sys
 
-from chapters import IDS
+from chapters import IDS, expand_parts
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KO = ROOT / "book" / "chapters"
@@ -53,7 +53,7 @@ MEASURE = ("실측", "재어", "측정", "밀리초", " ms", "어셈블리")
 
 def parse_chapter(path):
     n = int(re.match(r"ch(\d+)\.typ$", path.name).group(1))
-    text = path.read_text(encoding="utf-8")
+    text = expand_parts(path.read_text(encoding="utf-8"))
     tm = re.search(r"^=\s+(.+)$", text, re.M)
     ch_title = tm.group(1).strip() if tm else path.stem
 

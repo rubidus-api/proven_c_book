@@ -1,4 +1,4 @@
-[한국어](README.md) | **English** — **Proven C Book v0.114.3** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.3/proven_c_book-v0.114.3-en.pdf) · [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.3/proven_c_book-v0.114.3-ko.pdf) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.3/proven_c_book-v0.114.3-en-html.zip) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.3/proven_c_book-v0.114.3-ko-html.zip) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/)
+[한국어](README.md) | **English** — **Proven C Book v0.120.0** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-en.pdf) · [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-ko.pdf) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-en-html.zip) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-ko-html.zip) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/)
 
 # Proven C Book — An Introduction to Modern C with the Proven C Library
 
@@ -6,6 +6,7 @@
 For a first-time programmer, the book builds a foundation in the machine and the
 language. For readers who have finished an introductory text, it connects that
 foundation to memory management, error handling, libraries and project structure.
+The aim is that a reader who follows from the front can write small programs alone.
 
 > You have learned pointers and structs. Who keeps track of string lengths now?
 > Who frees the memory? When a function fails, what happens to the original data?
@@ -15,16 +16,16 @@ foundation to memory management, error handling, libraries and project structure
 > [proven C library](https://github.com/rubidus-api/proven_c_lib) and comparative
 > examples to show **how those rules inform program design**.
 
-- **Current edition**: v0.114.3 — **draft**
-- **Download the PDF** — [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.3/proven_c_book-v0.114.3-en.pdf) · [Korean PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.3/proven_c_book-v0.114.3-ko.pdf) (GitHub release)
-- **HTML edition (zip)** — [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.3/proven_c_book-v0.114.3-en-html.zip) · [Korean](https://github.com/rubidus-api/proven_c_book/releases/download/v0.114.3/proven_c_book-v0.114.3-ko-html.zip) (web edition, fonts, licences; unzip and open `en/book/index.html` or `ko/book/index.html`)
+- **Current edition**: v0.120.0 — **draft**
+- **Download the PDF** — [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-en.pdf) · [Korean PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-ko.pdf) (GitHub release)
+- **HTML edition (zip)** — [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-en-html.zip) · [Korean](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-ko-html.zip) (web edition, fonts, licences; unzip and open `en/book/index.html` or `ko/book/index.html`)
 - **Read on the web** — [English](https://rubidus-api.github.io/proven_c_book/en/) · [한국어](https://rubidus-api.github.io/proven_c_book/ko/)
 - **Style specimen** — every device the book uses, gathered in one place, with each
   element labelled by its own name (CSS selector on the web, function name in the
   typeset edition). Updated with the web edition at each release:
   [web](https://rubidus-api.github.io/proven_c_book/ko/book/style-specimen.html) ·
   [PDF](https://rubidus-api.github.io/proven_c_book/ko/book/style-specimen.pdf)
-- 15 parts, 121 chapters, appendices A–Q and an index — 1,842 pages in English, 1,708 in Korean
+- 17 parts, 138 chapters, appendices A–R and an index — 2,066 pages in English, 1,920 in Korean
 - The change log lives in [CHANGELOG.md](CHANGELOG.md).
 
 ## Background
@@ -35,7 +36,7 @@ The step after the introduction is hard too. There are many introductions to C, 
 
 The Proven C Book is a C textbook for readers learning C for the first time and for readers who have finished an introductory book. It takes the current standard, C23 (ISO/IEC 9899:2024), as its default, builds a solid foundation, and carries on to writing real programs and organizing projects: building one small tool in plain C from start to finish, solving the same problem with three designs and comparing them, and splitting a program into files and testing it. It is not a field-specific guide to finishing a GUI or web application; it lays the foundation such programs stand on: memory management, error handling, building and testing.
 
-One aim runs through the whole book: to give readers the footing to use C more safely, to state their intent clearly in code, and to draw the line between safety and performance for themselves. The proven C library, introduced in the later part of the book (Part 14), starts from the same aim. It carries conventions that recent systems languages have established into C23, adopting C23 wholeheartedly to do so: allocators passed explicitly, strings and views that carry their length, errors returned as values, and checked integer arithmetic. That shared aim is why the two appear in one book. The conventions apply equally to code that does not use proven.
+One aim runs through the whole book: to give readers the footing to use C more safely, to state their intent clearly in code, and to draw the line between safety and performance for themselves. The proven C library, introduced in the later part of the book (Part XVI), starts from the same aim. It carries conventions that recent systems languages have established into C23, adopting C23 wholeheartedly to do so: allocators passed explicitly, strings and views that carry their length, errors returned as values, and checked integer arithmetic. That shared aim is why the two appear in one book. The conventions apply equally to code that does not use proven.
 
 ## Beyond the first C textbook
 
@@ -52,8 +53,8 @@ input conditions, its result and its promises when it fails.
 | Who allocates memory, and who frees it? | Lifetimes, ownership, allocators and arenas that group allocations with a shared lifetime |
 | How do strings and arrays keep track of their size? | Length and capacity, views that refer to data without copying it, and containers |
 | What remains when a function fails? | Returning errors as values and preserving the original state on failure |
-| What changes when the same problem is designed differently? | [Three small JSON implementations](https://rubidus-api.github.io/proven_c_book/en/book/ch116.html): plain C, proven, and an explicit stack for nesting |
-| How do separate files become a maintainable project? | [Builds and tests](https://rubidus-api.github.io/proven_c_book/en/book/ch118.html): headers, dependencies, public and internal boundaries, and regression tests |
+| What changes when the same problem is designed differently? | [Three small JSON implementations](https://rubidus-api.github.io/proven_c_book/en/book/proven-json.html): plain C, proven, and an explicit stack for nesting |
+| How do separate files become a maintainable project? | [Builds and tests](https://rubidus-api.github.io/proven_c_book/en/book/build-test.html): headers, dependencies, public and internal boundaries, and regression tests |
 
 For readers who want to keep developing in C, these connections provide a next
 step. C++ is a separate language to choose according to a project's needs and
@@ -62,30 +63,28 @@ memory management, error handling and modules within C.
 
 ## Who it is for, and how to read it
 
-- **New to programming:** read from the beginning. The first two parts introduce
-  the machine and its representations; [Hello world](https://rubidus-api.github.io/proven_c_book/en/book/ch16.html) in Part III
-  introduces the first program.
+- **New to programming:** read from the beginning. In Part II, [First steps](https://rubidus-api.github.io/proven_c_book/en/book/first-run.html),
+  you run programs with nothing but a browser, learn to turn a problem into code, and finish one small program.
+  From there on, type the examples in as you read.
 - **Finished a first C book:** revisit pointers, lifetimes and conversions, then
-  move to [the plain-C `sumcsv` project](https://rubidus-api.github.io/proven_c_book/en/book/ch100.html), library design in Part XIV and [project structure](https://rubidus-api.github.io/proven_c_book/en/book/ch118.html).
+  move to [the plain-C `sumcsv` project](https://rubidus-api.github.io/proven_c_book/en/book/sumcsv-spec.html), library design in Part XVI and [project structure](https://rubidus-api.github.io/proven_c_book/en/book/build-test.html).
   Each chapter states its prerequisites.
 - **Already using C:** look up a rule or a design choice you want to understand
-  better. The dependency map and glossary help you find the background you need.
+  better. If you do not know what to look for, start from [Finding by task and by symptom](https://rubidus-api.github.io/proven_c_book/en/book/apx-find.html) (appendix R). The dependency map and glossary help you find the background you need.
 
 Every chapter opens with prerequisites, a look back, learning goals and the
 questions it will answer. Explanations are interspersed with questions and answers,
 common misconceptions, real cases and counter-examples, so readers see both the
 conditions of a rule and what changes when those conditions are broken.
 
-**Each part has exercises, with answers at the end of the book.** There are 672 in all --- 251 concept, 277 applied and
-144 write; 258 ★, 312 ★★ and 102 ★★★ --- and each part ends with "Mixed practice", which does not name the chapter. The
-reference answers to the write problems are built and run examples in `examples-en/exercises/`. Reading in order means
-fifteen chapters of background before the first program. Readers who prefer to see
-code first can start with Hello world and return to earlier chapters for unfamiliar
-concepts.
+**Each part has exercises, with answers at the end of the book.** There are 760 in all --- 272 concept, 299 applied and
+189 write; 288 ★, 357 ★★ and 115 ★★★ --- and each part ends with "Mixed practice", which does not name the chapter. The
+reference answers to the write problems are built and run examples in `examples-en/exercises/`. Readers who prefer to
+start with code can begin at Part II, First steps, and come back to the background in Part I later.
 
 ## Design habits illustrated with proven
 
-Part XIV uses the [proven C library](https://github.com/rubidus-api/proven_c_lib) to
+Part XVI uses the [proven C library](https://github.com/rubidus-api/proven_c_lib) to
 show how recurring C problems can be handled through a common API. The library's
 backbone is five ideas.
 
@@ -115,34 +114,38 @@ one library's API.
 
 proven cannot prevent every lifetime violation or use of the wrong allocator.
 The verification scope of the bundled snapshot and considerations for adoption
-are covered in [the introduction to proven](https://rubidus-api.github.io/proven_c_book/en/book/ch107.html) and
-[the library's boundaries](https://rubidus-api.github.io/proven_c_book/en/book/ch115.html).
+are covered in [the introduction to proven](https://rubidus-api.github.io/proven_c_book/en/book/proven-start.html) and
+[the library's boundaries](https://rubidus-api.github.io/proven_c_book/en/book/proven-edges.html).
 
 ## What is inside
 
 | Parts | What it does | Chapters like these |
 | --- | --- | --- |
-| I–II | How a computer is actually built | The ladder of registers and caches / IEEE 754 as a contract / Characters and text — scars inside the standard |
-| III–IV | The first program and a minimal toolbox | Hello world / The landscape of working C compilers |
-| V–VI | Declarations, values, control flow | **The map of types — how the standard divides them** / Implicit conversions — promotion and the usual arithmetic conversions / Loops and invariants |
-| VII | **Memory** | Pointers / Null — the three siblings handled properly / The rules of pointers: alignment and provenance / Multidimensional arrays / Lifetime and storage duration |
-| VIII–IX | The shape of data, and the deep corners | Unions and representation / Floating point as approximation / **Undefined behaviour** |
-| X | Composition | **The world of names — four name spaces and three axes** / **Handling name collisions — from prefixes to `namespace`** / The preprocessor and translation phases / Functions as values |
-| XI | **Object orientation imitated in C** | Building the table --- polymorphism and inheritance / Dynamic virtual tables --- building, sealing and looking up / The cost of an indirect call --- measuring, reducing, guarding / Objects built in C --- systems and papers |
-| XII | **The standard library, closely read** | Streams in practice / Signals / Non-local jumps / Locales (two chapters) / Wide characters (two chapters) / Unicode in practice / Inside the allocator |
-| XIII | **Building one program in plain C: `sumcsv`** | From a request to a specification / Parser and boundary policies / Summing without overflow / I/O boundaries / Splitting files, Makefile, golden and regression tests / Friction when requirements grow |
-| XIV | **Library design with proven** | Five bugs still shipping after 50 years / Errors are values / Allocation is a parameter / Writing it three ways — a small JSON reader |
-| XV | Continuing into practice | C in practice / Builds and tests — the structure of a shared project / How the work gets done / The embedded toolbox / Modern C, gathered up |
+| I, III | How a computer is actually built | The ladder of registers and caches / IEEE 754 as a contract / Characters and text — scars inside the standard |
+| II | **First steps: from a problem to code** | Counting out change / Doing it again / Printing shapes / Splitting the work / Finishing one, and what to do when stuck |
+| IV–V | The first program and a minimal toolbox | Hello world / The landscape of working C compilers |
+| VI–VII | Declarations, values, control flow | **The map of types — how the standard divides them** / Implicit conversions — promotion and the usual arithmetic conversions / Loops and invariants / Workshop — flags and menus |
+| VIII | **Memory** | Pointers / Null — the three siblings handled properly / The rules of pointers: alignment and provenance / Multidimensional arrays / Lifetime and storage duration / Workshop — a machine that reads one line |
+| IX | The shape of data | Structs / Unions and representation / Workshop — keep together what travels together |
+| X | **Building with pointers and structs** | Stacks and queues / Linked lists / Trees / Heaps / Hash tables |
+| XI | The deep corners | Floating point as approximation / **Undefined behaviour** / Governing memory |
+| XII | Composition | **The world of names — four name spaces and three axes** / **Handling name collisions — from prefixes to `namespace`** / The preprocessor and translation phases / Functions as values / Workshop — splitting into files |
+| XIII | **Object orientation imitated in C** | Building the table --- polymorphism and inheritance / Dynamic virtual tables --- building, sealing and looking up / The cost of an indirect call --- measuring, reducing, guarding / Objects built in C --- systems and papers |
+| XIV | **The standard library, closely read** | Streams in practice / Signals / Non-local jumps / Locales (two chapters) / Wide characters (two chapters) / Unicode in practice / Inside the allocator |
+| XV | **Building one program in plain C: `sumcsv`** | From a request to a specification / Parser and boundary policies / Summing without overflow / I/O boundaries / Splitting files, Makefile, golden and regression tests / Friction when requirements grow |
+| XVI | **Library design with proven** | Five bugs still shipping after 50 years / Errors are values / Allocation is a parameter / Writing it three ways — a small JSON reader |
+| XVII | Continuing into practice | C in practice / Builds and tests — the structure of a shared project / How the work gets done / The embedded toolbox / Modern C, gathered up |
 
-The seventeen appendices include reference material on operators, `printf`/`scanf`
+The eighteen appendices include reference material on operators, `printf`/`scanf`
 formats, implicit conversions, further reading and the C grammar in EBNF, plus
 a standard-library reference and a C23 summary. The hardware-oriented group covers
 reading dumps, executable formats, C without an OS, booting, interconnects, disk
-layout, measurements and memory-management hardware.
+layout, measurements and memory-management hardware. The last one **finds the chapter
+from what you want to do, or from the error message on the screen**.
 
 ## What makes it different
 
-- **Output comes from the examples.** All 380 listings have their execution output
+- **Output comes from the examples.** All 504 listings have their execution output
   captured by verification scripts. The book records full verification under GCC 14
   and cross-checks under Clang 22.1, with reasons for the 5 cross-check skips in
   [the skip list](docs/example-cross-skip.tsv).
@@ -221,6 +224,9 @@ vendor/      A snapshot of the proven library (for linking the listings)
 
 Ask about the content on the [Q&A board (Discussions)](https://github.com/rubidus-api/proven_c_book/discussions/categories/q-a),
 or report an incorrect explanation or typo in an [issue](https://github.com/rubidus-api/proven_c_book/issues).
+Please also say where you got stuck while reading or writing a program. It need not be a mistake in the book; knowing
+which section you stopped at is enough to help the next edition. There is an issue form for it ("Where I got stuck"),
+and if you have no account, the mail address below works too.
 Korean and English are both welcome. The author responds as time allows and
 keeps a record of answers and corrections.
 

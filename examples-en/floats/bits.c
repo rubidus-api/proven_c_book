@@ -1,5 +1,5 @@
 /* Opening up a real number — how sign, exponent and fraction really sit in it.
-   Type punning goes through memcpy, not a union (the rule of chapters 49 and 56). */
+   Type punning goes through memcpy, not a union (the strict aliasing rule). */
 #include <inttypes.h>
 #include <math.h>
 #include <stdio.h>
