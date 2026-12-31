@@ -49,7 +49,7 @@ DEVICES = [
 ]
 
 RECAP_EXEMPT = {"intro", "wrapup",
-                "first-run", "count-change", "ask-and-decide", "keep-asking",
+                "count-change", "ask-and-decide", "keep-asking",
                 "draw-shapes", "many-at-once", "split-the-work", "finish-one",
                 "flags-and-menus", "reading-with-states", "grouping-data", "splitting-files"}
 

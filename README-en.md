@@ -1,4 +1,4 @@
-[한국어](README.md) | **English** — **Proven C Book v0.120.0** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-en.pdf) · [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-ko.pdf) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-en-html.zip) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-ko-html.zip) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/)
+[한국어](README.md) | **English** — **Proven C Book v0.121.0** — [Pages](https://rubidus-api.github.io/proven_c_book/) — [PDF(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.121.0/proven_c_book-v0.121.0-en.pdf) · [PDF(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.121.0/proven_c_book-v0.121.0-ko.pdf) · [HTML.zip(en)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.121.0/proven_c_book-v0.121.0-en-html.zip) · [HTML.zip(ko)](https://github.com/rubidus-api/proven_c_book/releases/download/v0.121.0/proven_c_book-v0.121.0-ko-html.zip) · [Web(en)](https://rubidus-api.github.io/proven_c_book/en/) · [웹(ko)](https://rubidus-api.github.io/proven_c_book/ko/)
 
 # Proven C Book — An Introduction to Modern C with the Proven C Library
 
@@ -16,16 +16,16 @@ The aim is that a reader who follows from the front can write small programs alo
 > [proven C library](https://github.com/rubidus-api/proven_c_lib) and comparative
 > examples to show **how those rules inform program design**.
 
-- **Current edition**: v0.120.0 — **draft**
-- **Download the PDF** — [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-en.pdf) · [Korean PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-ko.pdf) (GitHub release)
-- **HTML edition (zip)** — [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-en-html.zip) · [Korean](https://github.com/rubidus-api/proven_c_book/releases/download/v0.120.0/proven_c_book-v0.120.0-ko-html.zip) (web edition, fonts, licences; unzip and open `en/book/index.html` or `ko/book/index.html`)
+- **Current edition**: v0.121.0 — **draft**
+- **Download the PDF** — [English PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.121.0/proven_c_book-v0.121.0-en.pdf) · [Korean PDF](https://github.com/rubidus-api/proven_c_book/releases/download/v0.121.0/proven_c_book-v0.121.0-ko.pdf) (GitHub release)
+- **HTML edition (zip)** — [English](https://github.com/rubidus-api/proven_c_book/releases/download/v0.121.0/proven_c_book-v0.121.0-en-html.zip) · [Korean](https://github.com/rubidus-api/proven_c_book/releases/download/v0.121.0/proven_c_book-v0.121.0-ko-html.zip) (web edition, fonts, licences; unzip and open `en/book/index.html` or `ko/book/index.html`)
 - **Read on the web** — [English](https://rubidus-api.github.io/proven_c_book/en/) · [한국어](https://rubidus-api.github.io/proven_c_book/ko/)
 - **Style specimen** — every device the book uses, gathered in one place, with each
   element labelled by its own name (CSS selector on the web, function name in the
   typeset edition). Updated with the web edition at each release:
   [web](https://rubidus-api.github.io/proven_c_book/ko/book/style-specimen.html) ·
   [PDF](https://rubidus-api.github.io/proven_c_book/ko/book/style-specimen.pdf)
-- 17 parts, 138 chapters, appendices A–R and an index — 2,066 pages in English, 1,920 in Korean
+- 17 parts, 137 chapters, appendices A–R and an index — 2,055 pages in English, 1,912 in Korean
 - The change log lives in [CHANGELOG.md](CHANGELOG.md).
 
 ## Background
@@ -63,9 +63,9 @@ memory management, error handling and modules within C.
 
 ## Who it is for, and how to read it
 
-- **New to programming:** read from the beginning. In Part II, [First steps](https://rubidus-api.github.io/proven_c_book/en/book/first-run.html),
-  you run programs with nothing but a browser, learn to turn a problem into code, and finish one small program.
-  From there on, type the examples in as you read.
+- **New to programming:** read from the beginning. From [Hello, world](https://rubidus-api.github.io/proven_c_book/en/book/hello.html) in Part III on, type the examples in
+  as you read. Once you know the syntax and memory, Part IX, [Writing programs](https://rubidus-api.github.io/proven_c_book/en/book/count-change.html), teaches you to turn
+  a problem into code, and you finish one small program.
 - **Finished a first C book:** revisit pointers, lifetimes and conversions, then
   move to [the plain-C `sumcsv` project](https://rubidus-api.github.io/proven_c_book/en/book/sumcsv-spec.html), library design in Part XVI and [project structure](https://rubidus-api.github.io/proven_c_book/en/book/build-test.html).
   Each chapter states its prerequisites.
@@ -77,10 +77,11 @@ questions it will answer. Explanations are interspersed with questions and answe
 common misconceptions, real cases and counter-examples, so readers see both the
 conditions of a rule and what changes when those conditions are broken.
 
-**Each part has exercises, with answers at the end of the book.** There are 760 in all --- 272 concept, 299 applied and
-189 write; 288 ★, 357 ★★ and 115 ★★★ --- and each part ends with "Mixed practice", which does not name the chapter. The
+**Each part has exercises, with answers at the end of the book.** There are 757 in all --- 271 concept, 298 applied and
+188 write; 285 ★, 356 ★★ and 116 ★★★ --- and each part ends with "Mixed practice", which does not name the chapter. The
 reference answers to the write problems are built and run examples in `examples-en/exercises/`. Readers who prefer to
-start with code can begin at Part II, First steps, and come back to the background in Part I later.
+start with code can begin at Part III with Hello, world, and come back to the background in Parts I and II later. If you already
+know the syntax, try Part IX, Writing programs.
 
 ## Design habits illustrated with proven
 
@@ -121,12 +122,12 @@ are covered in [the introduction to proven](https://rubidus-api.github.io/proven
 
 | Parts | What it does | Chapters like these |
 | --- | --- | --- |
-| I, III | How a computer is actually built | The ladder of registers and caches / IEEE 754 as a contract / Characters and text — scars inside the standard |
-| II | **First steps: from a problem to code** | Counting out change / Doing it again / Printing shapes / Splitting the work / Finishing one, and what to do when stuck |
-| IV–V | The first program and a minimal toolbox | Hello world / The landscape of working C compilers |
-| VI–VII | Declarations, values, control flow | **The map of types — how the standard divides them** / Implicit conversions — promotion and the usual arithmetic conversions / Loops and invariants / Workshop — flags and menus |
-| VIII | **Memory** | Pointers / Null — the three siblings handled properly / The rules of pointers: alignment and provenance / Multidimensional arrays / Lifetime and storage duration / Workshop — a machine that reads one line |
-| IX | The shape of data | Structs / Unions and representation / Workshop — keep together what travels together |
+| I–II | How a computer is actually built | The ladder of registers and caches / IEEE 754 as a contract / Characters and text — scars inside the standard |
+| III–IV | The first program and a minimal toolbox | Hello world / The landscape of working C compilers |
+| V–VI | Declarations, values, control flow | **The map of types — how the standard divides them** / Implicit conversions — promotion and the usual arithmetic conversions / Loops and invariants |
+| VII | **Memory** | Pointers / Null — the three siblings handled properly / The rules of pointers: alignment and provenance / Multidimensional arrays / Lifetime and storage duration |
+| VIII | The shape of data | Structs / Unions and representation / Data layout |
+| IX | **Writing programs: from a problem to code** | Counting out change / Doing it again / Splitting the work / Finishing one, and what to do when stuck / Flags and menus / A machine that reads one line / Keep together what travels together |
 | X | **Building with pointers and structs** | Stacks and queues / Linked lists / Trees / Heaps / Hash tables |
 | XI | The deep corners | Floating point as approximation / **Undefined behaviour** / Governing memory |
 | XII | Composition | **The world of names — four name spaces and three axes** / **Handling name collisions — from prefixes to `namespace`** / The preprocessor and translation phases / Functions as values / Workshop — splitting into files |
@@ -145,7 +146,7 @@ from what you want to do, or from the error message on the screen**.
 
 ## What makes it different
 
-- **Output comes from the examples.** All 504 listings have their execution output
+- **Output comes from the examples.** All 500 listings have their execution output
   captured by verification scripts. The book records full verification under GCC 14
   and cross-checks under Clang 22.1, with reasons for the 5 cross-check skips in
   [the skip list](docs/example-cross-skip.tsv).

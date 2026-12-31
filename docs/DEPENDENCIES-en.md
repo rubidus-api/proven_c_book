@@ -7,8 +7,8 @@ Re-run it whenever the manuscript changes.
 
 ![Dependencies between chapters](dependency-graph-en.svg)
 
-- Chapters: **138**
-- Dependencies: **324**
+- Chapters: **137**
+- Dependencies: **330**
 - Chapters leaning on nothing: 1
 
 ## Leaning on a later chapter
@@ -19,18 +19,18 @@ None. Every chapter leans only on chapters before it.
 
 | Ch. | Title | Chapters leaning on it |
 |---|---|---|
-| 48 | Arrays | 11 |
-| 57 | Structs | 10 |
-| 71 | Errors and contracts | 10 |
+| 39 | Arrays | 12 |
+| 47 | Structs | 10 |
+| 70 | Errors and contracts | 10 |
 | 3 | Words and addresses — the archetype of C | 9 |
-| 76 | Building out of several files — translation units and linkage | 8 |
-| 2 | A simple model of the machine — the birth of C | 7 |
-| 42 | The meaning of a function — copied values and side effects | 7 |
-| 52 | Strings | 7 |
-| 55 | Dynamic memory | 7 |
-| 16 | Characters and text — scars in the standard | 6 |
-| 17 | The origin of streams — punched cards, line printers, printing terminals | 6 |
-| 25 | The general shape of compilation | 6 |
+| 34 | The meaning of a function — copied values and side effects | 8 |
+| 75 | Building out of several files — translation units and linkage | 8 |
+| 25 | Declaring and defining functions | 7 |
+| 43 | Strings | 7 |
+| 46 | Dynamic memory | 7 |
+| 2 | A simple model of the machine — the birth of C | 6 |
+| 8 | Characters and text — scars in the standard | 6 |
+| 9 | The origin of streams — punched cards, line printers, printing terminals | 6 |
 
 ## Full table by part
 
@@ -38,7 +38,7 @@ None. Every chapter leans only on chapters before it.
 
 Mostly the closing part. One near the front may be weakly connected.
 
-19, 44, 46, 51, 60, 63, 66, 67, 69, 82, 85, 86, 91, 92, 97, 101, 104, 105, 106, 109, 114, 122, 124, 129, 130, 131, 132, 133, 136, 137, 138
+11, 37, 50, 55, 59, 62, 65, 66, 68, 81, 84, 85, 90, 91, 96, 100, 103, 104, 105, 108, 113, 121, 123, 128, 129, 130, 131, 132, 135, 136, 137
 
 ---
 

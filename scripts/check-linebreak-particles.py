@@ -23,6 +23,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from chapters import is_draft  # noqa: E402
+from chapters import NO
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -34,7 +35,7 @@ END = re.compile(r"[가-힣A-Za-z0-9`*)\]]$")
 
 # 띄어 쓰는 것이 맞는 자리: (파일, 앞 줄 끝, 다음 줄 첫 낱말)
 ALLOW = {
-    ("book/chapters/ch108.typ", "계산하다", "만"),   # 「계산하다 만 값들」 --- 하다가 그만둔
+    (f"book/chapters/ch{NO['signals']:03d}.typ", "계산하다", "만"),   # 「계산하다 만 값들」 --- 하다가 그만둔
 }
 
 

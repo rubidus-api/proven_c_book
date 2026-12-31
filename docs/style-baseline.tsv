@@ -2,32 +2,32 @@
 # 갈래	파일	표현	횟수
 warn	book-en/chapters/ch002.typ	robust	1
 warn	book-en/chapters/ch004.typ	Note that	1
-warn	book-en/chapters/ch047.typ	the fact that	1
-warn	book-en/chapters/ch084.typ	In other words	1
-warn	book-en/chapters/ch084.typ	Note that	1
+warn	book-en/chapters/ch038.typ	the fact that	1
+warn	book-en/chapters/ch083.typ	In other words	1
+warn	book-en/chapters/ch083.typ	Note that	1
 warn	book/appendix/a4-reading.typ	을 통해	1
-warn	book/chapters/ch016.typ	에 대해서	3
-warn	book/chapters/ch024.typ	를 통해	1
-warn	book/chapters/ch039.typ	를 통해	1
-warn	book/chapters/ch043.typ	를 통해	1
-warn	book/chapters/ch045.typ	에 대해서	1
+warn	book/chapters/ch008.typ	에 대해서	3
+warn	book/chapters/ch016.typ	를 통해	1
+warn	book/chapters/ch031.typ	를 통해	1
+warn	book/chapters/ch035.typ	를 통해	1
+warn	book/chapters/ch036.typ	에 대해서	1
+warn	book/chapters/ch038.typ	~다는 것이 [평가어]	1
+warn	book/chapters/ch038.typ	해당 	1
+warn	book/chapters/ch043.typ	~다는 것이 [평가어]	1
 warn	book/chapters/ch047.typ	~다는 것이 [평가어]	1
-warn	book/chapters/ch047.typ	해당 	1
-warn	book/chapters/ch052.typ	~다는 것이 [평가어]	1
-warn	book/chapters/ch057.typ	~다는 것이 [평가어]	1
-warn	book/chapters/ch059.typ	를 통해	1
-warn	book/chapters/ch068.typ	가능하다	1
-warn	book/chapters/ch068.typ	에 대해서	1
-warn	book/chapters/ch071.typ	를 통해	1
-warn	book/chapters/ch080.typ	케이스	1
-warn	book/chapters/ch084.typ	를 통해	1
-warn	book/chapters/ch087.typ	케이스	1
-warn	book/chapters/ch096.typ	에 대해서	1
+warn	book/chapters/ch049.typ	를 통해	1
+warn	book/chapters/ch067.typ	가능하다	1
+warn	book/chapters/ch067.typ	에 대해서	1
+warn	book/chapters/ch070.typ	를 통해	1
+warn	book/chapters/ch079.typ	케이스	1
+warn	book/chapters/ch083.typ	를 통해	1
+warn	book/chapters/ch086.typ	케이스	1
+warn	book/chapters/ch095.typ	에 대해서	1
+warn	book/chapters/ch098.typ	해당 	1
 warn	book/chapters/ch099.typ	해당 	1
-warn	book/chapters/ch100.typ	해당 	1
-warn	book/chapters/ch123.typ	~다는 것이 [평가어]	1
-warn	book/chapters/ch126.typ	에 대해서	2
-warn	book/chapters/ch128.typ	~다는 것이 [평가어]	1
+warn	book/chapters/ch122.typ	~다는 것이 [평가어]	1
+warn	book/chapters/ch125.typ	에 대해서	2
+warn	book/chapters/ch127.typ	~다는 것이 [평가어]	1
 note	book-en/appendix/a12-postmortem.typ	First,	1
 note	book-en/appendix/a12-postmortem.typ	Second,	1
 note	book-en/appendix/a12-postmortem.typ	Third,	1
@@ -70,186 +70,186 @@ note	book-en/chapters/ch003.typ	First,	1
 note	book-en/chapters/ch003.typ	Second,	1
 note	book-en/chapters/ch005.typ	First,	1
 note	book-en/chapters/ch005.typ	Second,	1
-note	book-en/chapters/ch014.typ	First,	2
-note	book-en/chapters/ch014.typ	Second,	2
-note	book-en/chapters/ch014.typ	Third,	1
-note	book-en/chapters/ch015.typ	First,	1
-note	book-en/chapters/ch015.typ	Second,	1
-note	book-en/chapters/ch016.typ	First,	2
-note	book-en/chapters/ch016.typ	Second,	3
-note	book-en/chapters/ch016.typ	Third,	1
-note	book-en/chapters/ch017.typ	First,	2
+note	book-en/chapters/ch006.typ	First,	2
+note	book-en/chapters/ch006.typ	Second,	2
+note	book-en/chapters/ch006.typ	Third,	1
+note	book-en/chapters/ch007.typ	First,	1
+note	book-en/chapters/ch007.typ	Second,	1
+note	book-en/chapters/ch008.typ	First,	2
+note	book-en/chapters/ch008.typ	Second,	3
+note	book-en/chapters/ch008.typ	Third,	1
+note	book-en/chapters/ch009.typ	First,	2
+note	book-en/chapters/ch009.typ	Second,	1
+note	book-en/chapters/ch010.typ	First,	2
+note	book-en/chapters/ch010.typ	Second,	2
+note	book-en/chapters/ch010.typ	Third,	1
+note	book-en/chapters/ch011.typ	First,	3
+note	book-en/chapters/ch011.typ	Second,	2
+note	book-en/chapters/ch011.typ	Third,	2
+note	book-en/chapters/ch012.typ	First,	1
+note	book-en/chapters/ch013.typ	First,	1
+note	book-en/chapters/ch013.typ	Second,	1
+note	book-en/chapters/ch013.typ	Third,	1
+note	book-en/chapters/ch017.typ	First,	1
 note	book-en/chapters/ch017.typ	Second,	1
-note	book-en/chapters/ch018.typ	First,	2
-note	book-en/chapters/ch018.typ	Second,	2
-note	book-en/chapters/ch018.typ	Third,	1
-note	book-en/chapters/ch019.typ	First,	3
-note	book-en/chapters/ch019.typ	Second,	2
+note	book-en/chapters/ch018.typ	First,	1
+note	book-en/chapters/ch018.typ	Second,	1
+note	book-en/chapters/ch019.typ	First,	4
+note	book-en/chapters/ch019.typ	Second,	4
 note	book-en/chapters/ch019.typ	Third,	2
-note	book-en/chapters/ch020.typ	First,	1
-note	book-en/chapters/ch021.typ	First,	1
-note	book-en/chapters/ch021.typ	Second,	1
-note	book-en/chapters/ch021.typ	Third,	1
-note	book-en/chapters/ch025.typ	First,	1
-note	book-en/chapters/ch025.typ	Second,	1
+note	book-en/chapters/ch024.typ	First,	1
+note	book-en/chapters/ch024.typ	Second,	1
+note	book-en/chapters/ch025.typ	First,	2
+note	book-en/chapters/ch025.typ	Second,	2
+note	book-en/chapters/ch025.typ	Third,	1
 note	book-en/chapters/ch026.typ	First,	1
 note	book-en/chapters/ch026.typ	Second,	1
-note	book-en/chapters/ch027.typ	First,	4
-note	book-en/chapters/ch027.typ	Second,	4
-note	book-en/chapters/ch027.typ	Third,	2
-note	book-en/chapters/ch032.typ	First,	1
-note	book-en/chapters/ch032.typ	Second,	1
-note	book-en/chapters/ch033.typ	First,	2
-note	book-en/chapters/ch033.typ	Second,	2
-note	book-en/chapters/ch033.typ	Third,	1
-note	book-en/chapters/ch034.typ	First,	1
-note	book-en/chapters/ch034.typ	Second,	1
-note	book-en/chapters/ch037.typ	First,	1
-note	book-en/chapters/ch037.typ	Second,	1
-note	book-en/chapters/ch041.typ	First,	1
-note	book-en/chapters/ch042.typ	First,	3
-note	book-en/chapters/ch042.typ	Second,	3
-note	book-en/chapters/ch042.typ	Third,	1
-note	book-en/chapters/ch043.typ	First,	1
-note	book-en/chapters/ch043.typ	Second,	1
-note	book-en/chapters/ch043.typ	Third,	1
-note	book-en/chapters/ch045.typ	First,	2
-note	book-en/chapters/ch045.typ	Second,	2
+note	book-en/chapters/ch029.typ	First,	1
+note	book-en/chapters/ch029.typ	Second,	1
+note	book-en/chapters/ch033.typ	First,	1
+note	book-en/chapters/ch034.typ	First,	3
+note	book-en/chapters/ch034.typ	Second,	3
+note	book-en/chapters/ch034.typ	Third,	1
+note	book-en/chapters/ch035.typ	First,	1
+note	book-en/chapters/ch035.typ	Second,	1
+note	book-en/chapters/ch035.typ	Third,	1
+note	book-en/chapters/ch036.typ	First,	2
+note	book-en/chapters/ch036.typ	Second,	2
+note	book-en/chapters/ch039.typ	First,	2
+note	book-en/chapters/ch039.typ	Second,	2
+note	book-en/chapters/ch039.typ	Third,	1
+note	book-en/chapters/ch041.typ	First,	4
+note	book-en/chapters/ch041.typ	Second,	3
+note	book-en/chapters/ch041.typ	Third,	1
+note	book-en/chapters/ch044.typ	First,	1
+note	book-en/chapters/ch045.typ	First,	1
+note	book-en/chapters/ch045.typ	Second,	1
+note	book-en/chapters/ch046.typ	First,	5
+note	book-en/chapters/ch046.typ	Second,	5
+note	book-en/chapters/ch046.typ	Third,	3
+note	book-en/chapters/ch047.typ	First,	1
+note	book-en/chapters/ch047.typ	Second,	1
+note	book-en/chapters/ch047.typ	Third,	1
 note	book-en/chapters/ch048.typ	First,	2
 note	book-en/chapters/ch048.typ	Second,	2
-note	book-en/chapters/ch048.typ	Third,	1
-note	book-en/chapters/ch050.typ	First,	4
-note	book-en/chapters/ch050.typ	Second,	3
-note	book-en/chapters/ch050.typ	Third,	1
-note	book-en/chapters/ch053.typ	First,	1
-note	book-en/chapters/ch054.typ	First,	1
-note	book-en/chapters/ch054.typ	Second,	1
-note	book-en/chapters/ch055.typ	First,	5
-note	book-en/chapters/ch055.typ	Second,	5
-note	book-en/chapters/ch055.typ	Third,	3
-note	book-en/chapters/ch057.typ	First,	1
-note	book-en/chapters/ch057.typ	Second,	1
-note	book-en/chapters/ch057.typ	Third,	1
-note	book-en/chapters/ch058.typ	First,	2
-note	book-en/chapters/ch058.typ	Second,	2
-note	book-en/chapters/ch058.typ	Third,	2
-note	book-en/chapters/ch059.typ	First,	3
-note	book-en/chapters/ch059.typ	Second,	3
-note	book-en/chapters/ch059.typ	Third,	2
-note	book-en/chapters/ch061.typ	First,	1
-note	book-en/chapters/ch061.typ	Second,	1
-note	book-en/chapters/ch061.typ	Third,	1
-note	book-en/chapters/ch068.typ	First,	1
-note	book-en/chapters/ch068.typ	Second,	1
-note	book-en/chapters/ch069.typ	First,	4
-note	book-en/chapters/ch069.typ	Second,	3
-note	book-en/chapters/ch069.typ	Third,	2
-note	book-en/chapters/ch070.typ	First,	2
-note	book-en/chapters/ch070.typ	Second,	2
+note	book-en/chapters/ch048.typ	Third,	2
+note	book-en/chapters/ch049.typ	First,	3
+note	book-en/chapters/ch049.typ	Second,	3
+note	book-en/chapters/ch049.typ	Third,	2
+note	book-en/chapters/ch051.typ	First,	1
+note	book-en/chapters/ch051.typ	Second,	1
+note	book-en/chapters/ch051.typ	Third,	1
+note	book-en/chapters/ch067.typ	First,	1
+note	book-en/chapters/ch067.typ	Second,	1
+note	book-en/chapters/ch068.typ	First,	4
+note	book-en/chapters/ch068.typ	Second,	3
+note	book-en/chapters/ch068.typ	Third,	2
+note	book-en/chapters/ch069.typ	First,	2
+note	book-en/chapters/ch069.typ	Second,	2
+note	book-en/chapters/ch069.typ	Third,	1
+note	book-en/chapters/ch070.typ	First,	1
+note	book-en/chapters/ch070.typ	Second,	1
 note	book-en/chapters/ch070.typ	Third,	1
-note	book-en/chapters/ch071.typ	First,	1
-note	book-en/chapters/ch071.typ	Second,	1
-note	book-en/chapters/ch071.typ	Third,	1
-note	book-en/chapters/ch072.typ	First,	3
-note	book-en/chapters/ch072.typ	Second,	2
+note	book-en/chapters/ch071.typ	First,	3
+note	book-en/chapters/ch071.typ	Second,	2
+note	book-en/chapters/ch073.typ	First,	2
+note	book-en/chapters/ch073.typ	Second,	1
 note	book-en/chapters/ch074.typ	First,	2
-note	book-en/chapters/ch074.typ	Second,	1
-note	book-en/chapters/ch075.typ	First,	2
-note	book-en/chapters/ch075.typ	Second,	2
-note	book-en/chapters/ch077.typ	First,	1
-note	book-en/chapters/ch077.typ	Second,	1
-note	book-en/chapters/ch077.typ	Third,	1
+note	book-en/chapters/ch074.typ	Second,	2
+note	book-en/chapters/ch076.typ	First,	1
+note	book-en/chapters/ch076.typ	Second,	1
+note	book-en/chapters/ch076.typ	Third,	1
+note	book-en/chapters/ch081.typ	First,	1
 note	book-en/chapters/ch082.typ	First,	1
-note	book-en/chapters/ch083.typ	First,	1
+note	book-en/chapters/ch082.typ	Second,	1
+note	book-en/chapters/ch082.typ	Third,	1
+note	book-en/chapters/ch083.typ	First,	2
 note	book-en/chapters/ch083.typ	Second,	1
 note	book-en/chapters/ch083.typ	Third,	1
 note	book-en/chapters/ch084.typ	First,	2
-note	book-en/chapters/ch084.typ	Second,	1
+note	book-en/chapters/ch084.typ	Second,	2
 note	book-en/chapters/ch084.typ	Third,	1
-note	book-en/chapters/ch085.typ	First,	2
-note	book-en/chapters/ch085.typ	Second,	2
-note	book-en/chapters/ch085.typ	Third,	1
-note	book-en/chapters/ch087.typ	First,	1
-note	book-en/chapters/ch088.typ	First,	2
-note	book-en/chapters/ch088.typ	Second,	1
-note	book-en/chapters/ch090.typ	First,	4
-note	book-en/chapters/ch090.typ	Second,	2
-note	book-en/chapters/ch090.typ	Third,	4
-note	book-en/chapters/ch093.typ	First,	2
-note	book-en/chapters/ch093.typ	Second,	2
-note	book-en/chapters/ch093.typ	Third,	1
+note	book-en/chapters/ch086.typ	First,	1
+note	book-en/chapters/ch087.typ	First,	2
+note	book-en/chapters/ch087.typ	Second,	1
+note	book-en/chapters/ch089.typ	First,	4
+note	book-en/chapters/ch089.typ	Second,	2
+note	book-en/chapters/ch089.typ	Third,	4
+note	book-en/chapters/ch092.typ	First,	2
+note	book-en/chapters/ch092.typ	Second,	2
+note	book-en/chapters/ch092.typ	Third,	1
+note	book-en/chapters/ch094.typ	First,	1
+note	book-en/chapters/ch094.typ	Second,	1
+note	book-en/chapters/ch094.typ	Third,	1
 note	book-en/chapters/ch095.typ	First,	1
 note	book-en/chapters/ch095.typ	Second,	1
 note	book-en/chapters/ch095.typ	Third,	1
-note	book-en/chapters/ch096.typ	First,	1
-note	book-en/chapters/ch096.typ	Second,	1
-note	book-en/chapters/ch096.typ	Third,	1
-note	book-en/chapters/ch097.typ	First,	2
-note	book-en/chapters/ch097.typ	Second,	2
+note	book-en/chapters/ch096.typ	First,	2
+note	book-en/chapters/ch096.typ	Second,	2
+note	book-en/chapters/ch099.typ	First,	1
+note	book-en/chapters/ch099.typ	Second,	1
 note	book-en/chapters/ch100.typ	First,	1
 note	book-en/chapters/ch100.typ	Second,	1
-note	book-en/chapters/ch101.typ	First,	1
-note	book-en/chapters/ch101.typ	Second,	1
-note	book-en/chapters/ch102.typ	First,	2
-note	book-en/chapters/ch102.typ	Second,	2
-note	book-en/chapters/ch102.typ	Third,	1
-note	book-en/chapters/ch107.typ	First,	2
-note	book-en/chapters/ch107.typ	Second,	2
-note	book-en/chapters/ch108.typ	First,	1
-note	book-en/chapters/ch108.typ	Second,	1
-note	book-en/chapters/ch109.typ	First,	3
-note	book-en/chapters/ch109.typ	Second,	3
+note	book-en/chapters/ch101.typ	First,	2
+note	book-en/chapters/ch101.typ	Second,	2
+note	book-en/chapters/ch101.typ	Third,	1
+note	book-en/chapters/ch106.typ	First,	2
+note	book-en/chapters/ch106.typ	Second,	2
+note	book-en/chapters/ch107.typ	First,	1
+note	book-en/chapters/ch107.typ	Second,	1
+note	book-en/chapters/ch108.typ	First,	3
+note	book-en/chapters/ch108.typ	Second,	3
+note	book-en/chapters/ch108.typ	Third,	1
+note	book-en/chapters/ch109.typ	First,	1
+note	book-en/chapters/ch109.typ	Second,	1
 note	book-en/chapters/ch109.typ	Third,	1
-note	book-en/chapters/ch110.typ	First,	1
+note	book-en/chapters/ch110.typ	First,	2
 note	book-en/chapters/ch110.typ	Second,	1
 note	book-en/chapters/ch110.typ	Third,	1
 note	book-en/chapters/ch111.typ	First,	2
-note	book-en/chapters/ch111.typ	Second,	1
-note	book-en/chapters/ch111.typ	Third,	1
-note	book-en/chapters/ch112.typ	First,	2
-note	book-en/chapters/ch112.typ	Second,	2
-note	book-en/chapters/ch113.typ	First,	1
-note	book-en/chapters/ch113.typ	Second,	1
-note	book-en/chapters/ch113.typ	Third,	1
-note	book-en/chapters/ch114.typ	First,	2
-note	book-en/chapters/ch114.typ	Second,	2
-note	book-en/chapters/ch115.typ	First,	1
-note	book-en/chapters/ch115.typ	Second,	1
+note	book-en/chapters/ch111.typ	Second,	2
+note	book-en/chapters/ch112.typ	First,	1
+note	book-en/chapters/ch112.typ	Second,	1
+note	book-en/chapters/ch112.typ	Third,	1
+note	book-en/chapters/ch113.typ	First,	2
+note	book-en/chapters/ch113.typ	Second,	2
+note	book-en/chapters/ch114.typ	First,	1
+note	book-en/chapters/ch114.typ	Second,	1
+note	book-en/chapters/ch114.typ	Third,	1
+note	book-en/chapters/ch115.typ	First,	3
+note	book-en/chapters/ch115.typ	Second,	3
 note	book-en/chapters/ch115.typ	Third,	1
-note	book-en/chapters/ch116.typ	First,	3
-note	book-en/chapters/ch116.typ	Second,	3
-note	book-en/chapters/ch116.typ	Third,	1
+note	book-en/chapters/ch116.typ	First,	1
+note	book-en/chapters/ch116.typ	Second,	1
 note	book-en/chapters/ch117.typ	First,	1
 note	book-en/chapters/ch117.typ	Second,	1
-note	book-en/chapters/ch118.typ	First,	1
-note	book-en/chapters/ch118.typ	Second,	1
-note	book-en/chapters/ch119.typ	First,	2
-note	book-en/chapters/ch119.typ	Second,	2
-note	book-en/chapters/ch120.typ	First,	1
-note	book-en/chapters/ch120.typ	Second,	1
-note	book-en/chapters/ch120.typ	Third,	1
+note	book-en/chapters/ch118.typ	First,	2
+note	book-en/chapters/ch118.typ	Second,	2
+note	book-en/chapters/ch119.typ	First,	1
+note	book-en/chapters/ch119.typ	Second,	1
+note	book-en/chapters/ch119.typ	Third,	1
+note	book-en/chapters/ch124.typ	First,	1
+note	book-en/chapters/ch124.typ	Second,	1
 note	book-en/chapters/ch125.typ	First,	1
 note	book-en/chapters/ch125.typ	Second,	1
-note	book-en/chapters/ch126.typ	First,	1
-note	book-en/chapters/ch126.typ	Second,	1
-note	book-en/chapters/ch127.typ	First,	2
-note	book-en/chapters/ch127.typ	Second,	2
-note	book-en/chapters/ch127.typ	Third,	1
-note	book-en/chapters/ch129.typ	First,	2
-note	book-en/chapters/ch129.typ	Second,	2
+note	book-en/chapters/ch126.typ	First,	2
+note	book-en/chapters/ch126.typ	Second,	2
+note	book-en/chapters/ch126.typ	Third,	1
+note	book-en/chapters/ch128.typ	First,	2
+note	book-en/chapters/ch128.typ	Second,	2
+note	book-en/chapters/ch128.typ	Third,	1
+note	book-en/chapters/ch129.typ	First,	1
+note	book-en/chapters/ch129.typ	Second,	1
 note	book-en/chapters/ch129.typ	Third,	1
 note	book-en/chapters/ch130.typ	First,	1
 note	book-en/chapters/ch130.typ	Second,	1
-note	book-en/chapters/ch130.typ	Third,	1
-note	book-en/chapters/ch131.typ	First,	1
-note	book-en/chapters/ch131.typ	Second,	1
-note	book-en/chapters/ch134.typ	First,	2
-note	book-en/chapters/ch134.typ	Second,	2
-note	book-en/chapters/ch134.typ	Third,	1
-note	book-en/chapters/ch136.typ	First,	2
-note	book-en/chapters/ch137.typ	First,	1
-note	book-en/chapters/ch137.typ	Second,	1
-note	book-en/chapters/ch137.typ	Third,	1
+note	book-en/chapters/ch133.typ	First,	2
+note	book-en/chapters/ch133.typ	Second,	2
+note	book-en/chapters/ch133.typ	Third,	1
+note	book-en/chapters/ch135.typ	First,	2
+note	book-en/chapters/ch136.typ	First,	1
+note	book-en/chapters/ch136.typ	Second,	1
+note	book-en/chapters/ch136.typ	Third,	1
 note	book/appendix/a11-next.typ	곧 	1
 note	book/appendix/a11-next.typ	그것이다	1
 note	book/appendix/a12-postmortem.typ	곧 	1
@@ -357,595 +357,595 @@ note	book/chapters/ch005.typ	곧 	1
 note	book/chapters/ch005.typ	둘째	1
 note	book/chapters/ch005.typ	정리하면	1
 note	book/chapters/ch005.typ	첫째	1
-note	book/chapters/ch014.typ	곧 	1
-note	book/chapters/ch014.typ	는 것이다	3
-note	book/chapters/ch014.typ	둘째	2
-note	book/chapters/ch014.typ	셈이다	1
-note	book/chapters/ch014.typ	셋째	1
-note	book/chapters/ch014.typ	요약하면	1
-note	book/chapters/ch014.typ	즉 	3
-note	book/chapters/ch014.typ	첫째	2
-note	book/chapters/ch015.typ	는 것이다	3
-note	book/chapters/ch015.typ	둘째	4
-note	book/chapters/ch015.typ	셋째	1
-note	book/chapters/ch015.typ	정리하면	1
+note	book/chapters/ch006.typ	곧 	1
+note	book/chapters/ch006.typ	는 것이다	3
+note	book/chapters/ch006.typ	둘째	2
+note	book/chapters/ch006.typ	셈이다	1
+note	book/chapters/ch006.typ	셋째	1
+note	book/chapters/ch006.typ	요약하면	1
+note	book/chapters/ch006.typ	즉 	3
+note	book/chapters/ch006.typ	첫째	2
+note	book/chapters/ch007.typ	는 것이다	3
+note	book/chapters/ch007.typ	둘째	4
+note	book/chapters/ch007.typ	셋째	1
+note	book/chapters/ch007.typ	정리하면	1
+note	book/chapters/ch007.typ	즉 	1
+note	book/chapters/ch007.typ	첫째	1
+note	book/chapters/ch007.typ	핵심이다	1
+note	book/chapters/ch008.typ	곧 	3
+note	book/chapters/ch008.typ	그것이다	1
+note	book/chapters/ch008.typ	는 것이다	5
+note	book/chapters/ch008.typ	둘째	4
+note	book/chapters/ch008.typ	셈이다	1
+note	book/chapters/ch008.typ	셋째	2
+note	book/chapters/ch008.typ	즉 	4
+note	book/chapters/ch008.typ	첫째	3
+note	book/chapters/ch009.typ	곧 	4
+note	book/chapters/ch009.typ	는 것이다	1
+note	book/chapters/ch009.typ	둘째	1
+note	book/chapters/ch009.typ	셈이다	1
+note	book/chapters/ch009.typ	첫째	1
+note	book/chapters/ch010.typ	곧 	1
+note	book/chapters/ch010.typ	는 것이다	1
+note	book/chapters/ch010.typ	둘째	2
+note	book/chapters/ch010.typ	셈이다	1
+note	book/chapters/ch010.typ	셋째	2
+note	book/chapters/ch010.typ	첫째	2
+note	book/chapters/ch011.typ	곧 	5
+note	book/chapters/ch011.typ	그것이다	1
+note	book/chapters/ch011.typ	넷째	4
+note	book/chapters/ch011.typ	는 것이다	4
+note	book/chapters/ch011.typ	둘째	3
+note	book/chapters/ch011.typ	셋째	3
+note	book/chapters/ch011.typ	짚는다	1
+note	book/chapters/ch011.typ	첫째	2
+note	book/chapters/ch012.typ	곧 	3
+note	book/chapters/ch012.typ	셈이다	1
+note	book/chapters/ch013.typ	곧 	1
+note	book/chapters/ch013.typ	는 것이다	2
+note	book/chapters/ch013.typ	둘째	2
+note	book/chapters/ch013.typ	셋째	2
+note	book/chapters/ch013.typ	첫째	1
+note	book/chapters/ch014.typ	곧 	2
+note	book/chapters/ch014.typ	는 것이다	1
+note	book/chapters/ch014.typ	즉 	1
+note	book/chapters/ch014.typ	짚는다	1
+note	book/chapters/ch015.typ	곧 	2
 note	book/chapters/ch015.typ	즉 	1
-note	book/chapters/ch015.typ	첫째	1
-note	book/chapters/ch015.typ	핵심이다	1
-note	book/chapters/ch016.typ	곧 	3
-note	book/chapters/ch016.typ	그것이다	1
-note	book/chapters/ch016.typ	는 것이다	5
-note	book/chapters/ch016.typ	둘째	4
-note	book/chapters/ch016.typ	셈이다	1
-note	book/chapters/ch016.typ	셋째	2
-note	book/chapters/ch016.typ	즉 	4
-note	book/chapters/ch016.typ	첫째	3
-note	book/chapters/ch017.typ	곧 	4
+note	book/chapters/ch016.typ	곧 	2
+note	book/chapters/ch016.typ	는 것이다	2
+note	book/chapters/ch016.typ	즉 	1
 note	book/chapters/ch017.typ	는 것이다	1
 note	book/chapters/ch017.typ	둘째	1
-note	book/chapters/ch017.typ	셈이다	1
 note	book/chapters/ch017.typ	첫째	1
-note	book/chapters/ch018.typ	곧 	1
-note	book/chapters/ch018.typ	는 것이다	1
-note	book/chapters/ch018.typ	둘째	2
-note	book/chapters/ch018.typ	셈이다	1
+note	book/chapters/ch018.typ	곧 	2
+note	book/chapters/ch018.typ	그것이다	1
+note	book/chapters/ch018.typ	넷째	2
+note	book/chapters/ch018.typ	는 것이다	5
+note	book/chapters/ch018.typ	둘째	1
 note	book/chapters/ch018.typ	셋째	2
-note	book/chapters/ch018.typ	첫째	2
-note	book/chapters/ch019.typ	곧 	5
-note	book/chapters/ch019.typ	그것이다	1
-note	book/chapters/ch019.typ	넷째	4
-note	book/chapters/ch019.typ	는 것이다	4
-note	book/chapters/ch019.typ	둘째	3
-note	book/chapters/ch019.typ	셋째	3
-note	book/chapters/ch019.typ	짚는다	1
-note	book/chapters/ch019.typ	첫째	2
-note	book/chapters/ch020.typ	곧 	3
+note	book/chapters/ch018.typ	즉 	1
+note	book/chapters/ch018.typ	짚는다	1
+note	book/chapters/ch018.typ	첫째	1
+note	book/chapters/ch019.typ	곧 	1
+note	book/chapters/ch019.typ	는 것이다	2
+note	book/chapters/ch019.typ	둘째	4
+note	book/chapters/ch019.typ	셋째	2
+note	book/chapters/ch019.typ	요약하면	1
+note	book/chapters/ch019.typ	정리하면	2
+note	book/chapters/ch019.typ	첫째	4
+note	book/chapters/ch020.typ	는 것이다	2
 note	book/chapters/ch020.typ	셈이다	1
 note	book/chapters/ch021.typ	곧 	1
-note	book/chapters/ch021.typ	는 것이다	2
-note	book/chapters/ch021.typ	둘째	2
-note	book/chapters/ch021.typ	셋째	2
-note	book/chapters/ch021.typ	첫째	1
-note	book/chapters/ch022.typ	곧 	2
+note	book/chapters/ch021.typ	는 것이다	1
+note	book/chapters/ch021.typ	둘째	1
+note	book/chapters/ch021.typ	셈이다	1
+note	book/chapters/ch021.typ	정리하면	1
+note	book/chapters/ch021.typ	즉 	2
 note	book/chapters/ch022.typ	는 것이다	1
-note	book/chapters/ch022.typ	즉 	1
-note	book/chapters/ch022.typ	짚는다	1
-note	book/chapters/ch023.typ	곧 	2
-note	book/chapters/ch023.typ	즉 	1
-note	book/chapters/ch024.typ	곧 	2
+note	book/chapters/ch022.typ	셈이다	1
+note	book/chapters/ch023.typ	곧 	1
+note	book/chapters/ch023.typ	는 것이다	2
+note	book/chapters/ch023.typ	셈이다	1
+note	book/chapters/ch023.typ	즉 	2
 note	book/chapters/ch024.typ	는 것이다	2
-note	book/chapters/ch024.typ	즉 	1
-note	book/chapters/ch025.typ	는 것이다	1
-note	book/chapters/ch025.typ	둘째	1
-note	book/chapters/ch025.typ	첫째	1
-note	book/chapters/ch026.typ	곧 	2
-note	book/chapters/ch026.typ	그것이다	1
-note	book/chapters/ch026.typ	넷째	2
-note	book/chapters/ch026.typ	는 것이다	5
-note	book/chapters/ch026.typ	둘째	1
-note	book/chapters/ch026.typ	셋째	2
+note	book/chapters/ch024.typ	둘째	1
+note	book/chapters/ch024.typ	셋째	1
+note	book/chapters/ch024.typ	즉 	3
+note	book/chapters/ch024.typ	첫째	1
+note	book/chapters/ch024.typ	핵심이다	1
+note	book/chapters/ch025.typ	곧 	1
+note	book/chapters/ch025.typ	그것이다	1
+note	book/chapters/ch025.typ	는 것이다	2
+note	book/chapters/ch025.typ	둘째	4
+note	book/chapters/ch025.typ	셋째	1
+note	book/chapters/ch025.typ	즉 	1
+note	book/chapters/ch025.typ	첫째	2
+note	book/chapters/ch025.typ	핵심이다	1
+note	book/chapters/ch026.typ	곧 	1
+note	book/chapters/ch026.typ	는 것이다	1
+note	book/chapters/ch026.typ	둘째	3
 note	book/chapters/ch026.typ	즉 	1
-note	book/chapters/ch026.typ	짚는다	1
-note	book/chapters/ch026.typ	첫째	1
+note	book/chapters/ch026.typ	첫째	2
+note	book/chapters/ch026.typ	핵심이다	1
 note	book/chapters/ch027.typ	곧 	1
-note	book/chapters/ch027.typ	는 것이다	2
-note	book/chapters/ch027.typ	둘째	4
-note	book/chapters/ch027.typ	셋째	2
-note	book/chapters/ch027.typ	요약하면	1
-note	book/chapters/ch027.typ	정리하면	2
-note	book/chapters/ch027.typ	첫째	4
-note	book/chapters/ch028.typ	는 것이다	2
+note	book/chapters/ch027.typ	정리하면	1
+note	book/chapters/ch027.typ	즉 	5
+note	book/chapters/ch027.typ	짚는다	1
+note	book/chapters/ch028.typ	곧 	2
+note	book/chapters/ch028.typ	는 것이다	3
 note	book/chapters/ch028.typ	셈이다	1
-note	book/chapters/ch029.typ	곧 	1
-note	book/chapters/ch029.typ	는 것이다	1
+note	book/chapters/ch028.typ	셋째	1
+note	book/chapters/ch028.typ	즉 	1
 note	book/chapters/ch029.typ	둘째	1
-note	book/chapters/ch029.typ	셈이다	1
-note	book/chapters/ch029.typ	정리하면	1
-note	book/chapters/ch029.typ	즉 	2
-note	book/chapters/ch030.typ	는 것이다	1
+note	book/chapters/ch029.typ	첫째	1
+note	book/chapters/ch030.typ	둘째	1
 note	book/chapters/ch030.typ	셈이다	1
-note	book/chapters/ch031.typ	곧 	1
-note	book/chapters/ch031.typ	는 것이다	2
+note	book/chapters/ch031.typ	는 것이다	1
+note	book/chapters/ch031.typ	둘째	1
 note	book/chapters/ch031.typ	셈이다	1
-note	book/chapters/ch031.typ	즉 	2
-note	book/chapters/ch032.typ	는 것이다	2
-note	book/chapters/ch032.typ	둘째	1
-note	book/chapters/ch032.typ	셋째	1
-note	book/chapters/ch032.typ	즉 	3
-note	book/chapters/ch032.typ	첫째	1
-note	book/chapters/ch032.typ	핵심이다	1
+note	book/chapters/ch031.typ	셋째	1
+note	book/chapters/ch032.typ	곧 	1
 note	book/chapters/ch033.typ	곧 	1
-note	book/chapters/ch033.typ	그것이다	1
-note	book/chapters/ch033.typ	는 것이다	2
-note	book/chapters/ch033.typ	둘째	4
-note	book/chapters/ch033.typ	셋째	1
-note	book/chapters/ch033.typ	즉 	1
-note	book/chapters/ch033.typ	첫째	2
-note	book/chapters/ch033.typ	핵심이다	1
-note	book/chapters/ch034.typ	곧 	1
-note	book/chapters/ch034.typ	는 것이다	1
+note	book/chapters/ch033.typ	그것이다	2
+note	book/chapters/ch033.typ	는 것이다	4
+note	book/chapters/ch033.typ	셈이다	1
+note	book/chapters/ch033.typ	셋째	3
+note	book/chapters/ch034.typ	그것이다	1
+note	book/chapters/ch034.typ	넷째	1
+note	book/chapters/ch034.typ	는 것이다	2
 note	book/chapters/ch034.typ	둘째	3
-note	book/chapters/ch034.typ	즉 	1
-note	book/chapters/ch034.typ	첫째	2
-note	book/chapters/ch034.typ	핵심이다	1
+note	book/chapters/ch034.typ	셋째	1
+note	book/chapters/ch034.typ	첫째	3
 note	book/chapters/ch035.typ	곧 	1
-note	book/chapters/ch035.typ	정리하면	1
-note	book/chapters/ch035.typ	즉 	5
-note	book/chapters/ch035.typ	짚는다	1
-note	book/chapters/ch036.typ	곧 	2
-note	book/chapters/ch036.typ	는 것이다	3
+note	book/chapters/ch035.typ	그것이다	1
+note	book/chapters/ch035.typ	넷째	1
+note	book/chapters/ch035.typ	는 것이다	1
+note	book/chapters/ch035.typ	둘째	2
+note	book/chapters/ch035.typ	셋째	2
+note	book/chapters/ch035.typ	첫째	1
+note	book/chapters/ch036.typ	곧 	7
+note	book/chapters/ch036.typ	그것이다	2
+note	book/chapters/ch036.typ	는 것이다	2
+note	book/chapters/ch036.typ	둘째	2
 note	book/chapters/ch036.typ	셈이다	1
-note	book/chapters/ch036.typ	셋째	1
-note	book/chapters/ch036.typ	즉 	1
-note	book/chapters/ch037.typ	둘째	1
-note	book/chapters/ch037.typ	첫째	1
-note	book/chapters/ch038.typ	둘째	1
+note	book/chapters/ch036.typ	정리하면	2
+note	book/chapters/ch036.typ	즉 	2
+note	book/chapters/ch036.typ	첫째	2
+note	book/chapters/ch037.typ	곧 	1
+note	book/chapters/ch037.typ	넷째	1
+note	book/chapters/ch037.typ	는 것이다	1
+note	book/chapters/ch037.typ	셋째	4
+note	book/chapters/ch037.typ	핵심이다	1
+note	book/chapters/ch038.typ	곧 	1
+note	book/chapters/ch038.typ	는 것이다	1
 note	book/chapters/ch038.typ	셈이다	1
+note	book/chapters/ch038.typ	정리하면	1
+note	book/chapters/ch038.typ	즉 	1
+note	book/chapters/ch038.typ	핵심이다	1
+note	book/chapters/ch039.typ	곧 	6
+note	book/chapters/ch039.typ	그것이다	3
 note	book/chapters/ch039.typ	는 것이다	1
-note	book/chapters/ch039.typ	둘째	1
-note	book/chapters/ch039.typ	셈이다	1
-note	book/chapters/ch039.typ	셋째	1
-note	book/chapters/ch040.typ	곧 	1
-note	book/chapters/ch041.typ	곧 	1
-note	book/chapters/ch041.typ	그것이다	2
-note	book/chapters/ch041.typ	는 것이다	4
-note	book/chapters/ch041.typ	셈이다	1
-note	book/chapters/ch041.typ	셋째	3
-note	book/chapters/ch042.typ	그것이다	1
-note	book/chapters/ch042.typ	넷째	1
-note	book/chapters/ch042.typ	는 것이다	2
-note	book/chapters/ch042.typ	둘째	3
-note	book/chapters/ch042.typ	셋째	1
-note	book/chapters/ch042.typ	첫째	3
-note	book/chapters/ch043.typ	곧 	1
-note	book/chapters/ch043.typ	그것이다	1
-note	book/chapters/ch043.typ	넷째	1
+note	book/chapters/ch039.typ	둘째	6
+note	book/chapters/ch039.typ	셈이다	2
+note	book/chapters/ch039.typ	셋째	3
+note	book/chapters/ch039.typ	정리하면	2
+note	book/chapters/ch039.typ	즉 	2
+note	book/chapters/ch039.typ	짚는다	1
+note	book/chapters/ch039.typ	첫째	3
+note	book/chapters/ch039.typ	핵심이다	2
+note	book/chapters/ch040.typ	곧 	2
+note	book/chapters/ch040.typ	는 것이다	4
+note	book/chapters/ch040.typ	둘째	2
+note	book/chapters/ch040.typ	셈이다	1
+note	book/chapters/ch040.typ	셋째	1
+note	book/chapters/ch040.typ	즉 	3
+note	book/chapters/ch041.typ	곧 	4
+note	book/chapters/ch041.typ	그것이다	1
+note	book/chapters/ch041.typ	넷째	2
+note	book/chapters/ch041.typ	는 것이다	6
+note	book/chapters/ch041.typ	둘째	9
+note	book/chapters/ch041.typ	셋째	4
+note	book/chapters/ch041.typ	즉 	2
+note	book/chapters/ch041.typ	짚는다	1
+note	book/chapters/ch041.typ	첫째	5
+note	book/chapters/ch042.typ	곧 	1
+note	book/chapters/ch042.typ	는 것이다	3
+note	book/chapters/ch042.typ	첫째	1
 note	book/chapters/ch043.typ	는 것이다	1
-note	book/chapters/ch043.typ	둘째	2
-note	book/chapters/ch043.typ	셋째	2
-note	book/chapters/ch043.typ	첫째	1
-note	book/chapters/ch045.typ	곧 	7
-note	book/chapters/ch045.typ	그것이다	2
-note	book/chapters/ch045.typ	는 것이다	2
-note	book/chapters/ch045.typ	둘째	2
-note	book/chapters/ch045.typ	셈이다	1
-note	book/chapters/ch045.typ	정리하면	2
-note	book/chapters/ch045.typ	즉 	2
-note	book/chapters/ch045.typ	첫째	2
-note	book/chapters/ch046.typ	곧 	1
-note	book/chapters/ch046.typ	넷째	1
-note	book/chapters/ch046.typ	는 것이다	1
+note	book/chapters/ch043.typ	셈이다	1
+note	book/chapters/ch043.typ	요약하면	1
+note	book/chapters/ch044.typ	넷째	1
+note	book/chapters/ch044.typ	는 것이다	1
+note	book/chapters/ch045.typ	는 것이다	4
+note	book/chapters/ch045.typ	둘째	1
+note	book/chapters/ch045.typ	셋째	1
+note	book/chapters/ch045.typ	첫째	1
+note	book/chapters/ch045.typ	핵심이다	1
+note	book/chapters/ch046.typ	곧 	2
+note	book/chapters/ch046.typ	넷째	3
+note	book/chapters/ch046.typ	는 것이다	5
+note	book/chapters/ch046.typ	둘째	5
 note	book/chapters/ch046.typ	셋째	4
-note	book/chapters/ch046.typ	핵심이다	1
-note	book/chapters/ch047.typ	곧 	1
-note	book/chapters/ch047.typ	는 것이다	1
-note	book/chapters/ch047.typ	셈이다	1
+note	book/chapters/ch046.typ	정리하면	1
+note	book/chapters/ch046.typ	즉 	1
+note	book/chapters/ch046.typ	짚는다	1
+note	book/chapters/ch046.typ	첫째	5
+note	book/chapters/ch047.typ	곧 	2
+note	book/chapters/ch047.typ	그것이다	1
+note	book/chapters/ch047.typ	넷째	2
+note	book/chapters/ch047.typ	는 것이다	3
+note	book/chapters/ch047.typ	둘째	2
+note	book/chapters/ch047.typ	셋째	5
 note	book/chapters/ch047.typ	정리하면	1
 note	book/chapters/ch047.typ	즉 	1
-note	book/chapters/ch047.typ	핵심이다	1
-note	book/chapters/ch048.typ	곧 	6
-note	book/chapters/ch048.typ	그것이다	3
-note	book/chapters/ch048.typ	는 것이다	1
-note	book/chapters/ch048.typ	둘째	6
-note	book/chapters/ch048.typ	셈이다	2
-note	book/chapters/ch048.typ	셋째	3
-note	book/chapters/ch048.typ	정리하면	2
-note	book/chapters/ch048.typ	즉 	2
-note	book/chapters/ch048.typ	짚는다	1
-note	book/chapters/ch048.typ	첫째	3
-note	book/chapters/ch048.typ	핵심이다	2
-note	book/chapters/ch049.typ	곧 	2
+note	book/chapters/ch047.typ	첫째	1
+note	book/chapters/ch048.typ	곧 	4
+note	book/chapters/ch048.typ	둘째	3
+note	book/chapters/ch048.typ	셋째	2
+note	book/chapters/ch048.typ	첫째	2
+note	book/chapters/ch049.typ	곧 	1
 note	book/chapters/ch049.typ	는 것이다	4
-note	book/chapters/ch049.typ	둘째	2
+note	book/chapters/ch049.typ	둘째	5
 note	book/chapters/ch049.typ	셈이다	1
-note	book/chapters/ch049.typ	셋째	1
-note	book/chapters/ch049.typ	즉 	3
-note	book/chapters/ch050.typ	곧 	4
-note	book/chapters/ch050.typ	그것이다	1
-note	book/chapters/ch050.typ	넷째	2
-note	book/chapters/ch050.typ	는 것이다	6
-note	book/chapters/ch050.typ	둘째	9
-note	book/chapters/ch050.typ	셋째	4
-note	book/chapters/ch050.typ	즉 	2
-note	book/chapters/ch050.typ	짚는다	1
-note	book/chapters/ch050.typ	첫째	5
-note	book/chapters/ch051.typ	곧 	1
-note	book/chapters/ch051.typ	는 것이다	3
+note	book/chapters/ch049.typ	셋째	2
+note	book/chapters/ch049.typ	짚는다	1
+note	book/chapters/ch049.typ	첫째	3
+note	book/chapters/ch050.typ	곧 	1
+note	book/chapters/ch050.typ	넷째	1
+note	book/chapters/ch050.typ	는 것이다	2
+note	book/chapters/ch050.typ	둘째	2
+note	book/chapters/ch050.typ	셈이다	1
+note	book/chapters/ch050.typ	셋째	3
+note	book/chapters/ch050.typ	첫째	1
+note	book/chapters/ch051.typ	넷째	1
+note	book/chapters/ch051.typ	둘째	1
+note	book/chapters/ch051.typ	셋째	1
 note	book/chapters/ch051.typ	첫째	1
-note	book/chapters/ch052.typ	는 것이다	1
-note	book/chapters/ch052.typ	셈이다	1
-note	book/chapters/ch052.typ	요약하면	1
-note	book/chapters/ch053.typ	넷째	1
-note	book/chapters/ch053.typ	는 것이다	1
-note	book/chapters/ch054.typ	는 것이다	4
-note	book/chapters/ch054.typ	둘째	1
-note	book/chapters/ch054.typ	셋째	1
-note	book/chapters/ch054.typ	첫째	1
-note	book/chapters/ch054.typ	핵심이다	1
-note	book/chapters/ch055.typ	곧 	2
-note	book/chapters/ch055.typ	넷째	3
-note	book/chapters/ch055.typ	는 것이다	5
-note	book/chapters/ch055.typ	둘째	5
-note	book/chapters/ch055.typ	셋째	4
-note	book/chapters/ch055.typ	정리하면	1
-note	book/chapters/ch055.typ	즉 	1
-note	book/chapters/ch055.typ	짚는다	1
-note	book/chapters/ch055.typ	첫째	5
-note	book/chapters/ch057.typ	곧 	2
-note	book/chapters/ch057.typ	그것이다	1
-note	book/chapters/ch057.typ	넷째	2
-note	book/chapters/ch057.typ	는 것이다	3
-note	book/chapters/ch057.typ	둘째	2
-note	book/chapters/ch057.typ	셋째	5
-note	book/chapters/ch057.typ	정리하면	1
-note	book/chapters/ch057.typ	즉 	1
-note	book/chapters/ch057.typ	첫째	1
-note	book/chapters/ch058.typ	곧 	4
-note	book/chapters/ch058.typ	둘째	3
-note	book/chapters/ch058.typ	셋째	2
-note	book/chapters/ch058.typ	첫째	2
-note	book/chapters/ch059.typ	곧 	1
-note	book/chapters/ch059.typ	는 것이다	4
-note	book/chapters/ch059.typ	둘째	5
-note	book/chapters/ch059.typ	셈이다	1
-note	book/chapters/ch059.typ	셋째	2
-note	book/chapters/ch059.typ	짚는다	1
-note	book/chapters/ch059.typ	첫째	3
-note	book/chapters/ch060.typ	곧 	1
-note	book/chapters/ch060.typ	넷째	1
-note	book/chapters/ch060.typ	는 것이다	2
-note	book/chapters/ch060.typ	둘째	2
-note	book/chapters/ch060.typ	셈이다	1
-note	book/chapters/ch060.typ	셋째	3
-note	book/chapters/ch060.typ	첫째	1
-note	book/chapters/ch061.typ	넷째	1
-note	book/chapters/ch061.typ	둘째	1
-note	book/chapters/ch061.typ	셋째	1
-note	book/chapters/ch061.typ	첫째	1
-note	book/chapters/ch068.typ	넷째	2
+note	book/chapters/ch067.typ	넷째	2
+note	book/chapters/ch067.typ	는 것이다	1
+note	book/chapters/ch067.typ	둘째	6
+note	book/chapters/ch067.typ	셈이다	1
+note	book/chapters/ch067.typ	셋째	2
+note	book/chapters/ch067.typ	즉 	3
+note	book/chapters/ch067.typ	첫째	2
+note	book/chapters/ch067.typ	핵심이다	1
+note	book/chapters/ch068.typ	곧 	2
+note	book/chapters/ch068.typ	그것이다	1
+note	book/chapters/ch068.typ	넷째	3
 note	book/chapters/ch068.typ	는 것이다	1
-note	book/chapters/ch068.typ	둘째	6
-note	book/chapters/ch068.typ	셈이다	1
-note	book/chapters/ch068.typ	셋째	2
-note	book/chapters/ch068.typ	즉 	3
-note	book/chapters/ch068.typ	첫째	2
+note	book/chapters/ch068.typ	둘째	4
+note	book/chapters/ch068.typ	셋째	3
+note	book/chapters/ch068.typ	첫째	4
 note	book/chapters/ch068.typ	핵심이다	1
-note	book/chapters/ch069.typ	곧 	2
-note	book/chapters/ch069.typ	그것이다	1
+note	book/chapters/ch069.typ	곧 	8
 note	book/chapters/ch069.typ	넷째	3
-note	book/chapters/ch069.typ	는 것이다	1
-note	book/chapters/ch069.typ	둘째	4
-note	book/chapters/ch069.typ	셋째	3
-note	book/chapters/ch069.typ	첫째	4
+note	book/chapters/ch069.typ	는 것이다	2
+note	book/chapters/ch069.typ	둘째	8
+note	book/chapters/ch069.typ	셈이다	1
+note	book/chapters/ch069.typ	셋째	5
+note	book/chapters/ch069.typ	즉 	1
+note	book/chapters/ch069.typ	첫째	3
 note	book/chapters/ch069.typ	핵심이다	1
-note	book/chapters/ch070.typ	곧 	8
-note	book/chapters/ch070.typ	넷째	3
-note	book/chapters/ch070.typ	는 것이다	2
-note	book/chapters/ch070.typ	둘째	8
-note	book/chapters/ch070.typ	셈이다	1
-note	book/chapters/ch070.typ	셋째	5
-note	book/chapters/ch070.typ	즉 	1
-note	book/chapters/ch070.typ	첫째	3
+note	book/chapters/ch070.typ	곧 	2
+note	book/chapters/ch070.typ	는 것이다	3
+note	book/chapters/ch070.typ	둘째	1
+note	book/chapters/ch070.typ	셋째	1
+note	book/chapters/ch070.typ	요약하면	1
+note	book/chapters/ch070.typ	첫째	1
 note	book/chapters/ch070.typ	핵심이다	1
-note	book/chapters/ch071.typ	곧 	2
-note	book/chapters/ch071.typ	는 것이다	3
-note	book/chapters/ch071.typ	둘째	1
-note	book/chapters/ch071.typ	셋째	1
-note	book/chapters/ch071.typ	요약하면	1
-note	book/chapters/ch071.typ	첫째	1
-note	book/chapters/ch071.typ	핵심이다	1
-note	book/chapters/ch072.typ	그것이다	1
-note	book/chapters/ch072.typ	넷째	1
-note	book/chapters/ch072.typ	는 것이다	1
-note	book/chapters/ch072.typ	둘째	2
+note	book/chapters/ch071.typ	그것이다	1
+note	book/chapters/ch071.typ	넷째	1
+note	book/chapters/ch071.typ	는 것이다	1
+note	book/chapters/ch071.typ	둘째	2
+note	book/chapters/ch071.typ	셈이다	1
+note	book/chapters/ch071.typ	정리하면	1
+note	book/chapters/ch071.typ	즉 	2
+note	book/chapters/ch071.typ	첫째	2
+note	book/chapters/ch072.typ	곧 	2
+note	book/chapters/ch072.typ	넷째	2
+note	book/chapters/ch072.typ	는 것이다	4
+note	book/chapters/ch072.typ	둘째	4
 note	book/chapters/ch072.typ	셈이다	1
-note	book/chapters/ch072.typ	정리하면	1
-note	book/chapters/ch072.typ	즉 	2
-note	book/chapters/ch072.typ	첫째	2
+note	book/chapters/ch072.typ	셋째	2
 note	book/chapters/ch073.typ	곧 	2
-note	book/chapters/ch073.typ	넷째	2
-note	book/chapters/ch073.typ	는 것이다	4
+note	book/chapters/ch073.typ	넷째	1
+note	book/chapters/ch073.typ	는 것이다	6
 note	book/chapters/ch073.typ	둘째	4
-note	book/chapters/ch073.typ	셈이다	1
-note	book/chapters/ch073.typ	셋째	2
-note	book/chapters/ch074.typ	곧 	2
-note	book/chapters/ch074.typ	넷째	1
-note	book/chapters/ch074.typ	는 것이다	6
-note	book/chapters/ch074.typ	둘째	4
+note	book/chapters/ch073.typ	셈이다	2
+note	book/chapters/ch073.typ	셋째	1
+note	book/chapters/ch073.typ	첫째	2
+note	book/chapters/ch073.typ	핵심이다	1
+note	book/chapters/ch074.typ	는 것이다	1
+note	book/chapters/ch074.typ	둘째	2
 note	book/chapters/ch074.typ	셈이다	2
-note	book/chapters/ch074.typ	셋째	1
+note	book/chapters/ch074.typ	즉 	1
 note	book/chapters/ch074.typ	첫째	2
-note	book/chapters/ch074.typ	핵심이다	1
 note	book/chapters/ch075.typ	는 것이다	1
-note	book/chapters/ch075.typ	둘째	2
-note	book/chapters/ch075.typ	셈이다	2
 note	book/chapters/ch075.typ	즉 	1
-note	book/chapters/ch075.typ	첫째	2
-note	book/chapters/ch076.typ	는 것이다	1
-note	book/chapters/ch076.typ	즉 	1
-note	book/chapters/ch077.typ	곧 	1
+note	book/chapters/ch076.typ	곧 	1
+note	book/chapters/ch076.typ	그것이다	2
+note	book/chapters/ch076.typ	넷째	1
+note	book/chapters/ch076.typ	는 것이다	3
+note	book/chapters/ch076.typ	둘째	1
+note	book/chapters/ch076.typ	셈이다	1
+note	book/chapters/ch076.typ	셋째	1
+note	book/chapters/ch076.typ	첫째	1
+note	book/chapters/ch077.typ	곧 	2
 note	book/chapters/ch077.typ	그것이다	2
 note	book/chapters/ch077.typ	넷째	1
-note	book/chapters/ch077.typ	는 것이다	3
-note	book/chapters/ch077.typ	둘째	1
-note	book/chapters/ch077.typ	셈이다	1
+note	book/chapters/ch077.typ	는 것이다	1
 note	book/chapters/ch077.typ	셋째	1
-note	book/chapters/ch077.typ	첫째	1
-note	book/chapters/ch078.typ	곧 	2
-note	book/chapters/ch078.typ	그것이다	2
-note	book/chapters/ch078.typ	넷째	1
-note	book/chapters/ch078.typ	는 것이다	1
+note	book/chapters/ch077.typ	즉 	1
+note	book/chapters/ch078.typ	는 것이다	3
 note	book/chapters/ch078.typ	셋째	1
-note	book/chapters/ch078.typ	즉 	1
-note	book/chapters/ch079.typ	는 것이다	3
+note	book/chapters/ch078.typ	즉 	2
+note	book/chapters/ch079.typ	곧 	1
+note	book/chapters/ch079.typ	넷째	2
+note	book/chapters/ch079.typ	는 것이다	2
+note	book/chapters/ch079.typ	둘째	1
 note	book/chapters/ch079.typ	셋째	1
-note	book/chapters/ch079.typ	즉 	2
-note	book/chapters/ch080.typ	곧 	1
+note	book/chapters/ch079.typ	즉 	1
+note	book/chapters/ch079.typ	첫째	1
+note	book/chapters/ch080.typ	곧 	2
+note	book/chapters/ch080.typ	그것이다	1
 note	book/chapters/ch080.typ	넷째	2
-note	book/chapters/ch080.typ	는 것이다	2
-note	book/chapters/ch080.typ	둘째	1
-note	book/chapters/ch080.typ	셋째	1
-note	book/chapters/ch080.typ	즉 	1
-note	book/chapters/ch080.typ	첫째	1
-note	book/chapters/ch081.typ	곧 	2
-note	book/chapters/ch081.typ	그것이다	1
-note	book/chapters/ch081.typ	넷째	2
-note	book/chapters/ch081.typ	는 것이다	4
-note	book/chapters/ch081.typ	셈이다	2
-note	book/chapters/ch081.typ	짚는다	1
-note	book/chapters/ch081.typ	핵심이다	3
-note	book/chapters/ch082.typ	는 것이다	1
-note	book/chapters/ch082.typ	둘째	4
-note	book/chapters/ch082.typ	셋째	5
-note	book/chapters/ch082.typ	첫째	2
-note	book/chapters/ch083.typ	는 것이다	2
-note	book/chapters/ch083.typ	둘째	5
-note	book/chapters/ch083.typ	셋째	1
-note	book/chapters/ch083.typ	즉 	2
+note	book/chapters/ch080.typ	는 것이다	4
+note	book/chapters/ch080.typ	셈이다	2
+note	book/chapters/ch080.typ	짚는다	1
+note	book/chapters/ch080.typ	핵심이다	3
+note	book/chapters/ch081.typ	는 것이다	1
+note	book/chapters/ch081.typ	둘째	4
+note	book/chapters/ch081.typ	셋째	5
+note	book/chapters/ch081.typ	첫째	2
+note	book/chapters/ch082.typ	는 것이다	2
+note	book/chapters/ch082.typ	둘째	5
+note	book/chapters/ch082.typ	셋째	1
+note	book/chapters/ch082.typ	즉 	2
+note	book/chapters/ch082.typ	첫째	1
+note	book/chapters/ch082.typ	핵심이다	1
+note	book/chapters/ch083.typ	곧 	1
+note	book/chapters/ch083.typ	그것이다	2
+note	book/chapters/ch083.typ	는 것이다	1
+note	book/chapters/ch083.typ	둘째	1
+note	book/chapters/ch083.typ	셋째	3
+note	book/chapters/ch083.typ	정리하면	1
+note	book/chapters/ch083.typ	즉 	5
 note	book/chapters/ch083.typ	첫째	1
 note	book/chapters/ch083.typ	핵심이다	1
 note	book/chapters/ch084.typ	곧 	1
 note	book/chapters/ch084.typ	그것이다	2
-note	book/chapters/ch084.typ	는 것이다	1
-note	book/chapters/ch084.typ	둘째	1
-note	book/chapters/ch084.typ	셋째	3
-note	book/chapters/ch084.typ	정리하면	1
-note	book/chapters/ch084.typ	즉 	5
-note	book/chapters/ch084.typ	첫째	1
-note	book/chapters/ch084.typ	핵심이다	1
-note	book/chapters/ch085.typ	곧 	1
-note	book/chapters/ch085.typ	그것이다	2
-note	book/chapters/ch085.typ	는 것이다	2
-note	book/chapters/ch085.typ	둘째	3
-note	book/chapters/ch085.typ	셋째	1
-note	book/chapters/ch085.typ	즉 	1
-note	book/chapters/ch085.typ	첫째	2
-note	book/chapters/ch087.typ	곧 	3
-note	book/chapters/ch087.typ	는 것이다	2
-note	book/chapters/ch087.typ	둘째	1
-note	book/chapters/ch087.typ	정리하면	1
+note	book/chapters/ch084.typ	는 것이다	2
+note	book/chapters/ch084.typ	둘째	3
+note	book/chapters/ch084.typ	셋째	1
+note	book/chapters/ch084.typ	즉 	1
+note	book/chapters/ch084.typ	첫째	2
+note	book/chapters/ch086.typ	곧 	3
+note	book/chapters/ch086.typ	는 것이다	2
+note	book/chapters/ch086.typ	둘째	1
+note	book/chapters/ch086.typ	정리하면	1
+note	book/chapters/ch086.typ	첫째	1
+note	book/chapters/ch087.typ	그것이다	1
+note	book/chapters/ch087.typ	는 것이다	1
+note	book/chapters/ch087.typ	둘째	3
+note	book/chapters/ch087.typ	셋째	1
 note	book/chapters/ch087.typ	첫째	1
-note	book/chapters/ch088.typ	그것이다	1
-note	book/chapters/ch088.typ	는 것이다	1
-note	book/chapters/ch088.typ	둘째	3
-note	book/chapters/ch088.typ	셋째	1
-note	book/chapters/ch088.typ	첫째	1
+note	book/chapters/ch088.typ	는 것이다	2
+note	book/chapters/ch088.typ	둘째	6
+note	book/chapters/ch088.typ	셈이다	1
+note	book/chapters/ch088.typ	셋째	2
+note	book/chapters/ch088.typ	첫째	2
+note	book/chapters/ch089.typ	곧 	2
 note	book/chapters/ch089.typ	는 것이다	2
-note	book/chapters/ch089.typ	둘째	6
+note	book/chapters/ch089.typ	둘째	3
 note	book/chapters/ch089.typ	셈이다	1
-note	book/chapters/ch089.typ	셋째	2
-note	book/chapters/ch089.typ	첫째	2
-note	book/chapters/ch090.typ	곧 	2
-note	book/chapters/ch090.typ	는 것이다	2
-note	book/chapters/ch090.typ	둘째	3
-note	book/chapters/ch090.typ	셈이다	1
-note	book/chapters/ch090.typ	셋째	4
-note	book/chapters/ch090.typ	첫째	4
+note	book/chapters/ch089.typ	셋째	4
+note	book/chapters/ch089.typ	첫째	4
+note	book/chapters/ch090.typ	곧 	1
+note	book/chapters/ch090.typ	는 것이다	1
 note	book/chapters/ch091.typ	곧 	1
+note	book/chapters/ch091.typ	그것이다	1
 note	book/chapters/ch091.typ	는 것이다	1
-note	book/chapters/ch092.typ	곧 	1
-note	book/chapters/ch092.typ	그것이다	1
-note	book/chapters/ch092.typ	는 것이다	1
-note	book/chapters/ch093.typ	넷째	1
-note	book/chapters/ch093.typ	둘째	2
-note	book/chapters/ch093.typ	셋째	1
-note	book/chapters/ch093.typ	첫째	2
-note	book/chapters/ch094.typ	곧 	2
+note	book/chapters/ch092.typ	넷째	1
+note	book/chapters/ch092.typ	둘째	2
+note	book/chapters/ch092.typ	셋째	1
+note	book/chapters/ch092.typ	첫째	2
+note	book/chapters/ch093.typ	곧 	2
+note	book/chapters/ch094.typ	곧 	1
+note	book/chapters/ch094.typ	는 것이다	1
+note	book/chapters/ch094.typ	둘째	2
+note	book/chapters/ch094.typ	셋째	1
+note	book/chapters/ch094.typ	첫째	1
 note	book/chapters/ch095.typ	곧 	1
-note	book/chapters/ch095.typ	는 것이다	1
-note	book/chapters/ch095.typ	둘째	2
+note	book/chapters/ch095.typ	그것이다	1
+note	book/chapters/ch095.typ	넷째	1
+note	book/chapters/ch095.typ	둘째	1
 note	book/chapters/ch095.typ	셋째	1
+note	book/chapters/ch095.typ	즉 	1
 note	book/chapters/ch095.typ	첫째	1
-note	book/chapters/ch096.typ	곧 	1
 note	book/chapters/ch096.typ	그것이다	1
-note	book/chapters/ch096.typ	넷째	1
-note	book/chapters/ch096.typ	둘째	1
-note	book/chapters/ch096.typ	셋째	1
-note	book/chapters/ch096.typ	즉 	1
-note	book/chapters/ch096.typ	첫째	1
-note	book/chapters/ch097.typ	그것이다	1
+note	book/chapters/ch096.typ	는 것이다	1
+note	book/chapters/ch096.typ	둘째	2
+note	book/chapters/ch096.typ	첫째	2
 note	book/chapters/ch097.typ	는 것이다	1
-note	book/chapters/ch097.typ	둘째	2
-note	book/chapters/ch097.typ	첫째	2
 note	book/chapters/ch098.typ	는 것이다	1
-note	book/chapters/ch099.typ	는 것이다	1
+note	book/chapters/ch099.typ	곧 	1
+note	book/chapters/ch099.typ	그것이다	2
+note	book/chapters/ch099.typ	는 것이다	2
+note	book/chapters/ch099.typ	둘째	1
+note	book/chapters/ch099.typ	즉 	3
+note	book/chapters/ch099.typ	첫째	1
 note	book/chapters/ch100.typ	곧 	1
 note	book/chapters/ch100.typ	그것이다	2
-note	book/chapters/ch100.typ	는 것이다	2
 note	book/chapters/ch100.typ	둘째	1
-note	book/chapters/ch100.typ	즉 	3
+note	book/chapters/ch100.typ	즉 	1
 note	book/chapters/ch100.typ	첫째	1
-note	book/chapters/ch101.typ	곧 	1
-note	book/chapters/ch101.typ	그것이다	2
-note	book/chapters/ch101.typ	둘째	1
+note	book/chapters/ch101.typ	둘째	4
+note	book/chapters/ch101.typ	셋째	1
 note	book/chapters/ch101.typ	즉 	1
-note	book/chapters/ch101.typ	첫째	1
-note	book/chapters/ch102.typ	둘째	4
-note	book/chapters/ch102.typ	셋째	1
+note	book/chapters/ch101.typ	첫째	2
+note	book/chapters/ch102.typ	넷째	1
+note	book/chapters/ch102.typ	셈이다	1
 note	book/chapters/ch102.typ	즉 	1
-note	book/chapters/ch102.typ	첫째	2
+note	book/chapters/ch103.typ	곧 	1
 note	book/chapters/ch103.typ	넷째	1
-note	book/chapters/ch103.typ	셈이다	1
-note	book/chapters/ch103.typ	즉 	1
-note	book/chapters/ch104.typ	곧 	1
-note	book/chapters/ch104.typ	넷째	1
-note	book/chapters/ch104.typ	는 것이다	2
-note	book/chapters/ch104.typ	둘째	1
-note	book/chapters/ch104.typ	셋째	1
+note	book/chapters/ch103.typ	는 것이다	2
+note	book/chapters/ch103.typ	둘째	1
+note	book/chapters/ch103.typ	셋째	1
+note	book/chapters/ch103.typ	짚는다	1
+note	book/chapters/ch103.typ	첫째	1
+note	book/chapters/ch104.typ	는 것이다	1
+note	book/chapters/ch104.typ	셈이다	1
 note	book/chapters/ch104.typ	짚는다	1
-note	book/chapters/ch104.typ	첫째	1
-note	book/chapters/ch105.typ	는 것이다	1
-note	book/chapters/ch105.typ	셈이다	1
-note	book/chapters/ch105.typ	짚는다	1
-note	book/chapters/ch106.typ	는 것이다	2
+note	book/chapters/ch105.typ	는 것이다	2
+note	book/chapters/ch105.typ	즉 	1
+note	book/chapters/ch106.typ	둘째	2
 note	book/chapters/ch106.typ	즉 	1
+note	book/chapters/ch106.typ	첫째	2
+note	book/chapters/ch107.typ	곧 	1
+note	book/chapters/ch107.typ	는 것이다	1
 note	book/chapters/ch107.typ	둘째	2
-note	book/chapters/ch107.typ	즉 	1
-note	book/chapters/ch107.typ	첫째	2
-note	book/chapters/ch108.typ	곧 	1
-note	book/chapters/ch108.typ	는 것이다	1
-note	book/chapters/ch108.typ	둘째	2
-note	book/chapters/ch108.typ	셈이다	4
-note	book/chapters/ch108.typ	셋째	3
+note	book/chapters/ch107.typ	셈이다	4
+note	book/chapters/ch107.typ	셋째	3
+note	book/chapters/ch107.typ	즉 	2
+note	book/chapters/ch107.typ	첫째	1
+note	book/chapters/ch108.typ	곧 	2
+note	book/chapters/ch108.typ	둘째	4
+note	book/chapters/ch108.typ	셈이다	2
+note	book/chapters/ch108.typ	셋째	2
+note	book/chapters/ch108.typ	정리하면	2
 note	book/chapters/ch108.typ	즉 	2
-note	book/chapters/ch108.typ	첫째	1
-note	book/chapters/ch109.typ	곧 	2
-note	book/chapters/ch109.typ	둘째	4
-note	book/chapters/ch109.typ	셈이다	2
-note	book/chapters/ch109.typ	셋째	2
-note	book/chapters/ch109.typ	정리하면	2
-note	book/chapters/ch109.typ	즉 	2
-note	book/chapters/ch109.typ	첫째	3
+note	book/chapters/ch108.typ	첫째	3
+note	book/chapters/ch109.typ	그것이다	1
+note	book/chapters/ch109.typ	는 것이다	2
+note	book/chapters/ch109.typ	둘째	1
+note	book/chapters/ch109.typ	셋째	1
+note	book/chapters/ch109.typ	첫째	2
+note	book/chapters/ch110.typ	곧 	1
 note	book/chapters/ch110.typ	그것이다	1
+note	book/chapters/ch110.typ	넷째	1
 note	book/chapters/ch110.typ	는 것이다	2
-note	book/chapters/ch110.typ	둘째	1
-note	book/chapters/ch110.typ	셋째	1
-note	book/chapters/ch110.typ	첫째	2
-note	book/chapters/ch111.typ	곧 	1
+note	book/chapters/ch110.typ	둘째	4
+note	book/chapters/ch110.typ	셈이다	1
+note	book/chapters/ch110.typ	셋째	2
+note	book/chapters/ch110.typ	짚는다	1
+note	book/chapters/ch110.typ	첫째	1
+note	book/chapters/ch110.typ	핵심이다	1
 note	book/chapters/ch111.typ	그것이다	1
-note	book/chapters/ch111.typ	넷째	1
-note	book/chapters/ch111.typ	는 것이다	2
-note	book/chapters/ch111.typ	둘째	4
-note	book/chapters/ch111.typ	셈이다	1
-note	book/chapters/ch111.typ	셋째	2
-note	book/chapters/ch111.typ	짚는다	1
-note	book/chapters/ch111.typ	첫째	1
+note	book/chapters/ch111.typ	둘째	5
+note	book/chapters/ch111.typ	셋째	1
+note	book/chapters/ch111.typ	정리하면	1
+note	book/chapters/ch111.typ	첫째	2
 note	book/chapters/ch111.typ	핵심이다	1
-note	book/chapters/ch112.typ	그것이다	1
-note	book/chapters/ch112.typ	둘째	5
+note	book/chapters/ch112.typ	둘째	1
 note	book/chapters/ch112.typ	셋째	1
-note	book/chapters/ch112.typ	정리하면	1
-note	book/chapters/ch112.typ	첫째	2
-note	book/chapters/ch112.typ	핵심이다	1
-note	book/chapters/ch113.typ	둘째	1
-note	book/chapters/ch113.typ	셋째	1
-note	book/chapters/ch113.typ	요약하면	1
-note	book/chapters/ch113.typ	첫째	1
-note	book/chapters/ch114.typ	그것이다	2
-note	book/chapters/ch114.typ	는 것이다	1
-note	book/chapters/ch114.typ	둘째	2
+note	book/chapters/ch112.typ	요약하면	1
+note	book/chapters/ch112.typ	첫째	1
+note	book/chapters/ch113.typ	그것이다	2
+note	book/chapters/ch113.typ	는 것이다	1
+note	book/chapters/ch113.typ	둘째	2
+note	book/chapters/ch113.typ	셈이다	1
+note	book/chapters/ch113.typ	첫째	2
+note	book/chapters/ch114.typ	는 것이다	2
+note	book/chapters/ch114.typ	둘째	1
 note	book/chapters/ch114.typ	셈이다	1
-note	book/chapters/ch114.typ	첫째	2
-note	book/chapters/ch115.typ	는 것이다	2
-note	book/chapters/ch115.typ	둘째	1
-note	book/chapters/ch115.typ	셈이다	1
+note	book/chapters/ch114.typ	셋째	1
+note	book/chapters/ch114.typ	첫째	1
+note	book/chapters/ch114.typ	핵심이다	1
+note	book/chapters/ch115.typ	곧 	2
+note	book/chapters/ch115.typ	는 것이다	4
+note	book/chapters/ch115.typ	둘째	3
 note	book/chapters/ch115.typ	셋째	1
-note	book/chapters/ch115.typ	첫째	1
-note	book/chapters/ch115.typ	핵심이다	1
-note	book/chapters/ch116.typ	곧 	2
-note	book/chapters/ch116.typ	는 것이다	4
-note	book/chapters/ch116.typ	둘째	3
-note	book/chapters/ch116.typ	셋째	1
-note	book/chapters/ch116.typ	첫째	3
-note	book/chapters/ch117.typ	곧 	1
+note	book/chapters/ch115.typ	첫째	3
+note	book/chapters/ch116.typ	곧 	1
+note	book/chapters/ch116.typ	는 것이다	1
+note	book/chapters/ch116.typ	둘째	4
+note	book/chapters/ch116.typ	첫째	1
 note	book/chapters/ch117.typ	는 것이다	1
-note	book/chapters/ch117.typ	둘째	4
+note	book/chapters/ch117.typ	둘째	1
 note	book/chapters/ch117.typ	첫째	1
-note	book/chapters/ch118.typ	는 것이다	1
-note	book/chapters/ch118.typ	둘째	1
-note	book/chapters/ch118.typ	첫째	1
+note	book/chapters/ch118.typ	넷째	1
+note	book/chapters/ch118.typ	둘째	3
+note	book/chapters/ch118.typ	첫째	2
 note	book/chapters/ch119.typ	넷째	1
-note	book/chapters/ch119.typ	둘째	3
-note	book/chapters/ch119.typ	첫째	2
-note	book/chapters/ch120.typ	넷째	1
-note	book/chapters/ch120.typ	둘째	8
-note	book/chapters/ch120.typ	셋째	1
+note	book/chapters/ch119.typ	둘째	8
+note	book/chapters/ch119.typ	셋째	1
+note	book/chapters/ch119.typ	첫째	1
+note	book/chapters/ch120.typ	둘째	1
 note	book/chapters/ch120.typ	첫째	1
-note	book/chapters/ch121.typ	둘째	1
-note	book/chapters/ch121.typ	첫째	1
-note	book/chapters/ch123.typ	곧 	2
+note	book/chapters/ch122.typ	곧 	2
+note	book/chapters/ch122.typ	는 것이다	2
+note	book/chapters/ch122.typ	셈이다	2
+note	book/chapters/ch123.typ	곧 	3
+note	book/chapters/ch123.typ	그것이다	1
 note	book/chapters/ch123.typ	는 것이다	2
-note	book/chapters/ch123.typ	셈이다	2
-note	book/chapters/ch124.typ	곧 	3
+note	book/chapters/ch123.typ	둘째	1
+note	book/chapters/ch123.typ	셋째	2
+note	book/chapters/ch123.typ	즉 	1
+note	book/chapters/ch124.typ	곧 	1
 note	book/chapters/ch124.typ	그것이다	1
-note	book/chapters/ch124.typ	는 것이다	2
-note	book/chapters/ch124.typ	둘째	1
+note	book/chapters/ch124.typ	는 것이다	1
+note	book/chapters/ch124.typ	둘째	6
+note	book/chapters/ch124.typ	셈이다	1
 note	book/chapters/ch124.typ	셋째	2
-note	book/chapters/ch124.typ	즉 	1
-note	book/chapters/ch125.typ	곧 	1
+note	book/chapters/ch124.typ	첫째	1
+note	book/chapters/ch124.typ	핵심이다	2
 note	book/chapters/ch125.typ	그것이다	1
 note	book/chapters/ch125.typ	는 것이다	1
-note	book/chapters/ch125.typ	둘째	6
-note	book/chapters/ch125.typ	셈이다	1
-note	book/chapters/ch125.typ	셋째	2
+note	book/chapters/ch125.typ	둘째	1
+note	book/chapters/ch125.typ	즉 	1
 note	book/chapters/ch125.typ	첫째	1
-note	book/chapters/ch125.typ	핵심이다	2
-note	book/chapters/ch126.typ	그것이다	1
-note	book/chapters/ch126.typ	는 것이다	1
-note	book/chapters/ch126.typ	둘째	1
-note	book/chapters/ch126.typ	즉 	1
-note	book/chapters/ch126.typ	첫째	1
-note	book/chapters/ch126.typ	핵심이다	1
-note	book/chapters/ch127.typ	넷째	2
-note	book/chapters/ch127.typ	는 것이다	2
-note	book/chapters/ch127.typ	둘째	2
-note	book/chapters/ch127.typ	셈이다	1
+note	book/chapters/ch125.typ	핵심이다	1
+note	book/chapters/ch126.typ	넷째	2
+note	book/chapters/ch126.typ	는 것이다	2
+note	book/chapters/ch126.typ	둘째	2
+note	book/chapters/ch126.typ	셈이다	1
+note	book/chapters/ch126.typ	셋째	1
+note	book/chapters/ch126.typ	첫째	2
+note	book/chapters/ch127.typ	곧 	1
 note	book/chapters/ch127.typ	셋째	1
 note	book/chapters/ch127.typ	첫째	2
-note	book/chapters/ch128.typ	곧 	1
-note	book/chapters/ch128.typ	셋째	1
+note	book/chapters/ch127.typ	핵심이다	1
+note	book/chapters/ch128.typ	는 것이다	2
+note	book/chapters/ch128.typ	둘째	2
+note	book/chapters/ch128.typ	셋째	4
+note	book/chapters/ch128.typ	정리하면	1
+note	book/chapters/ch128.typ	즉 	1
 note	book/chapters/ch128.typ	첫째	2
 note	book/chapters/ch128.typ	핵심이다	1
-note	book/chapters/ch129.typ	는 것이다	2
-note	book/chapters/ch129.typ	둘째	2
-note	book/chapters/ch129.typ	셋째	4
-note	book/chapters/ch129.typ	정리하면	1
-note	book/chapters/ch129.typ	즉 	1
-note	book/chapters/ch129.typ	첫째	2
-note	book/chapters/ch129.typ	핵심이다	1
+note	book/chapters/ch129.typ	는 것이다	1
+note	book/chapters/ch129.typ	둘째	1
+note	book/chapters/ch129.typ	셋째	1
+note	book/chapters/ch129.typ	첫째	1
 note	book/chapters/ch130.typ	는 것이다	1
 note	book/chapters/ch130.typ	둘째	1
-note	book/chapters/ch130.typ	셋째	1
 note	book/chapters/ch130.typ	첫째	1
-note	book/chapters/ch131.typ	는 것이다	1
-note	book/chapters/ch131.typ	둘째	1
-note	book/chapters/ch131.typ	첫째	1
-note	book/chapters/ch132.typ	곧 	2
+note	book/chapters/ch131.typ	곧 	2
+note	book/chapters/ch131.typ	는 것이다	2
+note	book/chapters/ch131.typ	즉 	1
+note	book/chapters/ch132.typ	곧 	3
 note	book/chapters/ch132.typ	는 것이다	2
-note	book/chapters/ch132.typ	즉 	1
-note	book/chapters/ch133.typ	곧 	3
-note	book/chapters/ch133.typ	는 것이다	2
-note	book/chapters/ch133.typ	정리하면	1
-note	book/chapters/ch134.typ	는 것이다	3
-note	book/chapters/ch134.typ	둘째	2
-note	book/chapters/ch134.typ	셋째	1
-note	book/chapters/ch134.typ	짚는다	1
-note	book/chapters/ch134.typ	첫째	2
-note	book/chapters/ch135.typ	곧 	2
+note	book/chapters/ch132.typ	정리하면	1
+note	book/chapters/ch133.typ	는 것이다	3
+note	book/chapters/ch133.typ	둘째	2
+note	book/chapters/ch133.typ	셋째	1
+note	book/chapters/ch133.typ	짚는다	1
+note	book/chapters/ch133.typ	첫째	2
+note	book/chapters/ch134.typ	곧 	2
+note	book/chapters/ch134.typ	는 것이다	2
+note	book/chapters/ch135.typ	곧 	1
 note	book/chapters/ch135.typ	는 것이다	2
-note	book/chapters/ch136.typ	곧 	1
+note	book/chapters/ch135.typ	둘째	1
+note	book/chapters/ch135.typ	셋째	1
+note	book/chapters/ch135.typ	짚는다	2
+note	book/chapters/ch135.typ	첫째	1
 note	book/chapters/ch136.typ	는 것이다	2
 note	book/chapters/ch136.typ	둘째	1
+note	book/chapters/ch136.typ	셈이다	1
 note	book/chapters/ch136.typ	셋째	1
-note	book/chapters/ch136.typ	짚는다	2
 note	book/chapters/ch136.typ	첫째	1
-note	book/chapters/ch137.typ	는 것이다	2
-note	book/chapters/ch137.typ	둘째	1
-note	book/chapters/ch137.typ	셈이다	1
-note	book/chapters/ch137.typ	셋째	1
-note	book/chapters/ch137.typ	첫째	1
-note	book/chapters/ch138.typ	곧 	1
-note	book/chapters/ch138.typ	그것이다	1
+note	book/chapters/ch137.typ	곧 	1
+note	book/chapters/ch137.typ	그것이다	1
 note	book/front/reading-paths.typ	곧 	1
 note	book/front/reading-paths.typ	는 것이다	1
 note	book/front/reading-paths.typ	핵심이다	1
