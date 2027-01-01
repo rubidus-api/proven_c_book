@@ -43,7 +43,7 @@ int main(void)
     /* ── ④ 처리 뒤에 처리기가 남는가? — 구현 정의다(표준 §7.14.1.1) ── */
     void (*was)(int) = signal(SIGINT, prev);
     printf("\nafter handling one signal, what is installed: %s\n", disposition(was));
-    printf("  -> this implementation resets to SIG_DFL right after handling (the old System V way).\n");
+    printf("  -> built with -std=c23, this C library resets to SIG_DFL (the old System V way).\n");
     printf("  -> the standard allows either, so portable code either reinstalls inside\n");
     printf("     the handler or uses POSIX sigaction.\n");
 

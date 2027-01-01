@@ -139,7 +139,7 @@ static jresult json_parse(proven_u8str_view_t text, proven_arena_t *arena,
     }
 }
 
-/* Writing appends to a growing string — you get failure, not truncation. */
+/* Writing appends to a string of fixed capacity — when there is no room you get failure, not truncation. */
 static proven_err_t json_write(const jdoc *doc, proven_u8str_t *s)
 {
     proven_err_t e = proven_u8str_append(s, PROVEN_LIT("{"));

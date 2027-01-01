@@ -182,7 +182,8 @@ int main(void)
         struct entry read;
 
         if (!split(line, &read)) {
-            printf("cannot read: %s", line);
+            line[strcspn(line, "\n")] = '\0';    /* the last line may have no newline */
+            printf("cannot read: %s\n", line);
             continue;
         }
         struct item *it = find_or_add(&t, read.name);

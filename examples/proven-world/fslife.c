@@ -24,7 +24,7 @@ static const char *codename(proven_err_t e)
 int main(void)
 {
     proven_allocator_t scratch = proven_heap_allocator();
-    proven_u8str_view_t path = PROVEN_LIT("build/ch77-demo.txt");
+    proven_u8str_view_t path = PROVEN_LIT("build/world-demo.txt");
 
     /* ── ① 열기 — 모드는 비트 깃발을 엮는다 ──────────────────── */
     proven_result_file_t opened = proven_fs_open(
@@ -94,12 +94,12 @@ int main(void)
                    PROVEN_ARG(codename(missing.err)));
 
     /* ── ⑦ 원자적 저장 — 임시 파일에 쓰고 바꿔치기 ───────────── */
-    e = proven_fs_write_file_atomic(scratch, PROVEN_LIT("build/ch77-atomic.txt"),
+    e = proven_fs_write_file_atomic(scratch, PROVEN_LIT("build/world-atomic.txt"),
                                     proven_mem_view_from_u8(PROVEN_LIT("all or nothing\n")));
     proven_println("write_file_atomic -> {} (no half-written file is left behind)",
                    PROVEN_ARG(codename(e)));
 
     (void)proven_fs_remove(scratch, path);
-    (void)proven_fs_remove(scratch, PROVEN_LIT("build/ch77-atomic.txt"));
+    (void)proven_fs_remove(scratch, PROVEN_LIT("build/world-atomic.txt"));
     return 0;
 }

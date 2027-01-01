@@ -72,9 +72,8 @@ static double does_not_understand(struct object *self, unsigned sel)
            sel ? selector_names[sel - 1] : "(selector table full)");
     return 0;
 }
-static double send(struct object *self, const char *message)
+static double send(struct object *self, unsigned sel)
 {
-    unsigned sel = intern(message);
     imp fn = sel ? lookup(self->isa, sel) : nullptr;
     return fn ? fn(self) : does_not_understand(self, sel);
 }
@@ -92,6 +91,11 @@ static struct class square = { .name = "Square", .parent = &shape };
 
 int main(void)
 {
+    /* 이름은 여기서 한 번만 비교한다. 그 뒤로는 번호로 보낸다. */
+    const unsigned describe  = intern("describe");
+    const unsigned area      = intern("area");
+    const unsigned perimeter = intern("perimeter");
+
     add_method(&shape, "describe", shape_describe);
     add_method(&circle, "area", circle_area);
     add_method(&square, "area", square_area);
@@ -99,20 +103,20 @@ int main(void)
     struct object things[] = { { &circle, 2 }, { &square, 3 }, { &circle, 1 } };
     puts("send 'describe' (inherited) and 'area' (own) to each:");
     for (size_t i = 0; i < sizeof things / sizeof things[0]; i++) {
-        send(&things[i], "describe");
-        printf("  area = %g\n", send(&things[i], "area"));
+        send(&things[i], describe);
+        printf("  area = %g\n", send(&things[i], area));
     }
     printf("slow lookups %u, cache hits %u\n\n", slow_lookups, cache_hits);
 
     puts("send 'perimeter', which nobody defines yet:");
-    send(&things[0], "perimeter");
-    send(&things[0], "perimeter");            /* 「없음」도 캐시에서 나온다 */
+    send(&things[0], perimeter);
+    send(&things[0], perimeter);            /* 「없음」도 캐시에서 나온다 */
     printf("slow lookups %u, cache hits %u\n\n", slow_lookups, cache_hits);
 
     puts("add 'perimeter' to Shape at run time, then send again:");
     add_method(&shape, "perimeter", shape_perimeter);
-    printf("  perimeter = %g\n", send(&things[0], "perimeter"));
-    printf("  perimeter = %g\n", send(&things[1], "perimeter"));
+    printf("  perimeter = %g\n", send(&things[0], perimeter));
+    printf("  perimeter = %g\n", send(&things[1], perimeter));
     printf("slow lookups %u, cache hits %u\n", slow_lookups, cache_hits);
     return 0;
 }

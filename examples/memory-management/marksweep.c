@@ -36,8 +36,11 @@ static void mark(obj *o)
         if (x->marked) continue;        /* 순환이어도 한 번만 표시한다 */
         x->marked = true;
         for (int i = 0; i < 2; i++)
-            if (x->ref[i] && !x->ref[i]->marked && top < sizeof stack / sizeof stack[0])
+            if (x->ref[i] && !x->ref[i]->marked) {
+                /* 빠뜨리면 살아 있는 객체를 풀게 된다. 넘치면 멈춘다 */
+                if (top == sizeof stack / sizeof stack[0]) abort();
                 stack[top++] = x->ref[i];
+            }
     }
 }
 

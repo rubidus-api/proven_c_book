@@ -6,7 +6,7 @@
 #include <uchar.h>
 #include <wchar.h>
 
-/* 코드포인트 하나를 UTF-16 단위로 쪼갠다.
+/* 코드 포인트 하나를 UTF-16 단위로 쪼갠다.
    BMP(U+0000~U+FFFF, 단 D800~DFFF 제외)는 그대로 한 단위,
    그 위(U+10000~U+10FFFF)는 두 단위 — 서러게이트 쌍이다. */
 static int to_utf16(unsigned long cp, char16_t out[2])
@@ -21,7 +21,7 @@ static int to_utf16(unsigned long cp, char16_t out[2])
     return 2;
 }
 
-/* 반대 방향 — 쌍을 다시 코드포인트로 */
+/* 반대 방향 — 쌍을 다시 코드 포인트로 */
 static unsigned long from_pair(char16_t hi, char16_t lo)
 {
     return 0x10000UL + (((unsigned long)hi - 0xD800UL) << 10)
@@ -48,7 +48,7 @@ static void lengths(const char *label, const char *utf8)
 {
     size_t bytes = strlen(utf8);
 
-    /* 코드포인트 수와 UTF-16 단위 수를 직접 센다 */
+    /* 코드 포인트 수와 UTF-16 단위 수를 직접 센다 */
     size_t cps = 0, u16units = 0;
     mbstate_t st;
     memset(&st, 0, sizeof st);

@@ -1,5 +1,5 @@
 # Reference answer: the compiler writes down the dependencies, and test builds then compares the output with the expected answer.
-CC     ?= cc
+CC      = cc
 CFLAGS  = -std=c23 -Wall -Wextra -Werror -MMD -MP
 OBJS    = main.o greet.o
 

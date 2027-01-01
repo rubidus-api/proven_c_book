@@ -29,9 +29,10 @@ int main(void)
     printf("100/SQ(2)      -> %-14s = %d\n",
            xstr(100/SQ(2)), 100/SQ(2));
 
-    /* ── ③ 부호가 붙은 인자 ──────────────────────────────────── */
-    printf("NEG_BAD(-3)  -> %-16s  <- a compile error (`--3`)\n", xstr(NEG_BAD(-3)));
-    printf("NEG(-3)      -> %-16s = %d\n", xstr(NEG(-3)), NEG(-3));
+    /* ── ③ 앞에 부호를 붙이면 ──────────────────────────────────── */
+    printf("NEG_BAD(2-5) -> %-16s = %d   (3 was intended)\n",
+           xstr(NEG_BAD(2-5)), NEG_BAD(2-5));
+    printf("NEG(2-5)     -> %-16s = %d\n", xstr(NEG(2-5)), NEG(2-5));
 
     /* ── ④ 괄호로도 못 막는 것 — 인자를 두 번 평가한다 ────────── */
     int i = 5, j = 3;

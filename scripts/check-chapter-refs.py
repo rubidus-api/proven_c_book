@@ -13,6 +13,11 @@
 영어판 94장이 「82 (memory layout)」이라고 한 장 어긋나 있었다), id 는 뜻이
 있어서 그런 어긋남이 눈에 띈다.
 
+여기에 참조를 *글로 읽었을 때* 틀리는 것 둘을 더 본다 (RFC-0093 §4).
+
+  ③ 참조 뒤의 조사가 받침에 맞고 붙어 있는가 (「41장가」, 「44장 에서」)
+  ④ 연습문제 머리글의 장 범위가 실제 문제의 장과 같은가
+
 사용법: python3 scripts/check-chapter-refs.py
 종료 상태: 어긋난 곳이 있으면 1
 """
@@ -166,6 +171,32 @@ def main():
                     print(f"  \u26a0\ufe0f  이어진 두 장은 구간이다  "
                           f"{path.relative_to(ROOT)}: {', '.join(args)} = "
                           f"{ns[0]}·{ns[1]} --- #chrange 를 쓴다")
+
+    # ★ 장 참조는 언제나 「…장」, 부 참조는 「…부」로 끝나므로 조사가 정해진다. 「41장가」·
+    #   「44장 에서」가 여러 판 동안 인쇄됐다(RFC-0093 §4). 조사는 받침에 맞춰 *붙여* 쓴다.
+    WRONG = re.compile(r"#(?:chref|chrefs|chrange)\([^()]*\)(?:/\*\*/)? ?(?:가|는|를|와|로|로는|로서|와는|와의)(?![가-힣])"
+                       r"|#(?:partref|partrefs|partrange)\([^()]*\)(?:/\*\*/)? ?(?:은|을|과|으로|과의)(?![가-힣])")
+    APART = re.compile(r"#(?:chref|chrefs|chrange|partref|partrefs|partrange)\([^()]*\) +"
+                       r"(?:에서|에서는|에서도|에는|에도|에|의|은|을|과|으로|까지|부터|처럼|이다|이라)(?![가-힣])")
+    # 연습문제 머리글의 장 범위(`#chrange(…)` 의 「…에서 낸 문제」)와 실제 문제의 장
+    _ids = [i for g in re.findall(r"chapters:\s*\(([^)]*)\)", (ROOT / "book" / "registry.typ").read_text(encoding="utf-8")) for i in re.findall(r'"([^"]+)"', g)]
+    _pos = {c: i for i, c in enumerate(_ids)}
+    for path in [p for p in sorted(KO.rglob("*.typ")) if not is_draft(p)]:
+        if path.name in SKIP:
+            continue
+        text = FENCE.sub(" ", path.read_text(encoding="utf-8"))
+        for name, pat in (("받침에 안 맞는 조사", WRONG), ("참조와 떨어진 조사", APART)):
+            for m in pat.finditer(text):
+                bad += 1
+                print(f"  ⚠️  {name}  {path.relative_to(ROOT)}: {m.group(0)}")
+    for base in (KO, EN):
+        for path in sorted((base / "exercises").glob("ex*.typ")):
+            text = path.read_text(encoding="utf-8")
+            head = re.search(r'#chrange\("([^"]+)", *"([^"]+)"\)', text[:1500])
+            used = [_pos[c] for c in re.findall(r'\bch: *"([^"]+)"', text) if c in _pos]
+            if head and used and (_pos.get(head.group(1)) != min(used) or _pos.get(head.group(2)) != max(used)):
+                bad += 1
+                print(f"  ⚠️  머리글의 장 범위  {path.relative_to(ROOT)}: {head.group(0)} --- 문제는 {_ids[min(used)]} ~ {_ids[max(used)]}")
 
     # ② 두 판이 같은 장을 가리키는가
     pairs = 0

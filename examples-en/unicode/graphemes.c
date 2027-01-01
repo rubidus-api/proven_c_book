@@ -9,7 +9,7 @@
    with a *simplified rule* covering the four cases you meet most — the point is
    to see the concept, not to be complete.
      (1) combining marks (U+0300..U+036F and friends) join the previous one
-     (2) Hangul conjoining jamo (U+1100..U+11FF) join the previous one
+     (2) Hangul vowels and final consonants (U+1160..U+11FF) join the previous one
      (3) whatever follows a ZWJ (U+200D) joins the previous one
      (4) regional indicators (U+1F1E6..U+1F1FF) pair up into a flag */
 static int is_combining(unsigned long c)
@@ -63,7 +63,7 @@ int main(void)
 
     puts("[the same letter, written two ways]");
     measure("\"가\" precomposed, U+AC00",       "\uAC00");
-    measure("\"가\" composed, U+1100 U+1161",  "\u1100\u1161");
+    measure("\"가\" decomposed, U+1100 U+1161",  "\u1100\u1161");
     measure("\"e\\u0301\", combining accent",  "e\u0301");
     measure("\"\\u00E9\", precomposed",         "\u00E9");
 

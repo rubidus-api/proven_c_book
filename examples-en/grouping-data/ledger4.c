@@ -104,7 +104,8 @@ int main(void)
             total += list[count].amount;
             count++;
         } else {
-            printf("cannot read: %s", line);
+            line[strcspn(line, "\n")] = '\0';    /* the last line may have no newline */
+            printf("cannot read: %s\n", line);
         }
     }
     sort_entries(list, count);

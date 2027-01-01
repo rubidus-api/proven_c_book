@@ -30,9 +30,10 @@ int main(void)
     printf("100/SQ(2)      -> %-14s = %d\n",
            xstr(100/SQ(2)), 100/SQ(2));
 
-    /* ── (3) an argument carrying a sign ──────────────────────────── */
-    printf("NEG_BAD(-3)  -> %-16s  <- a compile error (`--3`)\n", xstr(NEG_BAD(-3)));
-    printf("NEG(-3)      -> %-16s = %d\n", xstr(NEG(-3)), NEG(-3));
+    /* ── (3) a sign put in front ──────────────────────────── */
+    printf("NEG_BAD(2-5) -> %-16s = %d   (3 was intended)\n",
+           xstr(NEG_BAD(2-5)), NEG_BAD(2-5));
+    printf("NEG(2-5)     -> %-16s = %d\n", xstr(NEG(2-5)), NEG(2-5));
 
     /* ── (4) what parentheses cannot stop — the argument is evaluated twice ─ */
     int i = 5, j = 3;

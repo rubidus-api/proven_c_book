@@ -79,7 +79,7 @@ int main(void)
     test("EUC-KR: C:\\한글.txt", euckr_path, euckr_is_lead);
 
     puts("\nThis accident even has a name in Japan — dame-moji (ダメ文字),");
-    puts("with 表, ソ, 十 and ダ as the usual victims. UTF-8 does not have it:");
+    puts("with 表, ソ, 十 and 能 as the usual victims. UTF-8 does not have it:");
     puts("its trail bytes are always 0x80 or above, so they never touch ASCII.");
 
     const unsigned char utf8_path[] = "C:\\한글.txt";

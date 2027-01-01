@@ -14,9 +14,11 @@ book-en/chapters/ch020.typ	the remaining three chapters
 book-en/chapters/ch020.typ	three chapters
 book-en/chapters/ch025.typ	Three chapters
 book-en/chapters/ch026.typ	two chapters
+book-en/chapters/ch027.typ	Four sections
+book-en/chapters/ch027.typ	four chapters
+book-en/chapters/ch027.typ	the next four chapters
 book-en/chapters/ch031.typ	one chapter
 book-en/chapters/ch034.typ	one chapter
-book-en/chapters/ch036.typ	The first eleven chapters
 book-en/chapters/ch036.typ	eleven chapters
 book-en/chapters/ch037.typ	Six chapters
 book-en/chapters/ch042.typ	two chapters
@@ -79,6 +81,7 @@ book-en/exercises/ex16.typ	ten chapters
 book-en/front/preface.typ	several chapters
 book-en/front/reading-paths.typ	one chapter
 book-en/front/reading-paths.typ	ten chapters
+book-en/parts/part02.typ	in two steps
 book-en/parts/part11s.typ	three chapters
 book-en/parts/part12.typ	nine chapters
 book-en/parts/part13-sumcsv.typ	six chapters
@@ -100,6 +103,8 @@ book/chapters/ch016.typ	열다섯 장
 book/chapters/ch020.typ	세 장
 book/chapters/ch025.typ	세 장
 book/chapters/ch026.typ	두 장
+book/chapters/ch027.typ	네 장
+book/chapters/ch027.typ	두 부
 book/chapters/ch028.typ	두 장
 book/chapters/ch030.typ	세부
 book/chapters/ch036.typ	여러 장
@@ -150,7 +155,7 @@ book/chapters/ch096.typ	두 장
 book/chapters/ch098.typ	다섯 장
 book/chapters/ch098.typ	두 장
 book/chapters/ch099.typ	두 장
-book/chapters/ch101.typ	일흔 장
+book/chapters/ch101.typ	아흔 장
 book/chapters/ch103.typ	두 장
 book/chapters/ch103.typ	여섯 장
 book/chapters/ch106.typ	두 장

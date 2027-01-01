@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 enum { NAME_SIZE = 20, MAX_ENTRIES = 100, MAX_AMOUNT = 1000000 };
 enum state { BEFORE, DIGITS, GAP, NAME };
@@ -74,7 +75,8 @@ int main(void)
         if (split(line, &amounts[count], names[count])) {
             count++;
         } else {
-            printf("cannot read: %s", line);
+            line[strcspn(line, "\n")] = '\0';    /* the last line may have no newline */
+            printf("cannot read: %s\n", line);
         }
     }
     for (int i = 0; i < count; i++) {

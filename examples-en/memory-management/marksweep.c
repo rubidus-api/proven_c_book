@@ -36,8 +36,11 @@ static void mark(obj *o)
         if (x->marked) continue;        /* marks each object once, even in a cycle */
         x->marked = true;
         for (int i = 0; i < 2; i++)
-            if (x->ref[i] && !x->ref[i]->marked && top < sizeof stack / sizeof stack[0])
+            if (x->ref[i] && !x->ref[i]->marked) {
+                /* skipping one would free a live object, so stop instead */
+                if (top == sizeof stack / sizeof stack[0]) abort();
                 stack[top++] = x->ref[i];
+            }
     }
 }
 

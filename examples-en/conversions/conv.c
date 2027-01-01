@@ -12,7 +12,7 @@ int main(void)
        read -1 through unsigned eyes and it becomes a huge positive number */
     int neg = -1;
     printf("(unsigned)(-1)   = %u\n", (unsigned)neg);
-    printf("so -1 < 1u is false\n");
+    printf("so -1 < 1u is %s\n", (unsigned)neg < 1u ? "true" : "false");
 
     /* integer division vs real division — the cast states the intent */
     int total = 7, count = 2;

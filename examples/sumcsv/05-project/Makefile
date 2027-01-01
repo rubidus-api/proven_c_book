@@ -1,4 +1,4 @@
-CC     ?= gcc
+CC      = gcc
 CFLAGS  = -std=c23 -Wall -Wextra -Werror -MMD -MP
 OBJS    = main.o parse.o sum.o
 DEPS    = $(OBJS:.o=.d)

@@ -97,7 +97,7 @@ static int json_parse(const char *text, jdoc *out, char *err, size_t errcap)
     }
 }
 
-/* 다시 JSON 으로 적는다. 잘리면 잘린 채로 나간다 — snprintf 의 계약이다. */
+/* 다시 JSON 으로 적는다. snprintf 는 모자라면 잘라 담으므로, 조각마다 반환값을 견주어 실패로 알린다. */
 static int json_write(const jdoc *doc, char *buf, size_t cap)
 {
     size_t used = 0;
@@ -162,6 +162,6 @@ int main(void)
         "0123456789012345678901234567890123456789\" }";
     if (json_parse(long_text, &big, err, sizeof err) == 0)
         printf("long value: kept %zu of %zu characters (silently cut)\n",
-               strlen(big.pair[0].str), strlen(long_text) - 12);
+               strlen(big.pair[0].str), strlen(long_text) - 11);
     return 0;
 }

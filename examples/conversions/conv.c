@@ -12,7 +12,7 @@ int main(void)
        -1을 unsigned의 눈으로 읽으면 거대한 양수가 된다 */
     int neg = -1;
     printf("(unsigned)(-1)   = %u\n", (unsigned)neg);
-    printf("so -1 < 1u is false\n");
+    printf("so -1 < 1u is %s\n", (unsigned)neg < 1u ? "true" : "false");
 
     /* 정수 나눗셈 vs 실수 나눗셈 — 캐스트로 의도를 밝힌다 */
     int total = 7, count = 2;

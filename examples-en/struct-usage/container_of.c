@@ -50,6 +50,6 @@ int main(void)
     }
 
     puts("\n  The link knows nothing of the data, so one list works for any struct");
-    puts("  — Part XII's intrusive list stands on this one line.");
+    puts("  — the library's intrusive list stands on this one line.");
     return 0;
 }

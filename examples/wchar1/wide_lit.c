@@ -11,7 +11,7 @@
 #define DUMP(label, arr)                                                     \
     do {                                                                     \
         printf("  %-10s %zu elements of %zu bytes: ", (label),                   \
-               sizeof (arr)[0], sizeof (arr) / sizeof (arr)[0]);             \
+               sizeof (arr) / sizeof (arr)[0], sizeof (arr)[0]);             \
         for (size_t i = 0; i < sizeof (arr) / sizeof (arr)[0]; i++)          \
             printf(" %0*llX", (int)(sizeof (arr)[0] * 2),                    \
                    (unsigned long long)(arr)[i]                              \

@@ -18,23 +18,21 @@ static void deep(int level)
 int main(void)
 {
     /* setjmp appears to yield a value *twice*:
-       (1) 0 when called directly, (2) the val when returned to by longjmp */
-    int rc = setjmp(env);
-
-    if (rc == 0) {
+       (1) 0 when called directly, (2) the val when returned to by longjmp.
+       The standard does not allow storing it in a variable, so it is a switch's controlling expression. */
+    switch (setjmp(env)) {
+    case 0:
         puts("(1) setjmp returned 0 — meaning the place was saved");
         deep(1);
         puts("this line does not run");
-    } else {
-        printf("(2) setjmp returned %d — we came back by longjmp\n", rc);
-    }
-
-    /* even longjmp(env, 0) does not make setjmp return 0 — it becomes 1 */
-    static int once;
-    if (!once) {
-        once = 1;
+        break;
+    case 42:
+        puts("(2) setjmp returned 42 — we came back by longjmp");
         puts("\ntesting longjmp(env, 0):");
-        longjmp(env, 0);
+        longjmp(env, 0);         /* even given 0, setjmp returns 1 */
+    default:
+        puts("(2) setjmp returned 1 — we gave 0 and got 1");
+        break;
     }
     printf("\nsizeof(jmp_buf) = %zu bytes\n", sizeof(jmp_buf));
     return 0;

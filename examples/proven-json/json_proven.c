@@ -138,7 +138,7 @@ static jresult json_parse(proven_u8str_view_t text, proven_arena_t *arena,
     }
 }
 
-/* 쓰기는 자라는 문자열에 붙인다 — 잘림이 아니라 실패가 온다. */
+/* 쓰기는 용량이 정해진 문자열에 붙인다 — 모자라면 잘리지 않고 실패가 온다. */
 static proven_err_t json_write(const jdoc *doc, proven_u8str_t *s)
 {
     proven_err_t e = proven_u8str_append(s, PROVEN_LIT("{"));

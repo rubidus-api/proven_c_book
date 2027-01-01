@@ -97,7 +97,7 @@ static int json_parse(const char *text, jdoc *out, char *err, size_t errcap)
     }
 }
 
-/* Write it back out. If it does not fit, it goes out cut — snprintf's contract. */
+/* Write it back out. snprintf cuts when there is no room, so every piece's return value is compared and failure reported. */
 static int json_write(const jdoc *doc, char *buf, size_t cap)
 {
     size_t used = 0;
@@ -162,6 +162,6 @@ int main(void)
         "0123456789012345678901234567890123456789\" }";
     if (json_parse(long_text, &big, err, sizeof err) == 0)
         printf("long value: kept %zu of %zu characters (silently cut)\n",
-               strlen(big.pair[0].str), strlen(long_text) - 12);
+               strlen(big.pair[0].str), strlen(long_text) - 11);
     return 0;
 }

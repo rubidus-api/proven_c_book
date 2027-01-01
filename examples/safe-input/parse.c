@@ -62,7 +62,11 @@ int main(void)
     show("forty-two");
     show("999999999999999999999999");
 
-    puts("\n[2: say how far you read]");
+    puts("\n[2: let the compiler speak when you forget to check]");
+    puts("  parse_int and copy_line are marked [[nodiscard]].");
+    puts("  the standard recommends a diagnostic when the value is dropped; gcc and clang warn (-Wunused-result).");
+
+    puts("\n[3: say how far you read]");
     const char *csv = "10,20,30";
     long long sum = 0;
     const char *p = csv;
@@ -76,22 +80,19 @@ int main(void)
     }
     printf("  sum of \"%s\" = %lld  <- rest lets you keep reading\n", csv, sum);
 
-    puts("\n[3: truncation does not count as success]");
+    puts("\n[4: truncation does not count as success]");
     char small[8];
     printf("  \"hello\" → %s\n",
            copy_line(small, sizeof small, "hello") ? "ok" : "failed (truncated)");
     printf("  \"hello, world\" → %s\n",
            copy_line(small, sizeof small, "hello, world") ? "ok" : "failed (truncated)");
 
-    puts("\n[4: on failure, leave the output argument alone]");
+    puts("\n[5: on failure, leave the output argument alone]");
     long long keep = -1;
     struct parse_i64 bad = parse_int("not a number");
     if (bad.ok) keep = bad.value;
     printf("  is the original value still there after the failure: %s (keep = %lld)\n",
            keep == -1 ? "yes" : "no", keep);
 
-    puts("\n[5: let the compiler speak when you forget to check]");
-    puts("  parse_int and copy_line are marked [[nodiscard]].");
-    puts("  the standard recommends a diagnostic when the value is dropped; gcc and clang warn (-Wunused-result).");
     return 0;
 }

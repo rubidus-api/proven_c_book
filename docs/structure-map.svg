@@ -54,7 +54,7 @@
 <text x="366.0" y="129" font-size="10" fill="#777">5 절</text>
 <rect x="467.4" y="100" width="150.9" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
 <text x="473.4" y="115" font-size="12" fill="#ffffff"><tspan font-weight="bold">2</tspan> 단순한 기계 모델</text>
-<text x="473.4" y="129" font-size="10" fill="#d8e4f0">3 절</text>
+<text x="473.4" y="129" font-size="10" fill="#d8e4f0">6 절</text>
 <rect x="624.3" y="100" width="120.2" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
 <text x="630.3" y="115" font-size="12" fill="#ffffff"><tspan font-weight="bold">3</tspan> 워드와 주소</text>
 <text x="630.3" y="129" font-size="10" fill="#d8e4f0">5 절</text>
@@ -162,7 +162,7 @@
 <text x="1110.6" y="399" font-size="10" fill="#777">4 절</text>
 <rect x="360.0" y="410" width="92.0" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="366.0" y="425" font-size="12" fill="#222"><tspan font-weight="bold">33</tspan> 반복</text>
-<text x="366.0" y="439" font-size="10" fill="#777">8 절</text>
+<text x="366.0" y="439" font-size="10" fill="#777">9 절</text>
 <rect x="458.0" y="410" width="126.9" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
 <text x="464.0" y="425" font-size="12" fill="#ffffff"><tspan font-weight="bold">34</tspan> 함수의 의미</text>
 <text x="464.0" y="439" font-size="10" fill="#d8e4f0">6 절</text>
@@ -195,7 +195,7 @@
 <text x="366.0" y="525" font-size="10" fill="#777">5 절</text>
 <rect x="492.9" y="496" width="96.2" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
 <text x="498.9" y="511" font-size="12" fill="#ffffff"><tspan font-weight="bold">43</tspan> 문자열</text>
-<text x="498.9" y="525" font-size="10" fill="#d8e4f0">7 절</text>
+<text x="498.9" y="525" font-size="10" fill="#d8e4f0">8 절</text>
 <rect x="595.0" y="496" width="126.9" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="601.0" y="511" font-size="12" fill="#222"><tspan font-weight="bold">44</tspan> 안전한 입력</text>
 <text x="601.0" y="525" font-size="10" fill="#777">4 절</text>
@@ -204,7 +204,7 @@
 <text x="733.9" y="525" font-size="10" fill="#777">4 절</text>
 <rect x="891.5" y="496" width="126.9" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
 <text x="897.5" y="511" font-size="12" fill="#ffffff"><tspan font-weight="bold">46</tspan> 동적 메모리</text>
-<text x="897.5" y="525" font-size="10" fill="#d8e4f0">8 절</text>
+<text x="897.5" y="525" font-size="10" fill="#d8e4f0">9 절</text>
 <rect x="190" y="542" width="1040" height="34" rx="6" fill="#eef1f5"/>
 <text x="200" y="557" font-size="12" font-weight="bold" fill="#222">제8부</text>
 <text x="200" y="572" font-size="11" fill="#444">자료의 모양</text>

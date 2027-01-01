@@ -55,7 +55,7 @@
 <text x="366.0" y="129" font-size="10" fill="#777">5 §</text>
 <rect x="533.7" y="100" width="230.0" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
 <text x="539.7" y="115" font-size="12" fill="#ffffff"><tspan font-weight="bold">2</tspan> A simple model of the machine</text>
-<text x="539.7" y="129" font-size="10" fill="#d8e4f0">3 §</text>
+<text x="539.7" y="129" font-size="10" fill="#d8e4f0">6 §</text>
 <rect x="769.7" y="100" width="181.1" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
 <text x="775.7" y="115" font-size="12" fill="#ffffff"><tspan font-weight="bold">3</tspan> Words and addresses</text>
 <text x="775.7" y="129" font-size="10" fill="#d8e4f0">5 §</text>
@@ -163,7 +163,7 @@
 <text x="586.7" y="519" font-size="10" fill="#777">4 §</text>
 <rect x="700.6" y="490" width="127.4" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="706.6" y="505" font-size="12" fill="#222"><tspan font-weight="bold">33</tspan> Repetition</text>
-<text x="706.6" y="519" font-size="10" fill="#777">8 §</text>
+<text x="706.6" y="519" font-size="10" fill="#777">9 §</text>
 <rect x="834.0" y="490" width="228.2" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
 <text x="840.0" y="505" font-size="12" fill="#ffffff"><tspan font-weight="bold">34</tspan> The meaning of a function</text>
 <text x="840.0" y="519" font-size="10" fill="#d8e4f0">6 §</text>
@@ -196,7 +196,7 @@
 <text x="559.8" y="645" font-size="10" fill="#777">5 §</text>
 <rect x="720.8" y="616" width="107.2" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
 <text x="726.8" y="631" font-size="12" fill="#ffffff"><tspan font-weight="bold">43</tspan> Strings</text>
-<text x="726.8" y="645" font-size="10" fill="#d8e4f0">7 §</text>
+<text x="726.8" y="645" font-size="10" fill="#d8e4f0">8 §</text>
 <rect x="834.0" y="616" width="127.4" height="34" rx="4" fill="#ffffff" stroke="#9aa8b8"/>
 <text x="840.0" y="631" font-size="12" fill="#222"><tspan font-weight="bold">44</tspan> Safe input</text>
 <text x="840.0" y="645" font-size="10" fill="#777">4 §</text>
@@ -205,7 +205,7 @@
 <text x="973.4" y="645" font-size="10" fill="#777">4 §</text>
 <rect x="360.0" y="656" width="154.2" height="34" rx="4" fill="#2f5d8a" stroke="#9aa8b8"/>
 <text x="366.0" y="671" font-size="12" fill="#ffffff"><tspan font-weight="bold">46</tspan> Dynamic memory</text>
-<text x="366.0" y="685" font-size="10" fill="#d8e4f0">8 §</text>
+<text x="366.0" y="685" font-size="10" fill="#d8e4f0">9 §</text>
 <rect x="190" y="702" width="1040" height="74" rx="6" fill="#eef1f5"/>
 <text x="200" y="717" font-size="12" font-weight="bold" fill="#222">Part VIII</text>
 <text x="200" y="732" font-size="11" fill="#444">The shape of data</text>

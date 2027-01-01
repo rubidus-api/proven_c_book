@@ -43,7 +43,7 @@ int main(void)
     /* -- (4) does the handler survive? — implementation-defined (§7.14.1.1) */
     void (*was)(int) = signal(SIGINT, prev);
     printf("\nafter handling one signal, what was installed: %s\n", disposition(was));
-    printf("  -> this implementation resets to SIG_DFL (the old System V way).\n");
+    printf("  -> built with -std=c23, this C library resets to SIG_DFL (the old System V way).\n");
     printf("  -> the standard allows either, so portable code re-installs in\n");
     printf("     the handler, or uses POSIX sigaction.\n");
 
