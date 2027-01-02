@@ -6,6 +6,11 @@ This project follows Keep a Changelog.
 
 ## [Unreleased]
 
+## [v0.123.1] - 2027-01-02
+
+### Removed
+- 부록 O 의 「C 를 더 보는 자리」에서 지금 열리지 않는 강좌 링크 하나를 뺐다(두 판). 사이트가 돌아오면 다시 넣는다.
+
 ## [v0.123.0] - 2027-01-02
 
 ### Changed

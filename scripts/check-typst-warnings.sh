@@ -31,11 +31,18 @@ FONTS="${FONTS:-$(ws_fonts)}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
+# 두 판은 서로 기대지 않으므로 함께 조판한다. 성공한 판만 .ok 를 남긴다.
+for ed in book book-en; do
+  [ -f "$ROOT/$ed/main.typ" ] || continue
+  ( "$TYPST" compile --root "$ROOT" --font-path "$FONTS" \
+      "$ROOT/$ed/main.typ" "$TMP/$ed.pdf" 2>"$TMP/$ed.err" >/dev/null && : >"$TMP/$ed.ok" ) &
+done
+wait
+
 total=0
 for ed in book book-en; do
   [ -f "$ROOT/$ed/main.typ" ] || continue
-  "$TYPST" compile --root "$ROOT" --font-path "$FONTS" \
-      "$ROOT/$ed/main.typ" "$TMP/$ed.pdf" 2>"$TMP/$ed.err" >/dev/null || {
+  [ -f "$TMP/$ed.ok" ] || {
     echo "  ⚠️  [$ed] 조판이 실패했다 --- 경고를 셀 수 없다" >&2
     tail -20 "$TMP/$ed.err" >&2
     exit 1
