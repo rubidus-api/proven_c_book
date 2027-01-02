@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>55 모양 찍기 — 그림에서 코드로 — Proven C Book</title><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'"><style>.part-open { margin:0 0 2.6rem; padding-bottom:1.4rem; border-bottom:1px solid var(--line-strong); }
+.part-open .part-title { font-family:var(--ff-sans); font-weight:700; font-size:clamp(1.5rem,3.4vw,2.05rem);
+  line-height:var(--lh-head); margin:0 0 1.2rem; text-indent:0; text-align:left; }
+.part-open + h2 { margin-top:0; }
+</style>
+<script>(function(){try{var L=localStorage,o='pcb-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script><link rel="canonical" href="https://rubidus-api.github.io/proven_c_book/ko/book/draw-shapes.html"><link rel="alternate" hreflang="ko" href="https://rubidus-api.github.io/proven_c_book/ko/book/draw-shapes.html"><link rel="alternate" hreflang="en" href="https://rubidus-api.github.io/proven_c_book/en/book/draw-shapes.html"></head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="메뉴" title="메뉴">☰</button><a class="back" href="index.html" title="뒤로">← <span class="lbl">뒤로</span></a><span class="place"><strong><a href="index.html">Proven C Book</a></strong><span class="cur"> › 55장</span></span><span class="bar-nav"><a class="nb prev" href="keep-asking.html">‹ <span class="lbl">이전</span></a><a class="nb toc" href="index.html"><span class="lbl">목차</span></a><a class="nb next" href="many-at-once.html"><span class="lbl">다음</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>이 장의 차례</strong></div><div class="here-body"><a class="lv3" href="#s-1"><span class="tf-no">55.1</span>그림을 표로 바꾸기</a><a class="lv3" href="#s-2"><span class="tf-no">55.2</span>되풀이 안에 되풀이 넣기</a><a class="lv3" href="#s-3"><span class="tf-no">55.3</span>거꾸로 선 삼각형</a><a class="lv3" href="#s-4"><span class="tf-no">55.4</span>빈칸도 글자다</a><a class="lv3" href="#s-5"><span class="tf-no">55.5</span>칸마다 묻기</a><a class="lv3" href="#s-6"><span class="tf-no">55.6</span>혼자 짜 보기</a></div></div>
+<main id="content"><div class="wrap">
+<h2>55 모양 찍기 — 그림에서 코드로</h2><div></div><div class="dev open prereq"><p class="dev-label">먼저 알아야 할 것</p><div class="open-body"><div>54장 되풀이하기 · 손으로 따라가는 표</div><div>42장 반복의 기법 · 중첩 루프</div></div></div><div class="dev open deepqa"><p class="dev-label">돌아보기</p><div class="open-body"><p>앞 장의 되풀이는 한 줄에 수 하나씩을 찍었다. 별을 <strong>옆으로</strong> 늘어놓고, 그런 줄을 다시 <strong>아래로</strong> 쌓으려면 되풀이를 어떻게 적어야 하는가?</p><div class="qa-a"><p><span class="dev-label">답.</span> 되풀이하는 일이 두 가지다. 한 줄 안에서 별을 되풀이하고, 그 줄을 다시 되풀이한다. 그래서 중첩 루프다. 어려운 것은 겹치는 일이 아니라 <strong>안쪽을 몇 번 돌릴지</strong>를 바깥의 번호로 적는 일이다.</p></div></div></div><div class="dev open why"><p class="dev-label">이 장의 필요성과 맥락</p><div class="open-body">별로 모양을 찍는 프로그램을 실제로 쓸 일은 드물다. 여기서 얻는 것은 <strong>눈에 보이는 규칙을 식으로 옮기는 법</strong>이다. 표를 그려 칸마다 규칙을 찾는 이 방법은 달력, 표, 그림, 게임판을 다룰 때 그대로 쓰인다. 그리고 틀리면 <strong>바로 보인다.</strong></div></div><div class="dev open organizer"><p class="dev-label">이 장이 끝나면</p><div class="open-body">직각삼각형, 거꾸로 선 삼각형, 피라미드, 속이 빈 상자를 찍는다. 처음 보는 모양이 나와도 <strong>그림 → 표 → 식 → 코드</strong>의 순서로 풀어낸다.</div></div><div class="dev open questions"><p class="dev-label">이 장에서 답할 질문</p><div class="open-body"><ol class="qlist"><li>안쪽 되풀이는 0부터 세는데(<code>int i = 0; i &lt; row</code>) 바깥은 1부터 센다(<code>int row = 1; row &lt;= height</code>). 왜 다른가?</li><li>바깥 되풀이를 4부터 1까지 거꾸로 세어도 되지 않는가?</li></ol></div></div><div></div><h3 id="s-1">55.1 그림을 표로 바꾸기<a class="plink" href="#s-1" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>이런 모양을 찍고 싶다. 높이는 4다.</p><pre><code data-lang="text">*
+**
+***
+****</code></pre><p>그림을 보고 곧바로 코드를 떠올리려 하면 막히기 쉽다. 그림과 코드 사이가 멀기 때문이다. 사이에 <strong>표</strong>를 하나 놓는다. 줄마다 별이 몇 개인지 센다.</p><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>몇 번째 줄</strong></th><th><strong>별의 수</strong></th></tr><tr><td>1</td><td>1</td></tr><tr><td>2</td><td>2</td></tr><tr><td>3</td><td>3</td></tr><tr><td>4</td><td>4</td></tr></table></div><span id="doc-float-300"></span><p class="float-caption">표 55.1 — 높이 4인 직각삼각형의 줄마다 별의 수</p></figure><p>이 표가 말하는 규칙은 하나다. <strong><code>row</code> 번째 줄에는 별이 <code>row</code> 개다.</strong> 이제 우리말로 순서를 적을 수 있다.</p><ol><li>첫째 줄부터 넷째 줄까지 되풀이한다.</li><li>줄마다 별을 <code>row</code> 개 찍는다.</li><li>줄을 바꾼다.</li></ol><p>둘째 일이 또 되풀이다. 한꺼번에 짜지 말고 <strong>가장 작은 것</strong>, 별 다섯 개짜리 한 줄부터 돌린다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/line.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> <span class="tok-n">5</span><span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">*</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>*****
+</code></pre></div></div><p><code>printf("*")</code> 에는 <code>\n</code> 이 없다. 그래서 다음 별이 같은 줄에 이어진다. 줄은 별을 다 찍은 뒤에 <strong>한 번만</strong> 바꾼다.</p><h3 id="s-2">55.2 되풀이 안에 되풀이 넣기<a class="plink" href="#s-2" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>한 줄이 되니 이것을 바깥 되풀이로 감싼다. 별 다섯 개의 5를 <code>row</code> 로 바꾸는 것도 잊지 않는다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/triangle_draft.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> height <strong><span class="tok-x">=</span></strong> <span class="tok-n">4</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> row <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> row <strong><span class="tok-x">&lt;=</span></strong> height<span class="tok-x">;</span> row<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> row<span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">*</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+</code></pre></div></div><p>별은 열 개가 맞다(1 + 2 + 3 + 4). 그런데 모두 아래로 늘어섰다. <strong>개수는 맞고 모양이 틀렸으니</strong>, 별을 세는 식이 아니라 줄을 바꾸는 자리를 의심한다.</p><p>앞 장에서 한 것처럼 손으로 따라간다. <code>row</code> 가 2일 때 안쪽 블록은 두 번 돈다. 그 블록에 줄 바꾸기가 함께 들어 있어서, 별 하나에 줄 바꾸기 하나가 따라붙는다. 우리말로 적은 순서에서 줄 바꾸기는 셋째, 곧 별을 <strong>다 찍은 뒤</strong>의 일이었다. 안쪽 블록의 <strong>밖</strong>으로 내보낸다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/triangle.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> height <strong><span class="tok-x">=</span></strong> <span class="tok-n">4</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> row <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> row <strong><span class="tok-x">&lt;=</span></strong> height<span class="tok-x">;</span> row<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> row<span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">*</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>*
+**
+***
+****
+</code></pre></div></div><div class="qa-box"><div class="dev qa-q"><p><span class="dev-label">문.</span> 안쪽 되풀이는 0부터 세는데(<code>int i = 0; i &lt; row</code>) 바깥은 1부터 센다(<code>int row = 1; row &lt;= height</code>). 왜 다른가?</p></div><div class="dev qa-a"><p><span class="dev-label">답.</span> 바깥의 <code>row</code> 는 <strong>뜻이 있는 수</strong>다. 「몇 번째 줄」이고, 별의 수를 정하는 식에 쓰인다. 표에서 첫째 줄을 1로 적었으니 1부터 세면 표와 식이 같아진다. 안쪽의 <code>i</code> 는 <strong>횟수만</strong> 센다. <code>i</code> 가 얼마인지는 아무 데도 쓰지 않는다. 「0부터 <code>n</code> 보다 작은 동안」은 꼭 <code>n</code> 번 돈다는 뜻으로, C 에서 횟수를 셀 때 널리 쓰는 모양이다.</p></div></div><p><strong>깨뜨려 본다.</strong> <code>height</code> 를 1로 바꾸면 별 하나가 나온다. 0으로 바꾸면 아무것도 나오지 않는다. 처음부터 「1은 0 이하인가」가 거짓이라 한 번도 돌지 않기 때문이다. 둘 다 바라던 대로다.</p><h3 id="s-3">55.3 거꾸로 선 삼각형<a class="plink" href="#s-3" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>같은 방법으로 하나 더 한다. 이번에는 4, 3, 2, 1이다.</p><pre><code data-lang="text">****
+***
+**
+*</code></pre><p>표를 먼저 그리고, <code>row</code> 로 별의 수를 만드는 식을 찾는다.</p><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>몇 번째 줄</strong></th><th><strong>별의 수</strong></th><th><strong>둘을 더하면</strong></th></tr><tr><td>1</td><td>4</td><td>5</td></tr><tr><td>2</td><td>3</td><td>5</td></tr><tr><td>3</td><td>2</td><td>5</td></tr><tr><td>4</td><td>1</td><td>5</td></tr></table></div><span id="doc-float-301"></span><p class="float-caption">표 55.2 — 거꾸로 선 삼각형의 줄마다 별의 수, 그리고 둘의 합</p></figure><p>한쪽이 하나 늘 때 다른 쪽이 하나 줄면 <strong>둘을 더해 본다.</strong> 늘 5이고, 5는 <code>height + 1</code> 이다. 그러니 별의 수는 5에서 줄 번호를 뺀 것이다. 아래 코드는 식의 자리를 비워 둔 것이라 아직은 앞의 삼각형이 나온다. 주석이 있는 줄의 식을 고쳐 본다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/hanging_blank.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> height <strong><span class="tok-x">=</span></strong> <span class="tok-n">4</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> row <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> row <strong><span class="tok-x">&lt;=</span></strong> height<span class="tok-x">;</span> row<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-t">int</span></strong> stars <strong><span class="tok-x">=</span></strong> row<span class="tok-x">;</span>                  <em><span class="tok-c">/*</span></em><em><span class="tok-c"> here: 4, 3, 2, 1 </span></em><em><span class="tok-c">*/</span></em>
+
+        <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> stars<span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">*</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>*
+**
+***
+****
+</code></pre></div></div><p>고친 줄은 이것이고, 그러면 네 개짜리 줄부터 나온다. 나머지는 한 글자도 바뀌지 않는다.</p><pre><code data-lang="c"><strong><span class="tok-t">int</span></strong> stars <strong><span class="tok-x">=</span></strong> height <strong><span class="tok-x">+</span></strong> <span class="tok-n">1</span> <strong><span class="tok-x">-</span></strong> row<span class="tok-x">;</span></code></pre><div class="qa-box"><div class="dev qa-q"><p><span class="dev-label">문.</span> 바깥 되풀이를 4부터 1까지 거꾸로 세어도 되지 않는가?</p></div><div class="dev qa-a"><p><span class="dev-label">답.</span> 된다. 그쪽을 먼저 떠올렸다면 그것도 맞는 풀이다. 여기서 식을 찾은 까닭은 다음 모양 때문이다. 피라미드에서는 <strong>하나는 늘고 하나는 주는</strong> 두 가지를 한 줄 안에서 함께 세야 한다. 바깥을 거꾸로 세는 방법으로는 한쪽만 맞는다.</p></div></div><h3 id="s-4">55.4 빈칸도 글자다<a class="plink" href="#s-4" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>이번에는 가운데로 모인 모양이다.</p><pre><code data-lang="text">   *
+  ***
+ *****
+*******</code></pre><p>화면은 왼쪽 끝에서 시작하므로, 별을 가운데로 보내려면 <strong>앞에 빈칸을 찍어야</strong> 한다. 눈에 보이지 않지만 빈칸도 찍어야 나오는 글자다. 그래서 표에 열이 하나 는다.</p><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>몇 번째 줄</strong></th><th><strong>앞의 빈칸</strong></th><th><strong>별의 수</strong></th></tr><tr><td>1</td><td>3</td><td>1</td></tr><tr><td>2</td><td>2</td><td>3</td></tr><tr><td>3</td><td>1</td><td>5</td></tr><tr><td>4</td><td>0</td><td>7</td></tr><tr><td><code>row</code></td><td><code>height - row</code></td><td><code>2 * row - 1</code></td></tr></table></div><span id="doc-float-302"></span><p class="float-caption">표 55.3 — 높이 4인 피라미드의 줄마다 빈칸과 별의 수</p></figure><p>빈칸은 줄 번호와 더하면 늘 4다. 별은 줄마다 <strong>둘씩</strong> 는다. 둘씩 느는 수는 <code>2 * row</code> 에서 출발해 본다. 2, 4, 6, 8이 나오고, 표보다 늘 하나씩 크다. 그래서 1을 뺀다.</p><p>식을 찾았으면 코드로 옮기기 전에 <strong>표의 줄 하나를 골라 넣어 본다.</strong> 셋째 줄이면 빈칸은 4 − 3 = 1, 별은 2 × 3 − 1 = 5다. 표와 같다. 첫 줄과 마지막 줄까지 맞으면 옮겨도 된다.</p><p>한 줄을 만드는 일은 이제 셋이다. 빈칸을 찍고, 별을 찍고, 줄을 바꾼다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/pyramid.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> height <strong><span class="tok-x">=</span></strong> <span class="tok-n">4</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> row <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> row <strong><span class="tok-x">&lt;=</span></strong> height<span class="tok-x">;</span> row<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> height <strong><span class="tok-x">-</span></strong> row<span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s"> </span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+        <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> <span class="tok-n">2</span> <strong><span class="tok-x">*</span></strong> row <strong><span class="tok-x">-</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">*</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>   *
+  ***
+ *****
+*******
+</code></pre></div></div><p>별 <strong>뒤</strong>의 빈칸은 찍지 않았다. 찍어도 눈에 보이지 않지만, 출력을 다른 프로그램이 읽는다면 달라진다.</p><h3 id="s-5">55.5 칸마다 묻기<a class="plink" href="#s-5" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>이번 모양은 속이 비었다.</p><pre><code data-lang="text">*******
+*     *
+*     *
+*******</code></pre><p>줄마다 개수를 세는 방법으로도 된다. 첫 줄은 별 일곱, 가운데 줄은 별 하나와 빈칸 다섯과 별 하나다. 그런데 줄의 종류가 둘이라 코드가 두 갈래로 길어진다. 이럴 때는 <strong>묻는 것을 바꾼다.</strong> 「이 줄에 별이 몇 개인가」 대신 「<strong>이 칸은 별인가</strong>」를 묻는다.</p><p>상자의 별은 가장자리에 있다. 첫 줄이거나, 마지막 줄이거나, 첫 칸이거나, 마지막 칸이면 별이다. <code>||</code> 로 물음 넷을 잇는다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/box.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> height <strong><span class="tok-x">=</span></strong> <span class="tok-n">4</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> width <strong><span class="tok-x">=</span></strong> <span class="tok-n">7</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> row <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> row <strong><span class="tok-x">&lt;=</span></strong> height<span class="tok-x">;</span> row<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> col <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> col <strong><span class="tok-x">&lt;=</span></strong> width<span class="tok-x">;</span> col<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>row <strong><span class="tok-x">==</span></strong> <span class="tok-n">1</span> <strong><span class="tok-x">||</span></strong> row <strong><span class="tok-x">==</span></strong> height <strong><span class="tok-x">||</span></strong> col <strong><span class="tok-x">==</span></strong> <span class="tok-n">1</span> <strong><span class="tok-x">||</span></strong> col <strong><span class="tok-x">==</span></strong> width<span class="tok-x">)</span> <span class="tok-x">{</span>
+                <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">*</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+            <span class="tok-x">}</span> <strong><span class="tok-k">else</span></strong> <span class="tok-x">{</span>
+                <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s"> </span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+            <span class="tok-x">}</span>
+        <span class="tok-x">}</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>*******
+*     *
+*     *
+*******
+</code></pre></div></div><p>안쪽 되풀이가 이제 횟수만 세지 않는다. <code>col</code> 이 <strong>몇 번째 칸</strong>인지가 물음에 쓰이므로 1부터 센다.</p><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>방법</strong></th><th><strong>무엇을 찾나</strong></th><th><strong>잘 맞는 모양</strong></th></tr><tr><td>개수를 센다</td><td>줄 번호로 개수를 만드는 식</td><td>한 줄이 「빈칸 몇 개, 별 몇 개」로 끝나는 것</td></tr><tr><td>칸마다 묻는다</td><td>줄과 칸 번호로 답하는 물음</td><td>테두리, 바둑판, 대각선처럼 자리에 규칙이 있는 것</td></tr></table></div><span id="doc-float-303"></span><p class="float-caption">표 55.4 — 모양을 찍는 두 방법을 고르는 기준</p></figure><h3 id="s-6">55.6 혼자 짜 보기<a class="plink" href="#s-6" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>그림만 준다. 표부터 그린다.</p><ul><li><strong>마름모.</strong> 위의 반은 피라미드이고, 아래의 반은 거꾸로 선 것이다. 가운데 줄을 두 번 찍지 않도록 조심한다. 두 부분으로 쪼개어 하나씩 돌려 본다.</li></ul><pre><code data-lang="text">  *
+ ***
+*****
+ ***
+  *</code></pre><ul><li><strong>바둑판.</strong> 8 × 8 칸에 <code>#</code> 과 <code>.</code> 이 번갈아 나온다. 첫 칸은 <code>#</code> 이다. 어느 방법이 맞는지부터 고른다. 줄 번호와 칸 번호를 더해 보면 규칙이 보인다.</li></ul><pre><code data-lang="text">#.#.#.#.
+.#.#.#.#</code></pre><p>처음에 틀린 모양이 나오면 지우지 말고 들여다본다. 별의 <strong>개수</strong>가 틀렸는지, <strong>자리</strong>가 틀렸는지, <strong>줄 바꾸기</strong>가 틀렸는지에 따라 볼 줄이 다르다.</p><p>풀이는 <a href="exercises-first-steps.html#ex-16-20">9-16</a> · <a href="exercises-first-steps.html#ex-16-18">9-14</a> 의 해답에 있다. 짜서 돌려 본 <strong>다음에</strong> 펼친다.</p><div>이 장의 연습문제: <a href="exercises-first-steps.html#ex-16-17">9-13</a> · <a href="exercises-first-steps.html#ex-16-18">9-14</a> · <a href="exercises-first-steps.html#ex-16-19">9-15</a> · <a href="exercises-first-steps.html#ex-16-20">9-16</a></div>
+<div class="nav"><a href="keep-asking.html">← 이전</a><span class="sp"></span><a href="index.html">목차로</a><span class="sp"></span><a href="many-at-once.html">다음 →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "ko", "other": "../../en/book/draw-shapes.html", "ver": "v0.123.1", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/proven_c_book/releases/download/v0.123.1/proven_c_book-v0.123.1-ko.pdf", "repo": "https://github.com/rubidus-api/proven_c_book", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "이 책의 GitHub 저장소", "t_home": "rubidus-api.github.io --- 공개된 모든 프로젝트", "t_repos": "github.com/rubidus-api --- 모든 저장소", "links": [], "colors": true, "search_none": "찾은 것이 없다"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>

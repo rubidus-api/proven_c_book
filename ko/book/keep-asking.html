@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>54 되풀이하기 — 맞힐 때까지 묻는다 — Proven C Book</title><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'"><style>.part-open { margin:0 0 2.6rem; padding-bottom:1.4rem; border-bottom:1px solid var(--line-strong); }
+.part-open .part-title { font-family:var(--ff-sans); font-weight:700; font-size:clamp(1.5rem,3.4vw,2.05rem);
+  line-height:var(--lh-head); margin:0 0 1.2rem; text-indent:0; text-align:left; }
+.part-open + h2 { margin-top:0; }
+</style>
+<script>(function(){try{var L=localStorage,o='pcb-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script><link rel="canonical" href="https://rubidus-api.github.io/proven_c_book/ko/book/keep-asking.html"><link rel="alternate" hreflang="ko" href="https://rubidus-api.github.io/proven_c_book/ko/book/keep-asking.html"><link rel="alternate" hreflang="en" href="https://rubidus-api.github.io/proven_c_book/en/book/keep-asking.html"></head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="메뉴" title="메뉴">☰</button><a class="back" href="index.html" title="뒤로">← <span class="lbl">뒤로</span></a><span class="place"><strong><a href="index.html">Proven C Book</a></strong><span class="cur"> › 54장</span></span><span class="bar-nav"><a class="nb prev" href="ask-and-decide.html">‹ <span class="lbl">이전</span></a><a class="nb toc" href="index.html"><span class="lbl">목차</span></a><a class="nb next" href="draw-shapes.html"><span class="lbl">다음</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>이 장의 차례</strong></div><div class="here-body"><a class="lv3" href="#s-1"><span class="tf-no">54.1</span>답이 틀렸을 때 손으로 따라가기</a><a class="lv3" href="#s-2"><span class="tf-no">54.2</span>언제 끝날지 모를 때</a><a class="lv3" href="#s-3"><span class="tf-no">54.3</span>끝나지 않는 되풀이를 만났을 때</a><a class="lv3" href="#s-4"><span class="tf-no">54.4</span>일부러 끝없이 돌게 하기</a><a class="lv3" href="#s-5"><span class="tf-no">54.5</span>혼자 짜 보기</a></div></div>
+<main id="content"><div class="wrap">
+<h2>54 되풀이하기 — 맞힐 때까지 묻는다</h2><div></div><div class="dev open prereq"><p class="dev-label">먼저 알아야 할 것</p><div class="open-body"><div>53장 묻고 갈라지기 · 한 줄을 받고, 답에 따라 갈라지기</div><div>33장 반복 · <code>for</code> 와 <code>while</code>, 멈추는 조건</div></div></div><div class="dev open deepqa"><p class="dev-label">돌아보기</p><div class="open-body"><p>앞 장의 프로그램은 나이를 <strong>한 번</strong> 묻고 끝났다. 손님이 세 명이면 프로그램을 세 번 돌려야 하는가?</p><div class="qa-a"><p><span class="dev-label">답.</span> 반복으로 감싸면 된다. 문법은 이미 안다. 정작 정해야 할 것은 <strong>언제 멈추는가</strong>이고, 멈출 까닭이 둘이면 <strong>어느 쪽으로 끝났는지</strong>도 알아야 한다. 이 장의 문제들은 거기서 갈린다.</p></div></div></div><div class="dev open why"><p class="dev-label">이 장의 필요성과 맥락</p><div class="open-body">물건값을 다 더할 때까지, 정답을 맞힐 때까지. 사람이 맡기고 싶은 일에는 대개 「…할 때까지」가 들어 있다. 다음 장의 별표와 그다음 장의 여러 수도 모두 되풀이 위에 선다.</div></div><div class="dev open organizer"><p class="dev-label">이 장이 끝나면</p><div class="open-body">맞힐 때까지 묻는 <strong>숫자 맞히기</strong>를 짠다. 틀린 답이 나왔을 때 프로그램을 <strong>손으로 따라가</strong> 어디서 어긋났는지 찾는다. 끝나지 않는 프로그램을 멈추고, 일부러 끝없이 돌게도 만든다.</div></div><div class="dev open questions"><p class="dev-label">이 장에서 답할 질문</p><div class="open-body"><ol class="qlist"><li><code>found</code> 는 <code>while</code> 의 밖에서 만들고 <code>guess</code> 는 안에서 만들었다. 왜 다른가?</li><li>맞힌 자리에서 바로 <code>break</code> 를 쓰면 <code>found</code> 는 없어도 되지 않는가?</li><li><code>if</code> 를 <code>total += n;</code> 의 <strong>뒤</strong>에 넣어도 7이 나온다. 그래도 되는가?</li></ol></div></div><div></div><h3 id="s-1">54.1 답이 틀렸을 때 손으로 따라가기<a class="plink" href="#s-1" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>1부터 10까지 더한다. 손으로 먼저 해 보면 1, 3, 6, 10, … 으로 쌓여 55가 된다. 풀면서 들고 있던 것은 <strong>지금까지의 합</strong> 하나다. 그것을 <code>sum</code> 이라 부르고 0에서 시작한다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/sum_draft.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> sum <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> <span class="tok-n">10</span><span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        sum <strong><span class="tok-x">+=</span></strong> i<span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">1 to 10: </span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> sum</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>1 to 10: 45
+</code></pre></div></div><p>45가 나왔다. 컴파일러는 아무 말도 하지 않았고 프로그램도 잘 끝났는데 답이 틀렸다. 손으로 먼저 풀어 두지 않았다면 틀린 줄도 몰랐을 것이다.</p><p>이럴 때는 고치기 전에 <strong>컴퓨터가 되어 본다.</strong> 종이에 칸을 그리고, 한 번 되풀이할 때마다 무엇이 어떻게 바뀌는지 적는다. 열 번을 다 적을 필요는 없다. 처음 둘과 마지막 둘이면 대개 드러난다.</p><figure class="tbl"><div class="tblwrap"><table><tr><th><strong><code>i</code></strong></th><th><strong><code>i &lt; 10</code> 인가</strong></th><th><strong>더하기 전 <code>sum</code></strong></th><th><strong>더한 뒤 <code>sum</code></strong></th></tr><tr><td>1</td><td>그렇다</td><td>0</td><td>1</td></tr><tr><td>2</td><td>그렇다</td><td>1</td><td>3</td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>9</td><td>그렇다</td><td>36</td><td>45</td></tr><tr><td>10</td><td><strong>아니다</strong></td><td>45</td><td>(더하지 않는다)</td></tr></table></div><span id="doc-float-299"></span><p class="float-caption">표 54.1 — <code>sum_draft.c</code> 를 손으로 따라간 표</p></figure><p>마지막 줄에 답이 있다. <code>i</code> 가 10이 되었을 때 「10은 10보다 작은가」라고 물었고, 아니라서 10을 더하지 않고 나왔다. 모자란 만큼이 꼭 10이다(55 − 45). 「10까지」는 10을 <strong>넣는</strong> 말이므로 <code>&lt;</code> 가 아니라 <code>&lt;=</code> 여야 한다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/sum.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> sum <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;=</span></strong> <span class="tok-n">10</span><span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        sum <strong><span class="tok-x">+=</span></strong> i<span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">1 to 10: </span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> sum</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>1 to 10: 55
+</code></pre></div></div><div class="dev misconception"><p class="dev-label">흔한 오해. <strong>되풀이가 한 번 모자라거나 한 번 넘치는 것은 초보자만 하는 실수다</strong></p><div class="dev-body">오래 짠 사람도 한다. 「열 번」과 「10까지」와 「10 앞까지」가 말로는 비슷하고 코드로는 한 글자 차이이기 때문이다. 익숙한 사람이 다른 점은 <strong>처음과 끝을 손으로 확인하는 습관</strong>이 있다는 것이다.</div></div><h3 id="s-2">54.2 언제 끝날지 모를 때<a class="plink" href="#s-2" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>하루에 1원을 받고, 다음 날부터는 전날의 두 배를 받는다. 1,000원 이상을 받는 첫날은 며칠째인가? 몇 번 되풀이할지 미리 알 수 없으니 <code>while</code> 을 쓴다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/doubling.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> won <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> day <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span>won <strong><span class="tok-x">&lt;</span></strong> <span class="tok-n">1000</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+        won <strong><span class="tok-x">=</span></strong> won <strong><span class="tok-x">*</span></strong> <span class="tok-n">2</span><span class="tok-x">;</span>
+        day<strong><span class="tok-x">++</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Day </span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-s">: </span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-s"> won</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> day</strong><strong><span class="tok-x">,</span></strong><strong> won</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>Day 11: 1024 won
+</code></pre></div></div><p>멈추는 조건은 문제의 말을 <strong>뒤집은 것</strong>이다. 「1,000원 이상이 되면 멈춘다」이니 「1,000원보다 작은 동안 되풀이한다」가 된다.</p><p>이제 이 장의 문제다. 프로그램이 수 하나를 정해 두고, 사용자가 맞힐 때까지 묻는다. 몇 번 만에 맞힐지는 아무도 모른다. 여섯 걸음을 차례로 밟는다.</p><p><strong>① 예를 적는다.</strong> 정해 둔 수가 37이라고 하자. 50을 치면 「더 작다」, 25를 치면 「더 크다」, 37을 치면 「세 번 만에 맞혔다」가 나와야 한다. 수가 아닌 <code>abc</code> 를 치면 수를 치라고 말하고, <strong>횟수에는 넣지 않기로</strong> 한다. 이런 것은 문제에 적혀 있지 않다. 예를 적다 보면 정해야 할 것이 나온다.</p><p><strong>② 손으로 푼다.</strong> 친구와 둘이서 해 보면 내가 하는 일은 이렇다.</p><ol><li>수를 묻는다.</li><li>들은 수가 내 수보다 작으면 「더 큰 수」, 크면 「더 작은 수」라고 말한다.</li><li>같으면 「맞았다」고 말하고 그만둔다. 아니면 1로 돌아간다.</li></ol><p><strong>③ 기억할 것을 정한다.</strong> 내 수(<code>secret</code>), 방금 들은 수(<code>guess</code>), 지금까지 센 횟수(<code>tries</code>). 그리고 하나가 더 있다. <strong>맞혔는가</strong>(<code>found</code>)다. 그만둘지 말지를 이것으로 정한다.</p><p><strong>④ 쪼갠다.</strong> 「한 번 묻고 답하기」와 「그것을 되풀이하기」로 나뉜다. 앞의 것은 앞 장에서 이미 해 본 일이다.</p><p><strong>⑤ 작은 것부터 돌린다.</strong> 되풀이 없이 한 번만 묻는 판이다. 「한 줄을 받았고, <strong>그리고</strong> 그 줄에 수가 있으면」을 <code>&amp;&amp;</code> 로 한 번에 묻는다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/guess_once.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">char</span></strong> line<span class="tok-x">[</span><span class="tok-n">100</span><span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> <span class="tok-s">"</span><span class="tok-s">"</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> secret <strong><span class="tok-x">=</span></strong> <span class="tok-n">37</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> guess <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+
+    <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Guess?</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong>fgets</strong><strong><span class="tok-x">(</span></strong><strong>line</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-k">sizeof</span></strong><strong> line</strong><strong><span class="tok-x">,</span></strong><strong> stdin</strong><strong><span class="tok-x">)</span></strong> <strong><span class="tok-x">&amp;&amp;</span></strong> <strong>sscanf</strong><strong><span class="tok-x">(</span></strong><strong>line</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-x">&amp;</span></strong><strong>guess</strong><strong><span class="tok-x">)</span></strong> <strong><span class="tok-x">==</span></strong> <span class="tok-n">1</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>guess <strong><span class="tok-x">&lt;</span></strong> secret<span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Higher.</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span> <strong><span class="tok-k">else</span></strong> <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>guess <strong><span class="tok-x">></span></strong> secret<span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Lower.</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span> <strong><span class="tok-k">else</span></strong> <span class="tok-x">{</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Correct.</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-in"><p class="demo-head">표준 입력으로 준 것</p><div class="demo-body"><pre><code>50
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>Guess?
+Lower.
+</code></pre></div></div><p>여기까지 돌아가면 이것을 <code>while</code> 로 감싼다. ③에서 정한 <code>found</code> 가 여기서 일한다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/guess_loop.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">char</span></strong> line<span class="tok-x">[</span><span class="tok-n">100</span><span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> <span class="tok-s">"</span><span class="tok-s">"</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> secret <strong><span class="tok-x">=</span></strong> <span class="tok-n">37</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">bool</span></strong> found <strong><span class="tok-x">=</span></strong> <span class="tok-n">false</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">!</span></strong>found<span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-t">int</span></strong> guess <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Guess?</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong>fgets</strong><strong><span class="tok-x">(</span></strong><strong>line</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-k">sizeof</span></strong><strong> line</strong><strong><span class="tok-x">,</span></strong><strong> stdin</strong><strong><span class="tok-x">)</span></strong> <strong><span class="tok-x">&amp;&amp;</span></strong> <strong>sscanf</strong><strong><span class="tok-x">(</span></strong><strong>line</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-x">&amp;</span></strong><strong>guess</strong><strong><span class="tok-x">)</span></strong> <strong><span class="tok-x">==</span></strong> <span class="tok-n">1</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>guess <strong><span class="tok-x">&lt;</span></strong> secret<span class="tok-x">)</span> <span class="tok-x">{</span>
+                <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Higher.</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+            <span class="tok-x">}</span> <strong><span class="tok-k">else</span></strong> <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>guess <strong><span class="tok-x">></span></strong> secret<span class="tok-x">)</span> <span class="tok-x">{</span>
+                <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Lower.</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+            <span class="tok-x">}</span> <strong><span class="tok-k">else</span></strong> <span class="tok-x">{</span>
+                <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Correct.</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+                found <strong><span class="tok-x">=</span></strong> <span class="tok-n">true</span><span class="tok-x">;</span>
+            <span class="tok-x">}</span>
+        <span class="tok-x">}</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-in"><p class="demo-head">표준 입력으로 준 것</p><div class="demo-body"><pre><code>50
+25
+37
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>Guess?
+Lower.
+Guess?
+Higher.
+Guess?
+Correct.
+</code></pre></div></div><p><code>while (!found)</code> 는 「아직 못 맞힌 동안」으로 읽는다. 처음에 <code>false</code> 로 두었다가 맞힌 순간 <code>true</code> 로 바꾼다. 이렇게 「어떤 일이 있었는가」를 적어 두는 변수를 흔히 플래그(flag)라 부른다. 깃발을 세워 두는 것과 같은 일이다.</p><div class="qa-box"><div class="dev qa-q"><p><span class="dev-label">문.</span> <code>found</code> 는 <code>while</code> 의 밖에서 만들고 <code>guess</code> 는 안에서 만들었다. 왜 다른가?</p></div><div class="dev qa-a"><p><span class="dev-label">답.</span> 블록 안에서 만든 칸은 <strong>그 블록 안에서만</strong> 있고, 되풀이할 때마다 새로 만들어진다. <code>guess</code> 는 물을 때마다 0에서 새로 시작하면 되니 안에 둔다. <code>found</code> 는 다음 바퀴에도 기억해야 하니 밖에 둔다. 안에 두면 돌 때마다 <code>false</code> 로 돌아간다.</p></div></div><p><strong>⑥ 깨뜨려 본다.</strong> <strong>아무것도 치지 않고 입력을 끝내면</strong> 어떻게 되는가? 리눅스와 macOS 의 터미널에서는 <code>Ctrl</code>+<code>D</code>, Windows 에서는 <code>Ctrl</code>+<code>Z</code> 다음에 <code>Enter</code>다. 받을 것이 없으니 못 맞히고, 못 맞혔으니 또 묻는다. <strong>영원히 묻는다.</strong> <code>abc</code> 를 쳤을 때 아무 말 없이 다시 묻는 것도 불친절하다. 횟수도 아직 세지 않았다. 셋을 더한 것이 완성된 판이다.</p><p>이 판은 「줄을 받았는가」와 「수가 있는가」를 따로 묻는다. 아니라고 할 때 <strong>할 일이 다르기</strong> 때문이다. 입력이 끝났으면 <code>break</code> 로 나가고, 수가 아니면 말해 주고 다시 묻는다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/guess.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">char</span></strong> line<span class="tok-x">[</span><span class="tok-n">100</span><span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> <span class="tok-s">"</span><span class="tok-s">"</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> secret <strong><span class="tok-x">=</span></strong> <span class="tok-n">37</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> tries <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">bool</span></strong> found <strong><span class="tok-x">=</span></strong> <span class="tok-n">false</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">!</span></strong>found<span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-t">int</span></strong> guess <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Guess?</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">!</span></strong><strong>fgets</strong><strong><span class="tok-x">(</span></strong><strong>line</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-k">sizeof</span></strong><strong> line</strong><strong><span class="tok-x">,</span></strong><strong> stdin</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong><span class="tok-k">break</span></strong><span class="tok-x">;</span>                        <em><span class="tok-c">/*</span></em><em><span class="tok-c"> no more input: do not ask forever </span></em><em><span class="tok-c">*/</span></em>
+        <span class="tok-x">}</span>
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong>sscanf</strong><strong><span class="tok-x">(</span></strong><strong>line</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-x">&amp;</span></strong><strong>guess</strong><strong><span class="tok-x">)</span></strong> <strong><span class="tok-x">!=</span></strong> <span class="tok-n">1</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Please type a number.</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span> <strong><span class="tok-k">else</span></strong> <span class="tok-x">{</span>
+            tries<strong><span class="tok-x">++</span></strong><span class="tok-x">;</span>
+            <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>guess <strong><span class="tok-x">&lt;</span></strong> secret<span class="tok-x">)</span> <span class="tok-x">{</span>
+                <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Higher.</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+            <span class="tok-x">}</span> <strong><span class="tok-k">else</span></strong> <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>guess <strong><span class="tok-x">></span></strong> secret<span class="tok-x">)</span> <span class="tok-x">{</span>
+                <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Lower.</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+            <span class="tok-x">}</span> <strong><span class="tok-k">else</span></strong> <span class="tok-x">{</span>
+                found <strong><span class="tok-x">=</span></strong> <span class="tok-n">true</span><span class="tok-x">;</span>
+            <span class="tok-x">}</span>
+        <span class="tok-x">}</span>
+    <span class="tok-x">}</span>
+
+    <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>found<span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Correct after </span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-s"> tries.</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> tries</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span> <strong><span class="tok-k">else</span></strong> <span class="tok-x">{</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">No more input. Goodbye.</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-in"><p class="demo-head">표준 입력으로 준 것</p><div class="demo-body"><pre><code>50
+abc
+25
+37
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>Guess?
+Lower.
+Guess?
+Please type a number.
+Guess?
+Higher.
+Guess?
+Correct after 3 tries.
+</code></pre></div></div><p>①에서 적은 예를 그대로 넣은 결과다. <code>abc</code> 는 횟수에 들지 않았고 세 번으로 맞게 셌다. 입력을 바로 끝내면 <code>No more input. Goodbye.</code> 를 찍고 끝난다.</p><div class="qa-box"><div class="dev qa-q"><p><span class="dev-label">문.</span> 맞힌 자리에서 바로 <code>break</code> 를 쓰면 <code>found</code> 는 없어도 되지 않는가?</p></div><div class="dev qa-a"><p><span class="dev-label">답.</span> 되풀이를 끝내는 데는 없어도 된다. 그런데 이 되풀이는 <strong>끝나는 까닭이 둘</strong>이다. 맞혀서 끝나거나, 입력이 없어서 끝난다. 밖으로 나온 뒤에 어느 쪽인지 알아야 인사말을 고를 수 있다. 플래그는 <strong>끝난 까닭을 밖으로 들고 나오는</strong> 데 쓴다. 까닭이 하나뿐이면 <code>break</code> 로 충분하다.</p></div></div><h3 id="s-3">54.3 끝나지 않는 되풀이를 만났을 때<a class="plink" href="#s-3" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>멈추는 조건을 잘못 정하면 끝나지 않는 프로그램이 된다. 흔한 모양은 이것이다.</p><pre><code data-lang="c"><strong><span class="tok-t">int</span></strong> left <strong><span class="tok-x">=</span></strong> <span class="tok-n">3</span><span class="tok-x">;</span>
+<strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span>left <strong><span class="tok-x">></span></strong> <span class="tok-n">0</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+    <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> left</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<span class="tok-x">}</span></code></pre><p>3, 2, 1을 찍으려고 했는데 3만 끝없이 쏟아진다. 손으로 따라가면 두 줄 만에 보인다. 둘째 바퀴에도 <code>left</code> 가 3이다. <strong>바꾸는 줄이 없다.</strong> 블록 안에 <code>left = left - 1;</code> 을 넣으면 멈춘다.</p><p>이미 돌고 있는 프로그램은 터미널에서 <code>Ctrl</code>+<code>C</code> 를 눌러 멈춘다. 컴퓨터가 고장 난 것이 아니고, 눌러도 해롭지 않다. 웹에서 돌리고 있다면 멈춤 단추를 누르거나 기다리면 된다. 그런 곳은 대개 오래 도는 프로그램을 스스로 끊는다.</p><p>멈춘 다음에 볼 곳은 둘이다. <strong><code>while</code> 의 괄호에 있는 것</strong>이 무엇인지 보고, <strong>블록 안에서 그것이 바뀌는지</strong> 본다.</p><h3 id="s-4">54.4 일부러 끝없이 돌게 하기<a class="plink" href="#s-4" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>거꾸로, 처음부터 끝없이 돌라고 적을 때도 있다. 끝낼지를 <strong>되풀이 한가운데서</strong> 알게 되는 경우다. 수를 받아 더하다가 0을 치면 합을 말하고 끝내는 프로그램이 그렇다. 수를 받아 보기 전에는 0인지 알 수 없다.</p><p>예를 먼저 적는다. 3, 4, 0을 치면 7이다. 0 뒤에 5를 더 쳐도 7이다. 이미 끝났기 때문이다. 기억할 것은 지금까지의 합(<code>total</code>)과 방금 받은 수(<code>n</code>)다. 코드는 한 군데를 비워 둔다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/until_zero_blank.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">char</span></strong> line<span class="tok-x">[</span><span class="tok-n">100</span><span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> <span class="tok-s">"</span><span class="tok-s">"</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> total <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span><span class="tok-n">true</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-t">int</span></strong> n <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Number? (0 to stop)</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">!</span></strong><strong>fgets</strong><strong><span class="tok-x">(</span></strong><strong>line</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-k">sizeof</span></strong><strong> line</strong><strong><span class="tok-x">,</span></strong><strong> stdin</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong><span class="tok-k">break</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+        <strong>sscanf</strong><strong><span class="tok-x">(</span></strong><strong>line</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-x">&amp;</span></strong><strong>n</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <em><span class="tok-c">/*</span></em><em><span class="tok-c"> here: leave the loop when n is 0 </span></em><em><span class="tok-c">*/</span></em>
+        total <strong><span class="tok-x">+=</span></strong> n<span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Total: </span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> total</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-in"><p class="demo-head">표준 입력으로 준 것</p><div class="demo-body"><pre><code>3
+4
+0
+5
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>Number? (0 to stop)
+Number? (0 to stop)
+Number? (0 to stop)
+Number? (0 to stop)
+Number? (0 to stop)
+Total: 12
+</code></pre></div></div><p><code>while (true)</code> 에서 나갈 길은 <code>break</code> 뿐이다. 지금은 0을 쳐도 나가지 않아서 뒤의 5까지 더해 12가 되었다. 주석이 있는 자리를 채워 7이 나오게 고쳐 본다.</p><p>채운 줄은 이것이고, 그러면 <code>Total: 7</code> 이 나온다. 5는 묻지도 않는다.</p><pre><code data-lang="c"><strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>n <strong><span class="tok-x">==</span></strong> <span class="tok-n">0</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+    <strong><span class="tok-k">break</span></strong><span class="tok-x">;</span>
+<span class="tok-x">}</span></code></pre><p><strong>깨뜨려 본다.</strong> <code>abc</code> 를 치면 어떻게 될까? <code>n</code> 은 블록 안에서 만들었으니 바퀴마다 0에서 새로 시작한다. 수를 읽지 못하면 그 0이 그대로 남고, 프로그램은 <strong>0을 친 것으로 알고</strong> 끝난다. 잘못 친 것과 그만두겠다는 것을 가르려면 숫자 맞히기에서 한 것처럼 <code>sscanf</code> 의 답을 확인해야 한다. 두 프로그램을 나란히 놓고 옮겨 본다.</p><div class="qa-box"><div class="dev qa-q"><p><span class="dev-label">문.</span> <code>if</code> 를 <code>total += n;</code> 의 <strong>뒤</strong>에 넣어도 7이 나온다. 그래도 되는가?</p></div><div class="dev qa-a"><p><span class="dev-label">답.</span> 이 문제에서는 된다. 0은 더해도 합이 그대로이기 때문이다. 그런데 「0이면」을 「−1이면」으로 바꾸는 날 답이 틀어진다. 끝내라는 신호는 <strong>더할 수가 아니므로</strong>, 더하기 전에 가려내는 쪽이 뜻에 맞는다.</p></div></div><h3 id="s-5">54.5 혼자 짜 보기<a class="plink" href="#s-5" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>예만 준다. 여섯 걸음은 스스로 밟는다.</p><ul><li><strong>거꾸로 세기.</strong> 5를 치면 5, 4, 3, 2, 1을 한 줄에 하나씩 찍고 <code>Go!</code> 로 끝낸다. 0을 치면 <code>Go!</code> 만 나온다. −3을 치면 무엇이 나와야 하는지는 <strong>먼저 정하고</strong> 짠다.</li><li><strong>박수 놀이.</strong> 1부터 30까지 찍되, 3의 배수 자리에는 수 대신 <code>clap</code> 을 찍는다. 다 되면 「일의 자리가 3, 6, 9인 수」로 규칙을 바꿔 본다. 고칠 곳이 한 줄이면 잘 짠 것이다.</li></ul><p>막히면 종이로 돌아간다. 손으로 할 수 없는 일은 아직 코드로 적을 수 없다.</p><p>풀이는 <a href="exercises-first-steps.html#ex-16-13">9-9</a> · <a href="exercises-first-steps.html#ex-16-16">9-12</a> 의 해답에 있다. 짜서 돌려 본 <strong>다음에</strong> 펼친다.</p><div>이 장의 연습문제: <a href="exercises-first-steps.html#ex-16-13">9-9</a> · <a href="exercises-first-steps.html#ex-16-14">9-10</a> · <a href="exercises-first-steps.html#ex-16-15">9-11</a> · <a href="exercises-first-steps.html#ex-16-16">9-12</a></div>
+<div class="nav"><a href="ask-and-decide.html">← 이전</a><span class="sp"></span><a href="index.html">목차로</a><span class="sp"></span><a href="draw-shapes.html">다음 →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "ko", "other": "../../en/book/keep-asking.html", "ver": "v0.123.1", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/proven_c_book/releases/download/v0.123.1/proven_c_book-v0.123.1-ko.pdf", "repo": "https://github.com/rubidus-api/proven_c_book", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "이 책의 GitHub 저장소", "t_home": "rubidus-api.github.io --- 공개된 모든 프로젝트", "t_repos": "github.com/rubidus-api --- 모든 저장소", "links": [], "colors": true, "search_none": "찾은 것이 없다"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>

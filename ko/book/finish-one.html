@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>58 하나 완성하기, 그리고 막혔을 때 — 용돈 기록장 — Proven C Book</title><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'"><style>.part-open { margin:0 0 2.6rem; padding-bottom:1.4rem; border-bottom:1px solid var(--line-strong); }
+.part-open .part-title { font-family:var(--ff-sans); font-weight:700; font-size:clamp(1.5rem,3.4vw,2.05rem);
+  line-height:var(--lh-head); margin:0 0 1.2rem; text-indent:0; text-align:left; }
+.part-open + h2 { margin-top:0; }
+</style>
+<script>(function(){try{var L=localStorage,o='pcb-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script><link rel="canonical" href="https://rubidus-api.github.io/proven_c_book/ko/book/finish-one.html"><link rel="alternate" hreflang="ko" href="https://rubidus-api.github.io/proven_c_book/ko/book/finish-one.html"><link rel="alternate" hreflang="en" href="https://rubidus-api.github.io/proven_c_book/en/book/finish-one.html"></head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="메뉴" title="메뉴">☰</button><a class="back" href="index.html" title="뒤로">← <span class="lbl">뒤로</span></a><span class="place"><strong><a href="index.html">Proven C Book</a></strong><span class="cur"> › 58장</span></span><span class="bar-nav"><a class="nb prev" href="split-the-work.html">‹ <span class="lbl">이전</span></a><a class="nb toc" href="index.html"><span class="lbl">목차</span></a><a class="nb next" href="flags-and-menus.html"><span class="lbl">다음</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>이 장의 차례</strong></div><div class="here-body"><a class="lv3" href="#s-1"><span class="tf-no">58.1</span>무엇을 만들지 먼저 적는다</a><a class="lv3" href="#s-2"><span class="tf-no">58.2</span>하나만 제대로 받는다</a><a class="lv3" href="#s-3"><span class="tf-no">58.3</span>여러 개를 적어 둔다</a><a class="lv3" href="#s-4"><span class="tf-no">58.4</span>더하고, 고르고, 완성한다</a><a class="lv3" href="#s-5"><span class="tf-no">58.5</span>막혔을 때 해 볼 것</a><a class="lv3" href="#s-6"><span class="tf-no">58.6</span>어디까지 왔고, 무엇을 아직 못 하는가</a><a class="lv3" href="#s-7"><span class="tf-no">58.7</span>혼자 짜 보기</a></div></div>
+<main id="content"><div class="wrap">
+<h2>58 하나 완성하기, 그리고 막혔을 때 — 용돈 기록장</h2><div></div><div class="dev open prereq"><p class="dev-label">먼저 알아야 할 것</p><div class="open-body"><div>53장 묻고 갈라지기 · 엉뚱한 답 알아보기</div><div>56장 여러 개 다루기 · 배열, 가장 큰 것</div><div>57장 일을 나누기 · 함수로 일을 떼어 내기</div></div></div><div class="dev open deepqa"><p class="dev-label">돌아보기</p><div class="open-body"><p>지금까지의 프로그램은 저마다 한 가지를 했다. 묻기, 되풀이하기, 여럿 다루기, 나누기를 <strong>한 프로그램에 모두</strong> 써야 할 때는 어디부터 적기 시작하는가?</p><div class="qa-a"><p><span class="dev-label">답.</span> 가장 작은 것부터다. 다 적고 나서 돌리는 것이 아니라, 처음부터 끝까지 <strong>돌아가는 상태</strong>로 두고 하나씩 붙인다. 이 장이 그 과정을 그대로 보인다.</p></div></div></div><div class="dev open why"><p class="dev-label">이 장의 필요성과 맥락</p><div class="open-body">배운 것을 하나씩은 아는데 막상 짜려면 손이 멈추는 때가 있다. 모으는 일은 따로 익혀야 하기 때문이다. 작더라도 <strong>끝까지</strong> 만들어 보면 다음 것은 덜 막막하다.</div></div><div class="dev open organizer"><p class="dev-label">이 장이 끝나면</p><div class="open-body">쓴 돈을 하나씩 받아 두었다가 몇 번 썼는지, 모두 얼마인지, 가장 크게 쓴 것이 얼마인지 알려 주는 용돈 기록장을 완성한다. 그리고 막혔을 때 해 볼 일의 목록을 얻는다.</div></div><div class="dev open questions"><p class="dev-label">이 장에서 답할 질문</p><div class="open-body"><ol class="qlist"><li>금액을 배열에 담지 않고 합계와 가장 큰 것만 기억해도 되지 않는가?</li></ol></div></div><div></div><h3 id="s-1">58.1 무엇을 만들지 먼저 적는다<a class="plink" href="#s-1" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p><strong>① 예를 적는다.</strong> 3,500원, 1,200원, 8,000원을 쓰고 0을 쳐서 끝냈다면 세 번, 합계 12,700원, 가장 큰 것은 8,000원이다.</p><p>예를 적었으니 <strong>정할 것</strong>을 찾는다. 답은 하나가 아니다. 정했다는 것이 중요하다.</p><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>물음</strong></th><th><strong>이 장에서 정한 것</strong></th></tr><tr><td>언제 끝나는가</td><td>0을 치면. 입력이 끊겨도 끝난다</td></tr><tr><td><code>lunch</code> 라고 치면</td><td>기록하지 않고 다시 묻는다</td></tr><tr><td>−50을 치면</td><td>기록하지 않고 다시 묻는다</td></tr><tr><td>아주 큰 수를 치면</td><td>백만까지만 받는다</td></tr><tr><td>하나도 적지 않고 끝내면</td><td>0번이라고만 말한다</td></tr><tr><td>얼마나 많이 적을 수 있나</td><td>100개까지</td></tr></table></div><span id="doc-float-305"></span><p class="float-caption">표 58.1 — 용돈 기록장을 짜기 전에 정한 것</p></figure><p><strong>② 손으로 푼다.</strong> 공책에 적는 것과 같다. 쓸 때마다 한 줄씩 적고, 마지막에 줄 수를 세고, 더하고, 가장 큰 것에 동그라미를 친다.</p><p><strong>③ 기억할 것</strong>은 적은 금액들(<code>amounts</code>)과 몇 줄인지(<code>count</code>)다. <strong>④ 쪼갠다.</strong> 앞의 문장에서 동사를 찾으면 일이 나온다. 하나 <strong>받기</strong>, 적어 <strong>두기</strong>, <strong>더하기</strong>, 가장 큰 것 <strong>고르기</strong>. 뒤의 둘은 이미 짜 본 것이다.</p><h3 id="s-2">58.2 하나만 제대로 받는다<a class="plink" href="#s-2" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p><strong>⑤ 작은 것부터 돌린다.</strong> 금액 하나를 제대로 받는 일부터 한다. 여기에 이름을 붙여 <code>read_amount</code> 로 떼어 낸다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/allowance_1.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<em><span class="tok-c">/*</span></em><em><span class="tok-c"> Reads one amount. Returns 0 when the user is done or the input ends. </span></em><em><span class="tok-c">*/</span></em>
+<strong><span class="tok-t">int</span></strong> <strong>read_amount</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">char</span></strong> line<span class="tok-x">[</span><span class="tok-n">100</span><span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> <span class="tok-s">"</span><span class="tok-s">"</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> amount <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span><span class="tok-n">true</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Amount? (0 to finish)</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">!</span></strong><strong>fgets</strong><strong><span class="tok-x">(</span></strong><strong>line</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-k">sizeof</span></strong><strong> line</strong><strong><span class="tok-x">,</span></strong><strong> stdin</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong>sscanf</strong><strong><span class="tok-x">(</span></strong><strong>line</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-x">&amp;</span></strong><strong>amount</strong><strong><span class="tok-x">)</span></strong> <strong><span class="tok-x">==</span></strong> <span class="tok-n">1</span> <strong><span class="tok-x">&amp;&amp;</span></strong> amount <strong><span class="tok-x">>=</span></strong> <span class="tok-n">0</span> <strong><span class="tok-x">&amp;&amp;</span></strong> amount <strong><span class="tok-x">&lt;=</span></strong> <span class="tok-n">1000000</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong><span class="tok-k">return</span></strong> amount<span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Please type a number from 0 to 1000000.</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+<span class="tok-x">}</span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> amount <strong><span class="tok-x">=</span></strong> <strong>read_amount</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+
+    <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">You typed </span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-s">.</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> amount</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-in"><p class="demo-head">표준 입력으로 준 것</p><div class="demo-body"><pre><code>lunch
+-50
+3500
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>Amount? (0 to finish)
+Please type a number from 0 to 1000000.
+Amount? (0 to finish)
+Please type a number from 0 to 1000000.
+Amount? (0 to finish)
+You typed 3500.
+</code></pre></div></div><p>엉뚱한 답이 오면 다시 묻고, 쓸 만한 답이 오면 <code>return</code> 으로 나간다. 입력이 끊겼을 때는 0을 돌려준다. 부르는 쪽에서는 0을 「끝」으로 알기로 했으니 따로 할 일이 없다.</p><p>이 한 조각이 맞는지 <strong>지금</strong> 확인한다. <code>lunch</code>, <code>-50</code>, 3500을 넣어 보았고 뜻대로다. 앞으로 답이 틀리면 여기보다 <strong>새로 붙인 곳</strong>을 먼저 의심하면 된다.</p><p>한 가지는 솔직히 적어 둔다. <code>amount &lt;= 1000000</code> 은 200만을 물리치지만, 스무 자리 수처럼 <code>int</code> 에 <strong>담기지도 않는</strong> 수까지 막아 주지는 못한다. 그런 수는 <code>sscanf</code> 가 읽는 순간 이미 어긋나서, 그 뒤에 하는 검사는 소용이 없다. 막으려면 44장의 규율대로 글자를 살펴 읽어야 한다. 1판은 작게 두고, 그 일은 3판에서 한다(60장).</p><h3 id="s-3">58.3 여러 개를 적어 둔다<a class="plink" href="#s-3" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>받은 것을 배열에 담는다. <code>main</code> 만 바뀌고 <code>read_amount</code> 는 그대로다. 합계는 아직 내지 않는다. <strong>담은 것이 맞는지</strong> 먼저 보려고 그대로 찍는다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/allowance_2_draft.c (발췌)</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> amounts<span class="tok-x">[</span><span class="tok-n">100</span><span class="tok-x">]</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> count <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span>count <strong><span class="tok-x">&lt;</span></strong> <span class="tok-n">100</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-t">int</span></strong> amount <strong><span class="tok-x">=</span></strong> <strong>read_amount</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+
+        amounts<span class="tok-x">[</span>count<span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> amount<span class="tok-x">;</span>
+        count<strong><span class="tok-x">++</span></strong><span class="tok-x">;</span>
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>amount <strong><span class="tok-x">==</span></strong> <span class="tok-n">0</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong><span class="tok-k">break</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+    <span class="tok-x">}</span>
+
+    <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Entries: </span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> count</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> count<span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> amounts</strong><strong><span class="tok-x">[</span></strong><strong>i</strong><strong><span class="tok-x">]</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span></code></pre></div></div><div class="demo demo-in"><p class="demo-head">표준 입력으로 준 것</p><div class="demo-body"><pre><code>3500
+1200
+0
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>Amount? (0 to finish)
+Amount? (0 to finish)
+Amount? (0 to finish)
+Entries: 3
+3500
+1200
+0
+</code></pre></div></div><p>두 개를 적었는데 세 개라고 하고, 0원이 하나 끼어 있다. 끝내라는 신호까지 적어 버렸다. <code>amounts</code> 에 담는 줄과 <code>if</code> 의 차례를 본다. <strong>담고 나서</strong> 끝낼지를 묻고 있다. 일부러 끝없이 돌게 하던 프로그램에서 본 것과 같은 자리다. 먼저 묻고, 아니면 담는다.</p><pre><code data-lang="c"><strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>amount <strong><span class="tok-x">==</span></strong> <span class="tok-n">0</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+    <strong><span class="tok-k">break</span></strong><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+amounts<span class="tok-x">[</span>count<span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> amount<span class="tok-x">;</span>
+count<strong><span class="tok-x">++</span></strong><span class="tok-x">;</span></code></pre><p>합계부터 냈다면 이 잘못은 보이지 않았을 것이다. 0은 더해도 합계가 그대로이고, 가장 큰 것도 바뀌지 않는다. 횟수만 하나 많은 것을 나중에야 알았을지 모른다. <strong>가운데에서 한 번 찍어 본 덕</strong>이다.</p><h3 id="s-4">58.4 더하고, 고르고, 완성한다<a class="plink" href="#s-4" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>남은 두 일을 붙인다. <code>largest_of</code> 는 앞 장의 것이고, <code>total_of</code> 는 같은 꼴이다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/first-steps/allowance.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<em><span class="tok-c">/*</span></em><em><span class="tok-c"> Reads one amount. Returns 0 when the user is done or the input ends. </span></em><em><span class="tok-c">*/</span></em>
+<strong><span class="tok-t">int</span></strong> <strong>read_amount</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">char</span></strong> line<span class="tok-x">[</span><span class="tok-n">100</span><span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> <span class="tok-s">"</span><span class="tok-s">"</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> amount <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span><span class="tok-n">true</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Amount? (0 to finish)</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">!</span></strong><strong>fgets</strong><strong><span class="tok-x">(</span></strong><strong>line</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-k">sizeof</span></strong><strong> line</strong><strong><span class="tok-x">,</span></strong><strong> stdin</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong>sscanf</strong><strong><span class="tok-x">(</span></strong><strong>line</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-x">&amp;</span></strong><strong>amount</strong><strong><span class="tok-x">)</span></strong> <strong><span class="tok-x">==</span></strong> <span class="tok-n">1</span> <strong><span class="tok-x">&amp;&amp;</span></strong> amount <strong><span class="tok-x">>=</span></strong> <span class="tok-n">0</span> <strong><span class="tok-x">&amp;&amp;</span></strong> amount <strong><span class="tok-x">&lt;=</span></strong> <span class="tok-n">1000000</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong><span class="tok-k">return</span></strong> amount<span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Please type a number from 0 to 1000000.</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+<span class="tok-x">}</span>
+
+<strong><span class="tok-t">int</span></strong> <strong>total_of</strong><span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> amounts<span class="tok-x">[</span><span class="tok-x">]</span><span class="tok-x">,</span> <strong><span class="tok-t">int</span></strong> count<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> total <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> count<span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        total <strong><span class="tok-x">+=</span></strong> amounts<span class="tok-x">[</span>i<span class="tok-x">]</span><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> total<span class="tok-x">;</span>
+<span class="tok-x">}</span>
+
+<em><span class="tok-c">/*</span></em><em><span class="tok-c"> count must be at least 1 </span></em><em><span class="tok-c">*/</span></em>
+<strong><span class="tok-t">int</span></strong> <strong>largest_of</strong><span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> amounts<span class="tok-x">[</span><span class="tok-x">]</span><span class="tok-x">,</span> <strong><span class="tok-t">int</span></strong> count<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> largest <strong><span class="tok-x">=</span></strong> amounts<span class="tok-x">[</span><span class="tok-n">0</span><span class="tok-x">]</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> count<span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>amounts<span class="tok-x">[</span>i<span class="tok-x">]</span> <strong><span class="tok-x">></span></strong> largest<span class="tok-x">)</span> <span class="tok-x">{</span>
+            largest <strong><span class="tok-x">=</span></strong> amounts<span class="tok-x">[</span>i<span class="tok-x">]</span><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> largest<span class="tok-x">;</span>
+<span class="tok-x">}</span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> amounts<span class="tok-x">[</span><span class="tok-n">100</span><span class="tok-x">]</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> count <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span>count <strong><span class="tok-x">&lt;</span></strong> <span class="tok-n">100</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-t">int</span></strong> amount <strong><span class="tok-x">=</span></strong> <strong>read_amount</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>amount <strong><span class="tok-x">==</span></strong> <span class="tok-n">0</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong><span class="tok-k">break</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+        amounts<span class="tok-x">[</span>count<span class="tok-x">]</span> <strong><span class="tok-x">=</span></strong> amount<span class="tok-x">;</span>
+        count<strong><span class="tok-x">++</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+
+    <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Entries: </span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> count</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>count <strong><span class="tok-x">></span></strong> <span class="tok-n">0</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Total: </span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong>total_of</strong><strong><span class="tok-x">(</span></strong><strong>amounts</strong><strong><span class="tok-x">,</span></strong><strong> count</strong><strong><span class="tok-x">)</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Largest: </span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong>largest_of</strong><strong><span class="tok-x">(</span></strong><strong>amounts</strong><strong><span class="tok-x">,</span></strong><strong> count</strong><strong><span class="tok-x">)</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-in"><p class="demo-head">표준 입력으로 준 것</p><div class="demo-body"><pre><code>3500
+1200
+lunch
+-50
+8000
+0
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>Amount? (0 to finish)
+Amount? (0 to finish)
+Amount? (0 to finish)
+Please type a number from 0 to 1000000.
+Amount? (0 to finish)
+Please type a number from 0 to 1000000.
+Amount? (0 to finish)
+Amount? (0 to finish)
+Entries: 3
+Total: 12700
+Largest: 8000
+</code></pre></div></div><p><strong>⑥ 깨뜨려 본다.</strong> 처음에 정한 것이 그대로 시험이 된다. <code>lunch</code> 와 −50은 위에서 물리쳤다. 바로 0을 치면 <code>Entries: 0</code> 만 나온다. <code>if (count > 0)</code> 이 있어서다. 이것이 없으면 <code>largest_of</code> 가 <strong>아무것도 담지 않은 첫 칸</strong>을 읽는다. 아무것도 치지 않고 입력을 끝내도 같은 답이 나온다.</p><p>100개를 채우는 것은 손으로 넣어 보기 어렵다. 그럴 때는 수를 줄인다. <code>amounts[100]</code> 과 <code>count &lt; 100</code> 의 100을 <strong>함께</strong> 3으로 바꾸면(<code>line[100]</code> 은 그대로 둔다) 세 번만 받고 더 묻지 않아야 한다. <strong>한계는 작게 줄여서 시험한다.</strong></p><div class="qa-box"><div class="dev qa-q"><p><span class="dev-label">문.</span> 금액을 배열에 담지 않고 합계와 가장 큰 것만 기억해도 되지 않는가?</p></div><div class="dev qa-a"><p><span class="dev-label">답.</span> 지금의 물음에는 그것으로 된다. 칸도 100개로 묶이지 않는다. 그런데 「큰 것부터 보여 달라」, 「세 번째에 적은 것을 지워 달라」가 붙는 날에는 낱낱의 금액이 있어야 한다. 이 프로그램은 더 자랄 수 있게 담아 두었다. 자라지 않을 프로그램이라면 기억하는 것이 적은 쪽이 낫다.</p></div></div><h3 id="s-5">58.5 막혔을 때 해 볼 것<a class="plink" href="#s-5" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>짜다가 막히는 것은 잘못하고 있다는 신호가 아니다. 다만 <strong>가만히 들여다보고만 있는 것</strong>은 대개 도움이 되지 않는다. 막힌 모양에 따라 할 일이 다르다.</p><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>막힌 모양</strong></th><th><strong>해 볼 것</strong></th></tr><tr><td>어디부터 적을지 모르겠다</td><td>예를 하나 적고 종이로 푼다. 종이로도 안 되면 문제를 더 작게 만든다</td></tr><tr><td>컴파일이 안 된다</td><td>첫 번째 오류만, 가리킨 줄과 바로 윗줄을 본다</td></tr><tr><td>돌아가는데 답이 틀린다</td><td>틀리는 <strong>가장 작은 입력</strong>을 찾아 손으로 따라간다</td></tr><tr><td>어디서 틀리는지 모르겠다</td><td>가운데에 <code>printf</code> 를 넣어 값을 찍는다. 맞는 곳과 틀린 곳 사이로 좁혀 간다</td></tr><tr><td>방금까지 됐는데 안 된다</td><td>마지막에 고친 것을 되돌린다. 되는 상태에서 하나씩 다시 고친다</td></tr><tr><td>끝나지 않는다</td><td><code>while</code> 의 괄호에 있는 것이 안에서 바뀌는지 본다</td></tr><tr><td>다 해 봤다</td><td>누군가에게 한 줄씩 소리 내어 설명한다. 듣는 사람이 없어도 된다</td></tr></table></div><span id="doc-float-306"></span><p class="float-caption">표 58.2 — 막힌 모양에 따라 해 볼 것</p></figure><p>마지막 것은 농담이 아니다. 설명하려면 줄마다 <strong>왜 있는지</strong>를 말해야 하고, 말이 막히는 줄이 대개 범인이다. 그래도 안 되면 자고 일어나서 본다. 한 줄씩 세워 가며 값을 보여 주는 디버거도 있다 (18장).</p><h3 id="s-6">58.6 어디까지 왔고, 무엇을 아직 못 하는가<a class="plink" href="#s-6" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>거스름돈을 세는 데서 시작해, 이제는 물어보고, 엉뚱한 답을 물리치고, 여러 개를 담아 두고, 일을 나누어 답을 낸다. 표준 C 로 짜는 작은 도구들의 뼈대가 이것이다.</p><p>이 기록장이 아직 못 하는 것도 적어 둔다.</p><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>못 하는 것</strong></th><th><strong>어디서 하나</strong></th></tr><tr><td>적는 도중에 합계를 보거나 무엇을 할지 고르기</td><td>2판, 59장</td></tr><tr><td>「점심 3500」처럼 이름을 함께 적기</td><td>3판, 60장</td></tr><tr><td><code>42xyz</code> 와 아주 큰 수를 제대로 물리치기</td><td>3판, 60장</td></tr><tr><td>금액과 이름을 한 덩어리로 옮기기</td><td>4판, 61장</td></tr><tr><td>100개를 넘겨 적기</td><td>5판, 66장</td></tr><tr><td>껐다 켜도 남아 있게 하기</td><td>파일에 적는다, 94장</td></tr></table></div><span id="doc-float-307"></span><p class="float-caption">표 58.3 — 용돈 기록장 1판이 아직 못 하는 것과 그것을 하는 자리</p></figure><p>4판까지는 이미 배운 것만으로 된다. 이어지는 세 장이 한 줄씩 지워 간다. 책을 덮고 1판을 혼자 다시 짜 본 다음에 넘어가면 가장 좋다.</p><h3 id="s-7">58.7 혼자 짜 보기<a class="plink" href="#s-7" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><ul><li><strong>평균과 가장 작은 것.</strong> 완성한 기록장에 두 줄을 더한다. 3,500원과 1,200원의 평균은 2,350원이다. 나누어 떨어지지 않으면 어떻게 할지 정한다. 하나도 적지 않았을 때를 잊지 않는다.</li><li><strong>작은 돈 따로 세기.</strong> 1,000원보다 적게 쓴 것이 몇 번인지 말한다. 어느 함수를 본떠 만들면 되는지부터 찾는다.</li><li><strong>내 것 하나.</strong> 하루에 마신 물, 읽은 쪽수, 걸은 거리. 세고 싶은 것을 하나 골라 처음부터 짠다. 물어볼 것과 답할 것을 <strong>먼저 종이에</strong> 적는다.</li></ul><p>풀이는 <a href="exercises-first-steps.html#ex-16-30">9-26</a> · <a href="exercises-first-steps.html#ex-16-31">9-27</a> 의 해답에 있다. 짜서 돌려 본 <strong>다음에</strong> 펼친다.</p><p>막힌 곳이 있으면 알려 주면 좋겠다. 틀린 것을 찾은 것이 아니어도 된다. 어느 장 어느 절에서 멈췄는지, 무엇을 하려던 참이었는지, 화면에 무엇이 나왔는지만 적어도 다음 판을 고치는 데 쓰인다. 보낼 곳은 책 앞의 「저작권과 연락처」에 있다.</p><div>이 장의 연습문제: <a href="exercises-first-steps.html#ex-16-29">9-25</a> · <a href="exercises-first-steps.html#ex-16-30">9-26</a> · <a href="exercises-first-steps.html#ex-16-31">9-27</a> · <a href="exercises-first-steps.html#ex-16-32">9-28</a></div>
+<div class="nav"><a href="split-the-work.html">← 이전</a><span class="sp"></span><a href="index.html">목차로</a><span class="sp"></span><a href="flags-and-menus.html">다음 →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "ko", "other": "../../en/book/finish-one.html", "ver": "v0.123.1", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/proven_c_book/releases/download/v0.123.1/proven_c_book-v0.123.1-ko.pdf", "repo": "https://github.com/rubidus-api/proven_c_book", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "이 책의 GitHub 저장소", "t_home": "rubidus-api.github.io --- 공개된 모든 프로젝트", "t_repos": "github.com/rubidus-api --- 모든 저장소", "links": [], "colors": true, "search_none": "찾은 것이 없다"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>

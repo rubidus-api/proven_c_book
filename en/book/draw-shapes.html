@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>55 Printing shapes — from picture to code — Proven C Book</title><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'"><style>.part-open { margin:0 0 2.6rem; padding-bottom:1.4rem; border-bottom:1px solid var(--line-strong); }
+.part-open .part-title { font-family:var(--ff-sans); font-weight:700; font-size:clamp(1.5rem,3.4vw,2.05rem);
+  line-height:var(--lh-head); margin:0 0 1.2rem; text-indent:0; text-align:left; }
+.part-open + h2 { margin-top:0; }
+</style>
+<script>(function(){try{var L=localStorage,o='pcb-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script><link rel="canonical" href="https://rubidus-api.github.io/proven_c_book/en/book/draw-shapes.html"><link rel="alternate" hreflang="ko" href="https://rubidus-api.github.io/proven_c_book/ko/book/draw-shapes.html"><link rel="alternate" hreflang="en" href="https://rubidus-api.github.io/proven_c_book/en/book/draw-shapes.html"></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="Menu" title="Menu">☰</button><a class="back" href="index.html" title="Back">← <span class="lbl">Back</span></a><span class="place"><strong><a href="index.html">Proven C Book</a></strong><span class="cur"> › ch. 55</span></span><span class="bar-nav"><a class="nb prev" href="keep-asking.html">‹ <span class="lbl">Prev</span></a><a class="nb toc" href="index.html"><span class="lbl">TOC</span></a><a class="nb next" href="many-at-once.html"><span class="lbl">Next</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>Contents of this chapter</strong></div><div class="here-body"><a class="lv3" href="#s-1"><span class="tf-no">55.1</span>Turn the picture into a table</a><a class="lv3" href="#s-2"><span class="tf-no">55.2</span>A repetition inside a repetition</a><a class="lv3" href="#s-3"><span class="tf-no">55.3</span>The triangle upside down</a><a class="lv3" href="#s-4"><span class="tf-no">55.4</span>A space is a character too</a><a class="lv3" href="#s-5"><span class="tf-no">55.5</span>Ask about each position</a><a class="lv3" href="#s-6"><span class="tf-no">55.6</span>On your own</a></div></div>
+<main id="content"><div class="wrap">
+<h2>55 Printing shapes — from picture to code</h2><div></div><div class="dev open prereq"><p class="dev-label">What to know first</p><div class="open-body"><div>Chapter 54, Doing it again · following by hand in a table</div><div>Chapter 42, Loop techniques · nested loops</div></div></div><div class="dev open deepqa"><p class="dev-label">Looking back</p><div class="open-body"><p>The repetitions of the previous chapter printed one number per line. How do you write one that lays stars out <strong>across</strong>, and then stacks such lines <strong>down</strong>?</p><div class="qa-a"><p><span class="dev-label">A.</span> Two different things are repeated. Within a line, the stars; and then the line itself. So the loops are nested. The hard part is not the nesting but writing <strong>how many times the inner one runs</strong> in terms of the outer number.</p></div></div></div><div class="dev open why"><p class="dev-label">The need for this chapter, and its context</p><div class="open-body">You will rarely need a program that prints shapes out of stars. What you take away is <strong>how to turn a rule you can see into an expression</strong>. Drawing up a table and finding the rule for each column works just as well for calendars, tables, pictures and game boards. And when it is wrong, <strong>you see it at once</strong>.</div></div><div class="dev open organizer"><p class="dev-label">By the end of this chapter</p><div class="open-body">You print a right triangle, one hanging upside down, a pyramid and a hollow box. When you meet a new shape, you work it out in the order <strong>picture → table → expression → code</strong>.</div></div><div class="dev open questions"><p class="dev-label">The questions this chapter answers</p><div class="open-body"><ol class="qlist"><li>The inner repetition counts from 0 (<code>int i = 0; i &lt; row</code>), but the outer one counts from 1 (<code>int row = 1; row &lt;= height</code>). Why the difference?</li><li>Could the outer repetition count backwards from 4 to 1 instead?</li></ol></div></div><div></div><h3 id="s-1">55.1 Turn the picture into a table<a class="plink" href="#s-1" aria-label="Link to this section" title="Link to this section">#</a></h3><div></div><p>This is the shape we want. Its height is 4.</p><pre><code data-lang="text">*
+**
+***
+****</code></pre><p>If you look at the picture and try to think of the code straight away, you tend to get stuck, because the two are far apart. Put <strong>a table</strong> between them. Count the stars in each line.</p><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>Line</strong></th><th><strong>Stars</strong></th></tr><tr><td>1</td><td>1</td></tr><tr><td>2</td><td>2</td></tr><tr><td>3</td><td>3</td></tr><tr><td>4</td><td>4</td></tr></table></div><span id="doc-float-300"></span><p class="float-caption">Table 55.1 — stars in each line of a right triangle of height 4</p></figure><p>The table states one rule. <strong>Line <code>row</code> has <code>row</code> stars.</strong> Now the steps can be written in plain words.</p><ol><li>Repeat from the first line to the fourth.</li><li>In each line, print <code>row</code> stars.</li><li>Start a new line.</li></ol><p>The second step is itself a repetition. Do not write it all at once; run <strong>the smallest piece</strong> first, a single line of five stars.</p><div class="demo demo-src"><p class="demo-head"><code>examples-en/first-steps/line.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> <span class="tok-n">5</span><span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">*</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">Output</p><div class="demo-body"><pre><code>*****
+</code></pre></div></div><p><code>printf("*")</code> has no <code>\n</code>, so the next star follows on the same line. The new line comes <strong>just once</strong>, after all the stars.</p><h3 id="s-2">55.2 A repetition inside a repetition<a class="plink" href="#s-2" aria-label="Link to this section" title="Link to this section">#</a></h3><div></div><p>One line works, so wrap it in an outer repetition. Remember to change the 5 of the five stars to <code>row</code>.</p><div class="demo demo-src"><p class="demo-head"><code>examples-en/first-steps/triangle_draft.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> height <strong><span class="tok-x">=</span></strong> <span class="tok-n">4</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> row <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> row <strong><span class="tok-x">&lt;=</span></strong> height<span class="tok-x">;</span> row<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> row<span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">*</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">Output</p><div class="demo-body"><pre><code>*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+</code></pre></div></div><p>There are ten stars, which is right (1 + 2 + 3 + 4). But they all run downwards. <strong>The count is right and the shape is wrong</strong>, so suspect not the expression that counts stars but the place where the line breaks.</p><p>Follow it by hand, as in the previous chapter. When <code>row</code> is 2 the inner block runs twice. The new line is in that block, so every star brings a new line with it. In the steps we wrote in words, the new line was the third, something to do <strong>after all</strong> the stars. Move it <strong>out</strong> of the inner block.</p><div class="demo demo-src"><p class="demo-head"><code>examples-en/first-steps/triangle.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> height <strong><span class="tok-x">=</span></strong> <span class="tok-n">4</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> row <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> row <strong><span class="tok-x">&lt;=</span></strong> height<span class="tok-x">;</span> row<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> row<span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">*</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">Output</p><div class="demo-body"><pre><code>*
+**
+***
+****
+</code></pre></div></div><div class="qa-box"><div class="dev qa-q"><p><span class="dev-label">Q.</span> The inner repetition counts from 0 (<code>int i = 0; i &lt; row</code>), but the outer one counts from 1 (<code>int row = 1; row &lt;= height</code>). Why the difference?</p></div><div class="dev qa-a"><p><span class="dev-label">A.</span> The outer <code>row</code> is <strong>a number that means something</strong>. It is “which line”, and it is used in the expression for the number of stars. The table calls the first line 1, so counting from 1 makes the table and the expression agree. The inner <code>i</code> <strong>only counts rounds</strong>. Its value is not used anywhere. “From 0 while less than <code>n</code>” goes round exactly <code>n</code> times, and it is the usual way to count rounds in C.</p></div></div><p><strong>Try to break it.</strong> Change <code>height</code> to 1 and you get one star. Change it to 0 and nothing appears, because “is 1 less than or equal to 0?” is false from the start and no round is done. Both are what we wanted.</p><h3 id="s-3">55.3 The triangle upside down<a class="plink" href="#s-3" aria-label="Link to this section" title="Link to this section">#</a></h3><div></div><p>Do one more the same way. This time it is 4, 3, 2, 1.</p><pre><code data-lang="text">****
+***
+**
+*</code></pre><p>Draw the table first, and look for an expression that makes the number of stars from <code>row</code>.</p><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>Line</strong></th><th><strong>Stars</strong></th><th><strong>Added together</strong></th></tr><tr><td>1</td><td>4</td><td>5</td></tr><tr><td>2</td><td>3</td><td>5</td></tr><tr><td>3</td><td>2</td><td>5</td></tr><tr><td>4</td><td>1</td><td>5</td></tr></table></div><span id="doc-float-301"></span><p class="float-caption">Table 55.2 — stars in each line of the upside-down triangle, and the two added</p></figure><p>When one goes up by one as the other goes down by one, <strong>add the two</strong>. It is always 5, and 5 is <code>height + 1</code>. So the number of stars is 5 minus the line number. In the code below the expression has not been filled in, so for now it prints the earlier triangle. Fix the expression in the line with the comment.</p><div class="demo demo-src"><p class="demo-head"><code>examples-en/first-steps/hanging_blank.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> height <strong><span class="tok-x">=</span></strong> <span class="tok-n">4</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> row <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> row <strong><span class="tok-x">&lt;=</span></strong> height<span class="tok-x">;</span> row<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-t">int</span></strong> stars <strong><span class="tok-x">=</span></strong> row<span class="tok-x">;</span>                  <em><span class="tok-c">/*</span></em><em><span class="tok-c"> here: 4, 3, 2, 1 </span></em><em><span class="tok-c">*/</span></em>
+
+        <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> stars<span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">*</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">Output</p><div class="demo-body"><pre><code>*
+**
+***
+****
+</code></pre></div></div><p>This is the fixed line, and with it the line of four comes first. Not one other character changes.</p><pre><code data-lang="c"><strong><span class="tok-t">int</span></strong> stars <strong><span class="tok-x">=</span></strong> height <strong><span class="tok-x">+</span></strong> <span class="tok-n">1</span> <strong><span class="tok-x">-</span></strong> row<span class="tok-x">;</span></code></pre><div class="qa-box"><div class="dev qa-q"><p><span class="dev-label">Q.</span> Could the outer repetition count backwards from 4 to 1 instead?</p></div><div class="dev qa-a"><p><span class="dev-label">A.</span> It could. If you thought of that first, that is a correct solution too. We looked for the expression because of the next shape. In a pyramid, one line needs two counts at once, <strong>one going up and one going down</strong>. Counting the outer repetition backwards gets only one of them right.</p></div></div><h3 id="s-4">55.4 A space is a character too<a class="plink" href="#s-4" aria-label="Link to this section" title="Link to this section">#</a></h3><div></div><p>Now a shape gathered in the middle.</p><pre><code data-lang="text">   *
+  ***
+ *****
+*******</code></pre><p>The screen starts at the left edge, so to move the stars to the middle you have to <strong>print spaces in front</strong>. A space cannot be seen, but it is a character and appears only if you print it. So the table gains a column.</p><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>Line</strong></th><th><strong>Spaces in front</strong></th><th><strong>Stars</strong></th></tr><tr><td>1</td><td>3</td><td>1</td></tr><tr><td>2</td><td>2</td><td>3</td></tr><tr><td>3</td><td>1</td><td>5</td></tr><tr><td>4</td><td>0</td><td>7</td></tr><tr><td><code>row</code></td><td><code>height - row</code></td><td><code>2 * row - 1</code></td></tr></table></div><span id="doc-float-302"></span><p class="float-caption">Table 55.3 — spaces and stars in each line of a pyramid of height 4</p></figure><p>The spaces plus the line number always make 4. The stars go up <strong>by two</strong> each line. For a number that goes up by twos, start from <code>2 * row</code>. That gives 2, 4, 6, 8, always one more than the table. So subtract 1.</p><p>Once you have the expressions, <strong>try one row of the table in them</strong> before turning them into code. For the third line the spaces are 4 − 3 = 1 and the stars 2 × 3 − 1 = 5, which agrees with the table. If the first and last lines agree too, go ahead.</p><p>Making a line is now three jobs: print the spaces, print the stars, start a new line.</p><div class="demo demo-src"><p class="demo-head"><code>examples-en/first-steps/pyramid.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> height <strong><span class="tok-x">=</span></strong> <span class="tok-n">4</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> row <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> row <strong><span class="tok-x">&lt;=</span></strong> height<span class="tok-x">;</span> row<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> height <strong><span class="tok-x">-</span></strong> row<span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s"> </span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+        <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;</span></strong> <span class="tok-n">2</span> <strong><span class="tok-x">*</span></strong> row <strong><span class="tok-x">-</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">*</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">Output</p><div class="demo-body"><pre><code>   *
+  ***
+ *****
+*******
+</code></pre></div></div><p>We did not print the spaces <strong>after</strong> the stars. You would not see them, but it matters if another program reads the output.</p><h3 id="s-5">55.5 Ask about each position<a class="plink" href="#s-5" aria-label="Link to this section" title="Link to this section">#</a></h3><div></div><p>This shape is hollow.</p><pre><code data-lang="text">*******
+*     *
+*     *
+*******</code></pre><p>Counting per line would work here too. The first line is seven stars; the middle ones are a star, five spaces and a star. But there are two kinds of line, so the code splits in two and grows. In a case like this, <strong>change the question</strong>. Instead of “how many stars are in this line?” ask “<strong>is there a star in this position?</strong>”</p><p>The stars of the box are on its edge. In the first line, or the last line, or the first column, or the last column, there is a star. Join the four questions with <code>||</code>.</p><div class="demo demo-src"><p class="demo-head"><code>examples-en/first-steps/box.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> height <strong><span class="tok-x">=</span></strong> <span class="tok-n">4</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> width <strong><span class="tok-x">=</span></strong> <span class="tok-n">7</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> row <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> row <strong><span class="tok-x">&lt;=</span></strong> height<span class="tok-x">;</span> row<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> col <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> col <strong><span class="tok-x">&lt;=</span></strong> width<span class="tok-x">;</span> col<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>row <strong><span class="tok-x">==</span></strong> <span class="tok-n">1</span> <strong><span class="tok-x">||</span></strong> row <strong><span class="tok-x">==</span></strong> height <strong><span class="tok-x">||</span></strong> col <strong><span class="tok-x">==</span></strong> <span class="tok-n">1</span> <strong><span class="tok-x">||</span></strong> col <strong><span class="tok-x">==</span></strong> width<span class="tok-x">)</span> <span class="tok-x">{</span>
+                <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">*</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+            <span class="tok-x">}</span> <strong><span class="tok-k">else</span></strong> <span class="tok-x">{</span>
+                <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s"> </span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+            <span class="tok-x">}</span>
+        <span class="tok-x">}</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">Output</p><div class="demo-body"><pre><code>*******
+*     *
+*     *
+*******
+</code></pre></div></div><p>The inner repetition no longer just counts rounds. <code>col</code> is used in the question as <strong>which column</strong>, so it counts from 1.</p><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>Way</strong></th><th><strong>What you look for</strong></th><th><strong>Shapes it suits</strong></th></tr><tr><td>count</td><td>an expression that makes a count from the line number</td><td>lines that are “so many spaces, so many stars”</td></tr><tr><td>ask per position</td><td>a question answered by line and column</td><td>borders, checkerboards, diagonals: rules about place</td></tr></table></div><span id="doc-float-303"></span><p class="float-caption">Table 55.4 — choosing between the two ways of printing a shape</p></figure><h3 id="s-6">55.6 On your own<a class="plink" href="#s-6" aria-label="Link to this section" title="Link to this section">#</a></h3><div></div><p>Only the pictures are given. Start with a table.</p><ul><li><strong>Diamond.</strong> The upper half is a pyramid; the lower half is one turned over. Take care not to print the middle line twice. Split it into two parts and run them one at a time.</li></ul><pre><code data-lang="text">  *
+ ***
+*****
+ ***
+  *</code></pre><ul><li><strong>Checkerboard.</strong> <code>#</code> and <code>.</code> alternate over 8 × 8 positions. The first is <code>#</code>. First choose which of the two ways fits. Add the line number and the column number and the rule shows itself.</li></ul><pre><code data-lang="text">#.#.#.#.
+.#.#.#.#</code></pre><p>If the wrong shape comes out at first, do not erase it; look at it. Whether <strong>the number</strong> of stars is wrong, or <strong>their place</strong>, or <strong>the line breaks</strong> tells you which line to look at.</p><p>The solutions are in the answers to exercises <a href="exercises-first-steps.html#ex-16-20">9-16</a> and <a href="exercises-first-steps.html#ex-16-18">9-14</a>. Open them <strong>after</strong> you have written and run your own.</p><div>Exercises for this chapter: <a href="exercises-first-steps.html#ex-16-17">9-13</a> · <a href="exercises-first-steps.html#ex-16-18">9-14</a> · <a href="exercises-first-steps.html#ex-16-19">9-15</a> · <a href="exercises-first-steps.html#ex-16-20">9-16</a></div>
+<div class="nav"><a href="keep-asking.html">← Prev</a><span class="sp"></span><a href="index.html">Contents</a><span class="sp"></span><a href="many-at-once.html">Next →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "en", "other": "../../ko/book/draw-shapes.html", "ver": "v0.123.1", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/proven_c_book/releases/download/v0.123.1/proven_c_book-v0.123.1-en.pdf", "repo": "https://github.com/rubidus-api/proven_c_book", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "This book on GitHub", "t_home": "rubidus-api.github.io --- every published project", "t_repos": "github.com/rubidus-api --- every repository", "links": [], "colors": true, "search_none": "Nothing found"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>

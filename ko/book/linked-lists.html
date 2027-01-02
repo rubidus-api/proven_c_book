@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>63 연결 리스트 — 다음을 가리키는 것들 — Proven C Book</title><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'"><style>.part-open { margin:0 0 2.6rem; padding-bottom:1.4rem; border-bottom:1px solid var(--line-strong); }
+.part-open .part-title { font-family:var(--ff-sans); font-weight:700; font-size:clamp(1.5rem,3.4vw,2.05rem);
+  line-height:var(--lh-head); margin:0 0 1.2rem; text-indent:0; text-align:left; }
+.part-open + h2 { margin-top:0; }
+</style>
+<script>(function(){try{var L=localStorage,o='pcb-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script><link rel="canonical" href="https://rubidus-api.github.io/proven_c_book/ko/book/linked-lists.html"><link rel="alternate" hreflang="ko" href="https://rubidus-api.github.io/proven_c_book/ko/book/linked-lists.html"><link rel="alternate" hreflang="en" href="https://rubidus-api.github.io/proven_c_book/en/book/linked-lists.html"></head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="메뉴" title="메뉴">☰</button><a class="back" href="index.html" title="뒤로">← <span class="lbl">뒤로</span></a><span class="place"><strong><a href="index.html">Proven C Book</a></strong><span class="cur"> › 63장</span></span><span class="bar-nav"><a class="nb prev" href="stack-and-queue.html">‹ <span class="lbl">이전</span></a><a class="nb toc" href="index.html"><span class="lbl">목차</span></a><a class="nb next" href="trees.html"><span class="lbl">다음</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>이 장의 차례</strong></div><div class="here-body"><a class="lv3" href="#s-1"><span class="tf-no">63.1</span>하나마다 다음을 적어 둔다</a><a class="lv3" href="#s-2"><span class="tf-no">63.2</span>빼는 일, 그리고 첫 노드의 예외</a><a class="lv3" href="#s-3"><span class="tf-no">63.3</span>모두 돌려준다</a><a class="lv4" href="#s-3-1"><span class="tf-no">63.3.1</span>빌리는 데 실패하면</a><a class="lv3" href="#s-4"><span class="tf-no">63.4</span>언제 쓰지 않는가</a></div></div>
+<main id="content"><div class="wrap">
+<h2>63 연결 리스트 — 다음을 가리키는 것들</h2><div></div><div class="dev open prereq"><p class="dev-label">먼저 알아야 할 것</p><div class="open-body"><div>46장 동적 메모리 · <code>malloc</code> 과 <code>free</code>, 소유</div><div>41장 배열과 포인터 · 포인터의 포인터 — 남의 포인터를 고치는 자리</div><div>47장 구조체 · 자기를 가리키는 포인터 멤버</div></div></div><div class="dev open deepqa"><p class="dev-label">돌아보기</p><div class="open-body"><p><code>free(n);</code> 을 한 다음 <code>n->next</code> 를 읽으면 무슨 일이 생기는가? 방금까지 있던 값인데 읽히지 않겠는가?</p><div class="qa-a"><p><span class="dev-label">답.</span> 계약 밖의 일이다(46장). 옛 값이 그대로 읽히는 일이 흔해서 <strong>되는 것처럼</strong> 보이지만, 할당자가 그 자리에 자기 기록을 적었거나 다른 <code>malloc</code> 이 이미 가져갔을 수도 있다. 시험할 때는 되다가 나중에 깨지는 잘못이다. 이 장에서 실제로 저지르고 잡아 본다.</p></div></div></div><div class="dev open why"><p class="dev-label">이 장의 필요성과 맥락</p><div class="open-body">포인터의 포인터를 배울 때 「남의 포인터를 고치는 자리」라고 했지만, 그것이 왜 필요한지 몸으로 느끼기는 어려웠다. 연결 리스트가 그 자리다. 그리고 노드마다 <code>malloc</code> 과 <code>free</code> 가 하나씩 있어서, 수명과 소유를 연습하기에 이만한 것이 없다.</div></div><div class="dev open organizer"><p class="dev-label">이 장이 끝나면</p><div class="open-body">크기를 미리 정하지 않고 하나씩 빌려 이어 붙인다. 넣고, 빼고, 모두 돌려준다. 뺄 때 첫 노드만 따로 다루는 <code>if</code> 가 생기는 것을 보고, <code>struct node **link</code> 로 그것을 없앤다. C 로 배우는 것은 포인터의 포인터와, 노드마다의 수명이다.</div></div><div class="dev open questions"><p class="dev-label">이 장에서 답할 질문</p><div class="open-body"><ol class="qlist"><li>노드 하나가 노드 둘에게서 가리켜지면 누가 돌려주는가?</li></ol></div></div><div></div><h3 id="s-1">63.1 하나마다 다음을 적어 둔다<a class="plink" href="#s-1" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>배열은 이웃한 칸에 차례로 놓인다. 그래서 다음 것을 찾으려고 무언가를 적어 둘 필요가 없지만, 크기를 미리 정해야 한다. 거꾸로 하나마다 따로 빌리면 몇 개든 늘릴 수 있는데, 이제는 기억의 여기저기에 흩어진다. 그래서 값 옆에 <strong>다음 것이 어디 있는지</strong>를 함께 적는다.</p><pre><code data-lang="c"><strong><span class="tok-t">struct</span></strong> node <span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> value<span class="tok-x">;</span>
+    <strong><span class="tok-t">struct</span></strong> node *next<span class="tok-x">;</span>
+<span class="tok-x">}</span><span class="tok-x">;</span></code></pre><p>이런 덩어리 하나를 <span id="idx-entry-183"></span><strong>노드</strong>(node)라 하고, 노드들이 <code>next</code> 로 이어진 것을 <span id="idx-entry-184"></span><strong>연결 리스트</strong>(linked list)라 한다. 마지막 노드의 <code>next</code> 는 <code>nullptr</code> 이다. 첫 노드를 가리키는 포인터 <code>head</code> 하나만 있으면 모두에게 닿을 수 있다. 빈 리스트는 <code>head</code> 가 <code>nullptr</code> 인 것이다.</p><p>앞에 넣는 일은 두 줄이다. <strong>새 노드가 지금의 첫 노드를 가리키게</strong> 하고, <strong><code>head</code> 가 새 노드를 가리키게</strong> 한다. 차례를 바꾸면 안 된다. <code>head</code> 부터 바꾸면 예전 첫 노드로 가는 길이 없어진다.</p><p><code>push_front</code> 는 부른 쪽의 <code>head</code> 를 고쳐야 한다. 부른 쪽의 <code>int</code> 를 고치려면 <code>int *</code> 를 받듯이, 부른 쪽의 <code>struct node *</code> 를 고치려면 <code>struct node **</code> 를 받는다. 그래서 <code>push_front(&amp;head, 10)</code> 이라고 부른다.</p><h3 id="s-2">63.2 빼는 일, 그리고 첫 노드의 예외<a class="plink" href="#s-2" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>값이 20인 노드를 빼려면 <strong>그 앞의 노드</strong>가 20의 다음을 가리키게 해야 한다. 그러니 훑으면서 앞의 노드를 기억한다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/building/list_prev.c (발췌)</code></p><div class="demo-body"><pre><code data-lang="c"><em><span class="tok-c">/*</span></em><em><span class="tok-c"> Removes the first node with this value. </span></em><em><span class="tok-c">*/</span></em>
+<strong><span class="tok-t">bool</span></strong> <strong>remove_value</strong><span class="tok-x">(</span><strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong><strong><span class="tok-x">*</span></strong>head<span class="tok-x">,</span> <strong><span class="tok-t">int</span></strong> value<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong>before <strong><span class="tok-x">=</span></strong> nullptr<span class="tok-x">;</span>
+    <strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong>n <strong><span class="tok-x">=</span></strong> <strong><span class="tok-x">*</span></strong>head<span class="tok-x">;</span>
+
+    <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span>n <strong><span class="tok-x">!=</span></strong> nullptr <strong><span class="tok-x">&amp;&amp;</span></strong> n<span class="tok-x">-></span>value <strong><span class="tok-x">!=</span></strong> value<span class="tok-x">)</span> <span class="tok-x">{</span>
+        before <strong><span class="tok-x">=</span></strong> n<span class="tok-x">;</span>
+        n <strong><span class="tok-x">=</span></strong> n<span class="tok-x">-></span>next<span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>n <strong><span class="tok-x">==</span></strong> nullptr<span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">return</span></strong> <span class="tok-n">false</span><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>before <strong><span class="tok-x">==</span></strong> nullptr<span class="tok-x">)</span> <span class="tok-x">{</span>              <em><span class="tok-c">/*</span></em><em><span class="tok-c"> it was the first node </span></em><em><span class="tok-c">*/</span></em>
+        <strong><span class="tok-x">*</span></strong>head <strong><span class="tok-x">=</span></strong> n<span class="tok-x">-></span>next<span class="tok-x">;</span>
+    <span class="tok-x">}</span> <strong><span class="tok-k">else</span></strong> <span class="tok-x">{</span>
+        before<span class="tok-x">-></span>next <strong><span class="tok-x">=</span></strong> n<span class="tok-x">-></span>next<span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong>free</strong><strong><span class="tok-x">(</span></strong><strong>n</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">true</span><span class="tok-x">;</span>
+<span class="tok-x">}</span></code></pre></div></div><p>돌아가기는 한다. 그런데 <code>if</code> 가 하나 끼었다. 첫 노드에는 앞의 노드가 없으므로 <code>head</code> 를 고쳐야 하기 때문이다. 이 <code>if</code> 를 빠뜨리면 첫 노드를 빼는 날에만 <code>nullptr</code> 을 따라가다 죽는다.</p><p>두 갈래를 나란히 놓고 보면 하는 일이 같다. 둘 다 <strong>빼려는 노드를 가리키고 있던 포인터 하나</strong>를 고친다. 그 포인터가 <code>head</code> 일 때도 있고 어떤 노드의 <code>next</code> 일 때도 있을 뿐이다. 그렇다면 앞의 <strong>노드</strong>를 기억하지 말고 <strong>그 포인터가 어디 있는지</strong>를 기억하면 된다.</p><figure class="fig"><img src="figures/list-unlink.svg" alt="list-unlink" loading="lazy"><span id="doc-float-317"></span><p class="float-caption">그림 63.1 — 20을 빼기. 고치는 것은 화살표 하나다.</p></figure><p><code>link</code> 의 타입은 <code>struct node **</code> 다. 「노드를 가리키는 포인터」가 든 칸을 가리킨다. 처음에는 <code>head</code> 를 가리키고, 한 걸음마다 지금 노드의 <code>next</code> 칸으로 옮겨 간다. 빠진 줄을 채워 본다.</p><pre><code data-lang="c"><strong><span class="tok-t">bool</span></strong> <strong>remove_value</strong><span class="tok-x">(</span><strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong><strong><span class="tok-x">*</span></strong>link<span class="tok-x">,</span> <strong><span class="tok-t">int</span></strong> value<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">*</span></strong>link <strong><span class="tok-x">!=</span></strong> nullptr <strong><span class="tok-x">&amp;&amp;</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">*</span></strong>link<span class="tok-x">)</span><span class="tok-x">-></span>value <strong><span class="tok-x">!=</span></strong> value<span class="tok-x">)</span> <span class="tok-x">{</span>
+        <em><span class="tok-c">/*</span></em><em><span class="tok-c"> 여기: link 를 다음 칸으로 </span></em><em><span class="tok-c">*/</span></em>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">*</span></strong>link <strong><span class="tok-x">==</span></strong> nullptr<span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">return</span></strong> <span class="tok-n">false</span><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong>gone <strong><span class="tok-x">=</span></strong> <strong><span class="tok-x">*</span></strong>link<span class="tok-x">;</span>
+    <strong><span class="tok-x">*</span></strong>link <strong><span class="tok-x">=</span></strong> gone<span class="tok-x">-></span>next<span class="tok-x">;</span>
+    <strong>free</strong><strong><span class="tok-x">(</span></strong><strong>gone</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">true</span><span class="tok-x">;</span>
+<span class="tok-x">}</span></code></pre><p>채운 줄은 <code>link = &amp;(*link)->next;</code> 다. <code>*link</code> 는 지금 노드, <code>(*link)->next</code> 는 그 노드의 <code>next</code> 칸, <code>&amp;</code> 는 그 칸의 주소다. 읽기 어려우면 그림 63.1에서 화살표 하나씩을 손으로 짚는다. 첫 노드를 위한 <code>if</code> 는 사라졌다. 줄이 준 것보다 <strong>빠뜨릴 수 있는 경우가 하나 준 것</strong>이 값지다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/building/list.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+<strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdlib.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">struct</span></strong> node <span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> value<span class="tok-x">;</span>
+    <strong><span class="tok-t">struct</span></strong> node *next<span class="tok-x">;</span>
+<span class="tok-x">}</span><span class="tok-x">;</span>
+
+<strong><span class="tok-t">bool</span></strong> <strong>push_front</strong><span class="tok-x">(</span><strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong><strong><span class="tok-x">*</span></strong>head<span class="tok-x">,</span> <strong><span class="tok-t">int</span></strong> value<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong>n <strong><span class="tok-x">=</span></strong> <strong>malloc</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-k">sizeof</span></strong><strong> </strong><strong><span class="tok-x">*</span></strong><strong>n</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>n <strong><span class="tok-x">==</span></strong> nullptr<span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">return</span></strong> <span class="tok-n">false</span><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-x">*</span></strong>n <strong><span class="tok-x">=</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">struct</span></strong> node<span class="tok-x">)</span><span class="tok-x">{</span> <span class="tok-x">.</span>value <strong><span class="tok-x">=</span></strong> value<span class="tok-x">,</span> <span class="tok-x">.</span>next <strong><span class="tok-x">=</span></strong> <strong><span class="tok-x">*</span></strong>head <span class="tok-x">}</span><span class="tok-x">;</span>
+    <strong><span class="tok-x">*</span></strong>head <strong><span class="tok-x">=</span></strong> n<span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">true</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+
+<em><span class="tok-c">/*</span></em><em><span class="tok-c"> Removes the first node with this value. The head needs no special case. </span></em><em><span class="tok-c">*/</span></em>
+<strong><span class="tok-t">bool</span></strong> <strong>remove_value</strong><span class="tok-x">(</span><strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong><strong><span class="tok-x">*</span></strong>link<span class="tok-x">,</span> <strong><span class="tok-t">int</span></strong> value<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">*</span></strong>link <strong><span class="tok-x">!=</span></strong> nullptr <strong><span class="tok-x">&amp;&amp;</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">*</span></strong>link<span class="tok-x">)</span><span class="tok-x">-></span>value <strong><span class="tok-x">!=</span></strong> value<span class="tok-x">)</span> <span class="tok-x">{</span>
+        link <strong><span class="tok-x">=</span></strong> <strong><span class="tok-x">&amp;</span></strong><span class="tok-x">(</span><strong><span class="tok-x">*</span></strong>link<span class="tok-x">)</span><span class="tok-x">-></span>next<span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">*</span></strong>link <strong><span class="tok-x">==</span></strong> nullptr<span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">return</span></strong> <span class="tok-n">false</span><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong>gone <strong><span class="tok-x">=</span></strong> <strong><span class="tok-x">*</span></strong>link<span class="tok-x">;</span>
+    <strong><span class="tok-x">*</span></strong>link <strong><span class="tok-x">=</span></strong> gone<span class="tok-x">-></span>next<span class="tok-x">;</span>
+    <strong>free</strong><strong><span class="tok-x">(</span></strong><strong>gone</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">true</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+
+<strong><span class="tok-t">void</span></strong> <strong>free_all</strong><span class="tok-x">(</span><strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong>n<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span>n <strong><span class="tok-x">!=</span></strong> nullptr<span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong>next <strong><span class="tok-x">=</span></strong> n<span class="tok-x">-></span>next<span class="tok-x">;</span>      <em><span class="tok-c">/*</span></em><em><span class="tok-c"> read it before the node is gone </span></em><em><span class="tok-c">*/</span></em>
+        <strong>free</strong><strong><span class="tok-x">(</span></strong><strong>n</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        n <strong><span class="tok-x">=</span></strong> next<span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+<span class="tok-x">}</span>
+
+<strong><span class="tok-t">void</span></strong> <strong>print</strong><span class="tok-x">(</span><strong><span class="tok-k">const</span></strong> <strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong>n<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><span class="tok-x">;</span> n <strong><span class="tok-x">!=</span></strong> nullptr<span class="tok-x">;</span> n <strong><span class="tok-x">=</span></strong> n<span class="tok-x">-></span>next<span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-s"> -> </span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> n</strong><strong><span class="tok-x">-></span></strong><strong>value</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">end</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong>head <strong><span class="tok-x">=</span></strong> nullptr<span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;=</span></strong> <span class="tok-n">4</span><span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong><span class="tok-x">!</span></strong><strong>push_front</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">&amp;</span></strong><strong>head</strong><strong><span class="tok-x">,</span></strong><strong> i </strong><strong><span class="tok-x">*</span></strong><strong> </strong><strong><span class="tok-n">10</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            <strong>free_all</strong><strong><span class="tok-x">(</span></strong><strong>head</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+            <strong><span class="tok-k">return</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+    <span class="tok-x">}</span>
+    <strong>print</strong><strong><span class="tok-x">(</span></strong><strong>head</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong>remove_value</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">&amp;</span></strong><strong>head</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-n">40</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>              <em><span class="tok-c">/*</span></em><em><span class="tok-c"> the head </span></em><em><span class="tok-c">*/</span></em>
+    <strong>remove_value</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">&amp;</span></strong><strong>head</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-n">20</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>              <em><span class="tok-c">/*</span></em><em><span class="tok-c"> the middle </span></em><em><span class="tok-c">*/</span></em>
+    <strong>print</strong><strong><span class="tok-x">(</span></strong><strong>head</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">remove 99: </span></strong><strong><span class="tok-s">%s</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong>remove_value</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">&amp;</span></strong><strong>head</strong><strong><span class="tok-x">,</span></strong><strong> </strong><strong><span class="tok-n">99</span></strong><strong><span class="tok-x">)</span></strong><strong> </strong><strong><span class="tok-x">?</span></strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">yes</span></strong><strong><span class="tok-s">"</span></strong><strong> </strong><strong><span class="tok-x">:</span></strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">no</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong>free_all</strong><strong><span class="tok-x">(</span></strong><strong>head</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>40 -> 30 -> 20 -> 10 -> end
+30 -> 10 -> end
+remove 99: no
+</code></pre></div></div><p><code>free(gone)</code> 이 <code>*link = gone->next</code> 의 <strong>뒤</strong>에 있는 것에도 까닭이 있다. 거꾸로 하면 돌려준 노드를 읽는다.</p><h3 id="s-3">63.3 모두 돌려준다<a class="plink" href="#s-3" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>리스트를 다 썼으면 노드마다 <code>free</code> 한다. 훑는 반복에 <code>free</code> 를 넣으면 될 것 같다.</p><pre><code data-lang="c"><strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong>n <strong><span class="tok-x">=</span></strong> head<span class="tok-x">;</span> n <strong><span class="tok-x">!=</span></strong> nullptr<span class="tok-x">;</span> n <strong><span class="tok-x">=</span></strong> n<span class="tok-x">-></span>next<span class="tok-x">)</span> <span class="tok-x">{</span>
+    <strong>free</strong><strong><span class="tok-x">(</span></strong><strong>n</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<span class="tok-x">}</span></code></pre><p>지금까지의 막힌 초안은 경고 없이 지어지고 틀린 답을 냈다. 이번 것은 다르다. GCC 는 <strong>컴파일하면서</strong> 잡는다.</p><pre><code data-lang="text">warning: pointer 'n' used after 'free' [-Wuse-after-free]</code></pre><p><code>n = n->next</code> 는 <code>free(n)</code> <strong>다음에</strong> 돈다. 돌려준 노드에서 다음을 읽는 것이다. Clang 19.1 은 같은 코드를 <code>-Wall -Wextra</code> 로도 말없이 짓는다. 대신 주소 새니타이저를 켜고 <strong>돌리면</strong> 멈춘다.</p><pre><code data-lang="text">ERROR: AddressSanitizer: heap-use-after-free on address 0x502000000038
+READ of size 8 at 0x502000000038 thread T0</code></pre><p>경고는 코드의 모양을 보고, 새니타이저는 실제로 일어난 일을 본다. 컴파일러마다 잡는 것도 다르다. 한쪽이 조용하다고 해서 맞는 것은 아니다. 고치는 법은 <code>list.c</code> 의 <code>free_all</code> 에 있다. <strong>돌려주기 전에</strong> 다음을 읽어 따로 쥐어 둔다.</p><h4 id="s-3-1">63.3.1 빌리는 데 실패하면<a class="plink" href="#s-3-1" aria-label="이 절의 주소" title="이 절의 주소">#</a></h4><div></div><p><code>malloc</code> 은 <code>nullptr</code> 을 돌려줄 수 있다. 시험하는 컴퓨터에서는 좀처럼 일어나지 않으니, 그 길은 한 번도 돌아 보지 않은 코드로 남는다. 일부러 실패시켜 볼 수 있다. <code>malloc</code> 을 감싸 <strong>두 번까지만</strong> 되게 한다.</p><div class="demo demo-src"><p class="demo-head"><code>examples/building/list_fail.c</code></p><div class="demo-body"><pre><code data-lang="c"><strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdio.h</span><span class="tok-s">></span>
+<strong><span class="tok-k">#include</span></strong><span class="tok-p"> </span><span class="tok-s">&lt;</span><span class="tok-s">stdlib.h</span><span class="tok-s">></span>
+
+<strong><span class="tok-t">struct</span></strong> node <span class="tok-x">{</span>
+    <strong><span class="tok-t">int</span></strong> value<span class="tok-x">;</span>
+    <strong><span class="tok-t">struct</span></strong> node *next<span class="tok-x">;</span>
+<span class="tok-x">}</span><span class="tok-x">;</span>
+
+<strong><span class="tok-t">int</span></strong> allowed <strong><span class="tok-x">=</span></strong> <span class="tok-n">2</span><span class="tok-x">;</span>                          <em><span class="tok-c">/*</span></em><em><span class="tok-c"> how many more times borrow() succeeds </span></em><em><span class="tok-c">*/</span></em>
+
+<strong><span class="tok-t">void</span></strong> <strong><span class="tok-x">*</span></strong><strong>borrow</strong><span class="tok-x">(</span><strong><span class="tok-t">size_t</span></strong> size<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>allowed <strong><span class="tok-x">==</span></strong> <span class="tok-n">0</span><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">return</span></strong> nullptr<span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    allowed<strong><span class="tok-x">--</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <strong>malloc</strong><strong><span class="tok-x">(</span></strong><strong>size</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+
+<strong><span class="tok-t">bool</span></strong> <strong>push_front</strong><span class="tok-x">(</span><strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong><strong><span class="tok-x">*</span></strong>head<span class="tok-x">,</span> <strong><span class="tok-t">int</span></strong> value<span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong>n <strong><span class="tok-x">=</span></strong> <strong>borrow</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-k">sizeof</span></strong><strong> </strong><strong><span class="tok-x">*</span></strong><strong>n</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span>n <strong><span class="tok-x">==</span></strong> nullptr<span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">return</span></strong> <span class="tok-n">false</span><span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-x">*</span></strong>n <strong><span class="tok-x">=</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">struct</span></strong> node<span class="tok-x">)</span><span class="tok-x">{</span> <span class="tok-x">.</span>value <strong><span class="tok-x">=</span></strong> value<span class="tok-x">,</span> <span class="tok-x">.</span>next <strong><span class="tok-x">=</span></strong> <strong><span class="tok-x">*</span></strong>head <span class="tok-x">}</span><span class="tok-x">;</span>
+    <strong><span class="tok-x">*</span></strong>head <strong><span class="tok-x">=</span></strong> n<span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">true</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+
+<strong><span class="tok-t">int</span></strong> <strong>main</strong><span class="tok-x">(</span><strong><span class="tok-t">void</span></strong><span class="tok-x">)</span>
+<span class="tok-x">{</span>
+    <strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong>head <strong><span class="tok-x">=</span></strong> nullptr<span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> borrowed <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+    <strong><span class="tok-t">int</span></strong> freed <strong><span class="tok-x">=</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+
+    <strong><span class="tok-k">for</span></strong> <span class="tok-x">(</span><strong><span class="tok-t">int</span></strong> i <strong><span class="tok-x">=</span></strong> <span class="tok-n">1</span><span class="tok-x">;</span> i <strong><span class="tok-x">&lt;=</span></strong> <span class="tok-n">4</span><span class="tok-x">;</span> i<strong><span class="tok-x">++</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-k">if</span></strong> <span class="tok-x">(</span><strong>push_front</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-x">&amp;</span></strong><strong>head</strong><strong><span class="tok-x">,</span></strong><strong> i </strong><strong><span class="tok-x">*</span></strong><strong> </strong><strong><span class="tok-n">10</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">)</span> <span class="tok-x">{</span>
+            borrowed<strong><span class="tok-x">++</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span> <strong><span class="tok-k">else</span></strong> <span class="tok-x">{</span>
+            <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">no memory for </span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> i </strong><strong><span class="tok-x">*</span></strong><strong> </strong><strong><span class="tok-n">10</span></strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <span class="tok-x">}</span>
+    <span class="tok-x">}</span>
+    <strong><span class="tok-k">while</span></strong> <span class="tok-x">(</span>head <strong><span class="tok-x">!=</span></strong> nullptr<span class="tok-x">)</span> <span class="tok-x">{</span>
+        <strong><span class="tok-t">struct</span></strong> node <strong><span class="tok-x">*</span></strong>next <strong><span class="tok-x">=</span></strong> head<span class="tok-x">-></span>next<span class="tok-x">;</span>
+        <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-s"> </span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> head</strong><strong><span class="tok-x">-></span></strong><strong>value</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        <strong>free</strong><strong><span class="tok-x">(</span></strong><strong>head</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+        freed<strong><span class="tok-x">++</span></strong><span class="tok-x">;</span>
+        head <strong><span class="tok-x">=</span></strong> next<span class="tok-x">;</span>
+    <span class="tok-x">}</span>
+    <strong>printf</strong><strong><span class="tok-x">(</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">borrowed </span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-s">, gave back </span></strong><strong><span class="tok-s">%d</span></strong><strong><span class="tok-n">\n</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x">,</span></strong><strong> borrowed</strong><strong><span class="tok-x">,</span></strong><strong> freed</strong><strong><span class="tok-x">)</span></strong><span class="tok-x">;</span>
+    <strong><span class="tok-k">return</span></strong> <span class="tok-n">0</span><span class="tok-x">;</span>
+<span class="tok-x">}</span>
+</code></pre></div></div><div class="demo demo-out"><p class="demo-head">실행 결과</p><div class="demo-body"><pre><code>no memory for 30
+no memory for 40
+20 10 
+borrowed 2, gave back 2
+</code></pre></div></div><p>세 번째부터 실패해도 앞의 두 노드는 그대로 있고, 빌린 만큼 돌려주었다. <code>push_front</code> 가 <code>nullptr</code> 을 확인한 <strong>다음에야</strong> <code>*head</code> 를 건드리기 때문이다. 실패한 함수는 부르기 전의 모습을 남겨야 한다.</p><h3 id="s-4">63.4 언제 쓰지 않는가<a class="plink" href="#s-4" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><div></div><p>연결 리스트에서 열 번째 것을 보려면 아홉을 지나야 한다. 노드마다 포인터 하나만큼의 자리가 더 들고, 흩어진 노드를 따라다니느라 기계가 느려진다. 얼마나 느린지는 51장에서 재었다. 「몇 개가 올지 모른다」는 것만으로는 리스트를 고를 까닭이 되지 못한다. 그때는 <code>realloc</code> 으로 늘리는 배열이 먼저다.</p><p>리스트가 어울리는 자리는 <strong>이미 쥐고 있는 노드</strong>를 빼거나 그 옆에 넣는 일이 잦을 때, 그리고 노드의 주소가 <strong>바뀌면 안 될</strong> 때다. 늘어나는 배열은 통째로 옮겨 가기도 하므로 원소를 가리키던 포인터가 못 쓰게 된다. 66장의 표가 리스트를 쓰는 까닭이 그것이다.</p><div class="qa-box"><div class="dev qa-q"><p><span class="dev-label">문.</span> 노드 하나가 노드 둘에게서 가리켜지면 누가 돌려주는가?</p></div><div class="dev qa-a"><p><span class="dev-label">답.</span> 규칙을 정하지 않으면 두 번 돌려주거나 아무도 돌려주지 않게 된다. 이 장의 리스트에서는 <strong>노드마다 들어오는 화살표가 하나</strong>이고, 그 화살표를 따라간 쪽이 돌려준다. 화살표가 둘 이상 필요하면 하나만 <strong>소유</strong>로 치고 나머지는 <strong>빌린 것</strong>으로 정한다. 더 복잡하면 세어야 한다(73장의 참조 계수).</p></div></div><div class="dev recap"><p class="dev-label">복습 정리</p><div class="dev-body"><figure class="tbl"><div class="tblwrap"><table><tr><th><strong>기억할 것</strong></th><th><strong>요점</strong></th></tr><tr><td>노드</td><td>값과 다음 노드의 주소를 함께 적는다. 끝은 <code>nullptr</code></td></tr><tr><td><code>struct node **</code></td><td>노드를 가리키는 포인터를 <strong>고치는</strong> 함수가 받는다</td></tr><tr><td>고치는 순서</td><td>새 화살표를 먼저 걸고 옛 화살표를 바꾼다. 떼어 낸 다음 돌려준다</td></tr><tr><td>첫 노드의 예외</td><td>앞의 노드가 아니라 <strong>고칠 칸의 주소</strong>를 기억하면 사라진다</td></tr><tr><td>모두 돌려주기</td><td><code>free</code> 하기 전에 <code>next</code> 를 읽어 둔다</td></tr><tr><td>실패</td><td><code>malloc</code> 의 답을 확인하고 나서 남의 것을 건드린다</td></tr></table></div><span id="doc-float-318"></span><p class="float-caption">표 63.1 — 연결 리스트 — 기억할 것</p></figure></div></div><p>다음이 하나인 노드로 줄을 만들었다. 다음이 <strong>둘</strong>이면 갈라지는 모양이 된다.</p><div>이 장의 연습문제: <a href="exercises-building.html#ex-17-5">10-5</a> · <a href="exercises-building.html#ex-17-6">10-6</a> · <a href="exercises-building.html#ex-17-7">10-7</a> · <a href="exercises-building.html#ex-17-8">10-8</a> · <a href="exercises-building.html#ex-17-9">10-9</a></div>
+<div class="nav"><a href="stack-and-queue.html">← 이전</a><span class="sp"></span><a href="index.html">목차로</a><span class="sp"></span><a href="trees.html">다음 →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "ko", "other": "../../en/book/linked-lists.html", "ver": "v0.123.1", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/proven_c_book/releases/download/v0.123.1/proven_c_book-v0.123.1-ko.pdf", "repo": "https://github.com/rubidus-api/proven_c_book", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api", "t_repo": "이 책의 GitHub 저장소", "t_home": "rubidus-api.github.io --- 공개된 모든 프로젝트", "t_repos": "github.com/rubidus-api --- 모든 저장소", "links": [], "colors": true, "search_none": "찾은 것이 없다"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>
