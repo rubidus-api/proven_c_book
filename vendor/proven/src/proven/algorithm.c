@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 #include "proven/algorithm.h"
+#include "proven/align.h"
 #include "../../platform/proven_sys_mem.h"
+#include <stddef.h>
 
 // -------------------------------------------------------------
 // Internal Sort Implementation
@@ -232,10 +234,151 @@ static proven_size_t depth_limit(proven_size_t n) {
 // Public C API
 // -------------------------------------------------------------
 
+#define PROVEN_STABLE_INSERT_CUTOFF ((proven_size_t)32)
+#define PROVEN_STABLE_RUN_INIT ((proven_size_t)16)
+
+static void insertion_sort_ctx(proven_byte_t *base, proven_size_t n, proven_size_t size,
+                               proven_size_t align, proven_compare_ctx_fn_t cmp, void *ctx) {
+    if (n < 2) return;
+
+    if (size <= PROVEN_SORT_SCRATCH && align <= PROVEN_SORT_SCRATCH_ALIGN) {
+        alignas(PROVEN_SORT_SCRATCH_ALIGN) proven_byte_t tmp[PROVEN_SORT_SCRATCH];
+        for (proven_size_t i = 1; i < n; ++i) {
+            proven_byte_t *cur = elem_at(base, i, size);
+            if (cmp(elem_at(base, i - 1, size), cur, ctx) <= 0) continue;
+
+            proven_sys_mem_copy(tmp, cur, size);
+            proven_size_t j = i;
+            while (j > 0 && cmp(elem_at(base, j - 1, size), tmp, ctx) > 0) {
+                proven_sys_mem_copy(elem_at(base, j, size), elem_at(base, j - 1, size), size);
+                --j;
+            }
+            proven_sys_mem_copy(elem_at(base, j, size), tmp, size);
+        }
+        return;
+    }
+
+    for (proven_size_t i = 1; i < n; ++i) {
+        for (proven_size_t j = i; j > 0; --j) {
+            proven_byte_t *cur = elem_at(base, j, size);
+            proven_byte_t *prev = elem_at(base, j - 1, size);
+            if (cmp(prev, cur, ctx) <= 0) break;
+            swap_elements(prev, cur, size);
+        }
+    }
+}
+
+static proven_err_t stable_sort_impl(proven_byte_t *base, proven_size_t n, proven_size_t size,
+                                     proven_size_t align, proven_compare_ctx_fn_t cmp, void *ctx,
+                                     proven_allocator_t scratch_alloc) {
+    if (size == 0 || !cmp || !proven_alloc_is_valid(scratch_alloc)) return PROVEN_ERR_INVALID_ARG;
+    if (n > 0 && !base) return PROVEN_ERR_INVALID_ARG;
+    if (n <= 1) return PROVEN_OK;
+    if (align == 0 || !proven_is_pow2(align)) align = 1;
+
+    if (n <= PROVEN_STABLE_INSERT_CUTOFF) {
+        insertion_sort_ctx(base, n, size, align, cmp, ctx);
+        return PROVEN_OK;
+    }
+
+    proven_size_t total_bytes = 0;
+    if (PROVEN_CKD_MUL(&total_bytes, n, size)) return PROVEN_ERR_OVERFLOW;
+
+    proven_result_mem_mut_t mem = scratch_alloc.alloc_fn(scratch_alloc.ctx, total_bytes, align);
+    if (!PROVEN_IS_OK(mem.err)) return mem.err;
+    if (!mem.value.ptr) return PROVEN_ERR_NOMEM;
+    proven_byte_t *scratch = mem.value.ptr;
+
+    /* Sort initial runs in place so bottom-up merging starts at width PROVEN_STABLE_RUN_INIT. */
+    for (proven_size_t lo = 0; lo < n; lo += PROVEN_STABLE_RUN_INIT) {
+        proven_size_t hi = (n - lo < PROVEN_STABLE_RUN_INIT) ? n : lo + PROVEN_STABLE_RUN_INIT;
+        insertion_sort_ctx(elem_at(base, lo, size), hi - lo, size, align, cmp, ctx);
+    }
+
+    bool already_sorted = true;
+    for (proven_size_t lo = PROVEN_STABLE_RUN_INIT; lo < n; lo += PROVEN_STABLE_RUN_INIT) {
+        if (cmp(elem_at(base, lo - 1, size), elem_at(base, lo, size), ctx) > 0) {
+            already_sorted = false;
+            break;
+        }
+    }
+    if (already_sorted) {
+        scratch_alloc.free_fn(scratch_alloc.ctx, scratch);
+        return PROVEN_OK;
+    }
+
+    proven_byte_t *src = base;
+    proven_byte_t *dst = scratch;
+    for (proven_size_t width = PROVEN_STABLE_RUN_INIT; width < n; ) {
+        for (proven_size_t lo = 0; lo < n; ) {
+            proven_size_t mid = (n - lo > width) ? lo + width : n;
+            proven_size_t hi = (n - mid > width) ? mid + width : n;
+            if (mid >= n) {
+                proven_sys_mem_copy(elem_at(dst, lo, size), elem_at(src, lo, size), (n - lo) * size);
+                break;
+            }
+            if (cmp(elem_at(src, mid - 1, size), elem_at(src, mid, size), ctx) <= 0) {
+                proven_sys_mem_copy(elem_at(dst, lo, size), elem_at(src, lo, size), (hi - lo) * size);
+            } else {
+                proven_size_t i = lo, j = mid, k = lo;
+                while (i < mid && j < hi) {
+                    proven_byte_t *a = elem_at(src, i, size);
+                    proven_byte_t *b = elem_at(src, j, size);
+                    if (cmp(a, b, ctx) <= 0) {
+                        proven_sys_mem_copy(elem_at(dst, k, size), a, size);
+                        ++i;
+                    } else {
+                        proven_sys_mem_copy(elem_at(dst, k, size), b, size);
+                        ++j;
+                    }
+                    ++k;
+                }
+                if (i < mid) {
+                    proven_sys_mem_copy(elem_at(dst, k, size), elem_at(src, i, size), (mid - i) * size);
+                } else if (j < hi) {
+                    proven_sys_mem_copy(elem_at(dst, k, size), elem_at(src, j, size), (hi - j) * size);
+                }
+            }
+            if (n - lo <= width || n - (lo + width) <= width) break;
+            lo = hi;
+        }
+        proven_byte_t *tmp = src;
+        src = dst;
+        dst = tmp;
+        if (width > n / 2) break;
+        width *= 2;
+    }
+
+    if (src != base) {
+        proven_sys_mem_copy(base, src, total_bytes);
+    }
+    scratch_alloc.free_fn(scratch_alloc.ctx, scratch);
+    return PROVEN_OK;
+}
+
 void proven_array_sort(proven_array_t *arr, proven_compare_fn_t cmp) {
     if (!arr || arr->len < 2 || !cmp || arr->elem_size == 0) return;
     introsort((proven_byte_t*)arr->data, arr->len, arr->elem_size,
               arr->align ? arr->align : (proven_size_t)1, cmp, depth_limit(arr->len));
+}
+
+proven_err_t proven_sort_stable(proven_mem_mut_t view, proven_size_t elem_size,
+                                proven_compare_ctx_fn_t cmp, void *ctx,
+                                proven_allocator_t scratch_alloc) {
+    if (elem_size == 0 || (view.size % elem_size) != 0 || (view.size > 0 && !view.ptr)) {
+        return PROVEN_ERR_INVALID_ARG;
+    }
+    return stable_sort_impl(view.ptr, view.size / elem_size, elem_size,
+                            alignof(max_align_t), cmp, ctx, scratch_alloc);
+}
+
+proven_err_t proven_array_sort_stable(proven_array_t *arr,
+                                      proven_compare_ctx_fn_t cmp, void *ctx,
+                                      proven_allocator_t scratch_alloc) {
+    if (!arr) return PROVEN_ERR_INVALID_ARG;
+    return stable_sort_impl(arr->data, arr->len, arr->elem_size,
+                            arr->align ? arr->align : (proven_size_t)1,
+                            cmp, ctx, scratch_alloc);
 }
 
 void* proven_array_binary_search(const proven_array_t *arr, const void *key, proven_compare_fn_t cmp) {

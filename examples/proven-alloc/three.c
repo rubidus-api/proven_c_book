@@ -56,7 +56,7 @@ int main(void)
     /* ── ③ 풀 — 같은 크기 조각을 돌려 쓴다 ─────────────────────── */
     proven_pool_t pool;
     proven_err_t pe = proven_pool_init(&pool, proven_heap_allocator(),
-                                       /* item_size  */ 129,
+                                       /* item_size  */ 128,
                                        /* item_align */ PROVEN_MAX_ALIGN,
                                        /* bin_cap    */ 8);
     if (proven_is_ok(pe)) {

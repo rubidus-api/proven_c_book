@@ -54,7 +54,7 @@ int main(void)
                    PROVEN_ARG(a), PROVEN_ARG(a));
 
     /* ── (6) the three roads of formatting — refuse / truncate / grow ─ */
-    proven_u8str_t small = proven_u8str_borrow(buf, 8);   /* up to 7 bytes of content */
+    proven_u8str_t small = proven_u8str_borrow(buf, 8);   /* up to 8 bytes of content */
 
     proven_fmt_result_t r1 = proven_u8str_append_fmt(&small, "{}", PROVEN_ARG("far too long to fit"));
     proven_println("append_fmt        err={} written={} required={}",

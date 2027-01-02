@@ -259,7 +259,7 @@ proven_utf_step_t proven_utf16_to_utf8_partial(const proven_u16 *src, proven_siz
 /**
  * @brief Append the UTF-8 form of `n` UTF-16 code units to `dst`, growing it.
  *
- * All or nothing: on failure `dst` keeps its old length and terminator. `src` must not point
+ * All or nothing: on failure `dst` keeps its old length and content. `src` must not point
  * into `dst`'s own storage (PROVEN_ERR_INVALID_ARG) - growing it would move the input.
  */
 [[nodiscard]]

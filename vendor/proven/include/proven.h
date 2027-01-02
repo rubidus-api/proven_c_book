@@ -6,9 +6,11 @@
  * @file proven.h
  * @brief Unified entry point for the proven library: the base library, proven_base - and the
  *        cryptography library proven_crypto, the compression library proven_codec (RFC-0045),
- *        the network library proven_net (RFC-0043) and the floating-point library proven_math,
- *        each when its headers (crypto/include, codec/include, net/include, math/include, locale/include in the
- *        source tree) are on the include path.
+ *        the network library proven_net (RFC-0043), the filesystem library proven_fs (RFC-0078),
+ *        the child-process library proven_proc (RFC-0080) and the floating-point library
+ *        proven_math, each when its headers (fs/include, crypto/include, codec/include,
+ *        net/include, math/include, locale/include, regex/include, proc/include, db/include in the source
+ *        tree) are on the include path.
  */
 
 #include "proven/types.h"
@@ -30,6 +32,7 @@
 #include "proven/array.h"
 #include "proven/list.h"
 #include "proven/ring.h"
+#include "proven/spsc.h"
 #include "proven/map.h"
 #include "proven/algorithm.h"
 #include "proven/hash.h"
@@ -38,25 +41,37 @@
 #include "proven/utf.h"
 #include "proven/unicode.h"
 #include "proven/random.h"
-#include "proven/fs.h"
 #include "proven/time.h"
-#include "proven/fmt.h"
-#include "proven/float_parse.h"
-#include "proven/float_format.h"
-#include "proven/numfmt.h"
-#include "proven/mmap.h"
-#ifndef PROVEN_FREESTANDING
-#include "proven/stream.h"
-#endif
-#include "proven/sysio.h"
+#include "proven/env.h"
 #include "proven/job.h"
 #ifndef PROVEN_FREESTANDING
 #include "proven/thread.h"
 #endif
-#include "proven/scan.h"
 #include "proven/coro.h"
 
 #if defined(__has_include)
+#if __has_include("proven_float.h")
+#include "proven_float.h"
+#endif
+#if __has_include("proven_fmt.h")
+#include "proven_fmt.h"
+#endif
+#if __has_include("proven_fs.h")
+#include "proven_fs.h"
+#endif
+#if __has_include("proven_proc.h")
+#include "proven_proc.h"
+#endif
+#if __has_include("proven_db.h")
+#include "proven_db.h"
+#endif
+#if __has_include("proven_io.h")
+#include "proven_io.h"
+#if __has_include("proven_fmt.h") && !defined(PROVEN_FREESTANDING)
+#include "proven/io_fmt.h"
+#include "proven/console.h"
+#endif
+#endif
 #if __has_include("proven_crypto.h")
 #include "proven_crypto.h"
 #endif
@@ -71,6 +86,9 @@
 #endif
 #if __has_include("proven_locale.h")
 #include "proven_locale.h"
+#endif
+#if __has_include("proven_regex.h")
+#include "proven_regex.h"
 #endif
 #endif
 

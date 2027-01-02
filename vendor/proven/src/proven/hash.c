@@ -2,6 +2,7 @@
 #include "proven/hash.h"
 #include "proven/config.h"
 #include "proven_internal_crc.h"
+#include "proven_internal_sip.h"
 
 #include "crc64_tables.h"
 
@@ -40,27 +41,9 @@ proven_u64 proven_hash_bytes(proven_mem_view_t data) {
 // SipHash-2-4 - keyed table hash, untrusted input
 // =============================================================================
 
-static proven_u64 sip_rotl(proven_u64 x, int b) {
-    return (x << b) | (x >> (64 - b));
-}
-
-static proven_u64 sip_read_le64(const proven_byte_t *p) {
-    proven_u64 v = 0;
-    for (int i = 0; i < 8; ++i) v |= (proven_u64)p[i] << (8 * i);
-    return v;
-}
-
-#define SIP_ROUND(a, b, c, d)             \
-    do {                                  \
-        (a) += (b); (b) = sip_rotl(b, 13); (b) ^= (a); (a) = sip_rotl(a, 32); \
-        (c) += (d); (d) = sip_rotl(d, 16); (d) ^= (c);                        \
-        (a) += (d); (d) = sip_rotl(d, 21); (d) ^= (a);                        \
-        (c) += (b); (b) = sip_rotl(b, 17); (b) ^= (c); (c) = sip_rotl(c, 32); \
-    } while (0)
-
 proven_u64 proven_hash_keyed(proven_mem_view_t data, const proven_byte_t key[16]) {
-    proven_u64 k0 = sip_read_le64(key);
-    proven_u64 k1 = sip_read_le64(key + 8);
+    proven_u64 k0 = proven_sip_load64(key);
+    proven_u64 k1 = proven_sip_load64(key + 8);
 
     proven_u64 v0 = 0x736f6d6570736575ull ^ k0;
     proven_u64 v1 = 0x646f72616e646f6dull ^ k1;
@@ -76,10 +59,10 @@ proven_u64 proven_hash_keyed(proven_mem_view_t data, const proven_byte_t key[16]
 
     /* 2 compression rounds ("2") per 8-byte word. */
     for (; in != end; in += 8) {
-        proven_u64 m = sip_read_le64(in);
+        proven_u64 m = proven_sip_load64(in);
         v3 ^= m;
-        SIP_ROUND(v0, v1, v2, v3);
-        SIP_ROUND(v0, v1, v2, v3);
+        PROVEN_SIP_ROUND(v0, v1, v2, v3);
+        PROVEN_SIP_ROUND(v0, v1, v2, v3);
         v0 ^= m;
     }
 
@@ -89,16 +72,16 @@ proven_u64 proven_hash_keyed(proven_mem_view_t data, const proven_byte_t key[16]
         b |= (proven_u64)in[i] << (8 * i);
     }
     v3 ^= b;
-    SIP_ROUND(v0, v1, v2, v3);
-    SIP_ROUND(v0, v1, v2, v3);
+    PROVEN_SIP_ROUND(v0, v1, v2, v3);
+    PROVEN_SIP_ROUND(v0, v1, v2, v3);
     v0 ^= b;
 
     /* 4 finalization rounds ("4"). */
     v2 ^= 0xff;
-    SIP_ROUND(v0, v1, v2, v3);
-    SIP_ROUND(v0, v1, v2, v3);
-    SIP_ROUND(v0, v1, v2, v3);
-    SIP_ROUND(v0, v1, v2, v3);
+    PROVEN_SIP_ROUND(v0, v1, v2, v3);
+    PROVEN_SIP_ROUND(v0, v1, v2, v3);
+    PROVEN_SIP_ROUND(v0, v1, v2, v3);
+    PROVEN_SIP_ROUND(v0, v1, v2, v3);
 
     return v0 ^ v1 ^ v2 ^ v3;
 }

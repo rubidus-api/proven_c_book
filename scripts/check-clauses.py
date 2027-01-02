@@ -11,8 +11,8 @@
 
 ★ 표준 초안은 저작권 때문에 이 저장소에 넣지 않는다(부록 P 참고). 그래서 이
   검사는 *목차 파일이 있을 때만* 돈다 --- 없으면 건너뛰고 0 으로 끝난다.
-  자리는 `PROVEN_C_BOOK_REFS` 로 지정하거나, 기본값인 저장소 옆
-  `proven_c_book_private/refs/toc.json` 을 쓴다.
+  자리는 `PROVEN_C_BOOK_REFS` 로 지정하거나, 기본값인 `ops/refs/toc.json` 을 쓴다
+  (옛 자리인 저장소 옆 `proven_c_book_private/refs/` 도 본다).
 
 사용법: python3 scripts/check-clauses.py
 종료 상태: 실재하지 않는 조항을 인용했으면 1
@@ -25,7 +25,8 @@ import sys
 from chapters import is_draft   # chapters/ 안의 작업 폴더는 원고가 아니다
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SKIP = {"lib.typ", "registry.typ", "style.typ", "main.typ"}
+SKIP = {"lib.typ", "registry.typ", "style.typ", "main.typ",
+        "find-tables.typ"}   # 마지막 것은 조판 코드다 --- 주석의 §2.3 은 RFC 의 절이다
 
 # 표준이 아닌 §인용 --- 다른 문헌의 절 번호는 이 검사의 대상이 아니다.
 NOT_THE_C_STANDARD = {
@@ -37,6 +38,7 @@ def refs_dir():
     env = os.environ.get("PROVEN_C_BOOK_REFS")
     # 환경변수를 지정하면 *그 자리만* 본다 --- 없으면 건너뛴다는 뜻이 되게.
     cands = [pathlib.Path(env)] if env else [
+        ROOT / "ops" / "refs",
         ROOT.parent / "proven_c_book_private" / "refs"]
     for c in cands:
         if (c / "toc.json").exists():

@@ -7,6 +7,7 @@
 #endif
 #include "proven/memory.h"
 #include "proven_internal_memrange.h"
+#include "proven_internal_sip.h"
 #include "../../platform/proven_sys_mem.h"
 #include <stdalign.h>
 #include <stdatomic.h>
@@ -93,25 +94,11 @@ static void map_ensure_key(void) {
  * One compression round and three finalisation rounds (the 1-3 variant) are enough for a hash
  * table, whose output is never published as a MAC; one word of input is one block.
  */
-static proven_u64 sip_rotl(proven_u64 x, int b) { return (x << b) | (x >> (64 - b)); }
-#define SIP_ROUND(v0, v1, v2, v3) do {                                  \
-        v0 += v1; v1 = sip_rotl(v1, 13); v1 ^= v0; v0 = sip_rotl(v0, 32); \
-        v2 += v3; v3 = sip_rotl(v3, 16); v3 ^= v2;                        \
-        v0 += v3; v3 = sip_rotl(v3, 21); v3 ^= v0;                        \
-        v2 += v1; v1 = sip_rotl(v1, 17); v1 ^= v2; v2 = sip_rotl(v2, 32); \
-    } while (0)
-
-static proven_u64 load_le64(const proven_byte_t *p) {
-    proven_u64 v = 0;
-    for (int i = 7; i >= 0; --i) v = (v << 8) | p[i];
-    return v;
-}
-
 /* The SipHash initial state for g_map_key, computed once when the key is published. */
 static proven_u64 g_map_sip_init[4];
 
 static void map_key_derive_sip_init(void) {
-    proven_u64 k0 = load_le64(g_map_key), k1 = load_le64(g_map_key + 8);
+    proven_u64 k0 = proven_sip_load64(g_map_key), k1 = proven_sip_load64(g_map_key + 8);
     g_map_sip_init[0] = k0 ^ 0x736f6d6570736575ull;
     g_map_sip_init[1] = k1 ^ 0x646f72616e646f6dull;
     g_map_sip_init[2] = k0 ^ 0x6c7967656e657261ull;
@@ -122,14 +109,13 @@ static proven_u64 hash_int_keyed(proven_u64 m) {
     map_ensure_key();
     proven_u64 v0 = g_map_sip_init[0], v1 = g_map_sip_init[1];
     proven_u64 v2 = g_map_sip_init[2], v3 = g_map_sip_init[3];
-    v3 ^= m; SIP_ROUND(v0, v1, v2, v3); v0 ^= m;
+    v3 ^= m; PROVEN_SIP_ROUND(v0, v1, v2, v3); v0 ^= m;
     proven_u64 b = (proven_u64)8 << 56;   /* the length byte; no tail bytes */
-    v3 ^= b; SIP_ROUND(v0, v1, v2, v3); v0 ^= b;
+    v3 ^= b; PROVEN_SIP_ROUND(v0, v1, v2, v3); v0 ^= b;
     v2 ^= 0xff;
-    SIP_ROUND(v0, v1, v2, v3); SIP_ROUND(v0, v1, v2, v3); SIP_ROUND(v0, v1, v2, v3);
+    PROVEN_SIP_ROUND(v0, v1, v2, v3); PROVEN_SIP_ROUND(v0, v1, v2, v3); PROVEN_SIP_ROUND(v0, v1, v2, v3);
     return v0 ^ v1 ^ v2 ^ v3;
 }
-#undef SIP_ROUND
 #endif
 
 /* The full 64-bit hash for a key, honouring the map's trusted/keyed choice. */
@@ -321,12 +307,6 @@ proven_result_map_t proven_map_create(proven_allocator_t alloc, proven_size_t in
     return res;
 }
 
-/*
- * Contract first, implementation next (TESTING.md section 5.1). These are the stubs the
- * keyed-hash test was written against; proven_map_create_trusted is real (it only flips a
- * flag), but the default create still hashes strings with FNV, so the test's assertion that
- * a default map's hash differs from FNV lands RED here and goes green in the next commit.
- */
 proven_result_map_t proven_map_create_trusted(proven_allocator_t alloc, proven_size_t init_cap, proven_key_type_t key_type, proven_size_t elem_size, proven_size_t align) {
     proven_result_map_t r = proven_map_create(alloc, init_cap, key_type, elem_size, align);
     if (PROVEN_IS_OK(r.err)) r.value.trusted_keys = true;
@@ -335,7 +315,6 @@ proven_result_map_t proven_map_create_trusted(proven_allocator_t alloc, proven_s
 
 proven_u64 proven_map_hash(const proven_map_t *map, proven_map_key_t key) {
     if (!map) return 0;
-    /* stub: report the same non-keyed hash the internals currently use */
     return map_hash64(map, key);
 }
 

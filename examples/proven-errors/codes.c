@@ -32,6 +32,11 @@ static const char *name_of(proven_err_t e)
     case PROVEN_ERR_NAME_MISMATCH:    return "NAME_MISMATCH (the certificate is for another name)";
     case PROVEN_ERR_PROTOCOL:         return "PROTOCOL (the peer broke the protocol)";
     case PROVEN_ERR_CANCELLED:        return "CANCELLED (the operation was cancelled)";
+    case PROVEN_ERR_IS_LINK:          return "IS_LINK (a link stands there, not followed)";
+    case PROVEN_ERR_LIMIT:            return "LIMIT (a limit was reached, answer unknown)";
+    case PROVEN_ERR_NO_SPACE:         return "NO_SPACE (the disk is full)";
+    /* 아래 하나는 이 책이 싣지 않은 데이터베이스 모듈(db/)이 돌려준다 */
+    case PROVEN_ERR_CORRUPT:          return "CORRUPT (a file of the library is damaged)";
     }
     return "(unknown)";
 }

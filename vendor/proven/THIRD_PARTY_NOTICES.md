@@ -20,6 +20,16 @@ The current codebase still uses a bigint exact fallback as the main
 correctness path for difficult inputs. Additional fast paths must preserve the
 same clean-room rule: use original code and project-local constants only.
 
+## nob.h (the build driver's library)
+
+`nob.h` at the repository root is nob v3.8.2 (https://github.com/tsoding/nob.h),
+offered by its author under either the MIT License (Copyright (c) 2024 Alexey
+Kutepov) or the Unlicense (public domain); both texts are at the end of the file.
+It is used only to build this repository (`nob.c`) and is not part of any of
+the libraries. This copy is changed in one place, marked "proven_c_lib change"
+in the file: on POSIX `nob_needs_rebuild` compares modification times to the
+nanosecond and rebuilds on a tie, where the original compares whole seconds.
+
 ## Brotli static dictionary and transforms (RFC 7932)
 
 `codec/src/brotli_dict.h` holds data generated from the text of RFC 7932,
@@ -120,8 +130,10 @@ next section.
 ## Unicode Character Database
 
 `src/proven/unicode_tables.h` is generated (`scripts/generate_unicode_tables.py`) from UnicodeData.txt,
-SpecialCasing.txt, CaseFolding.txt, DerivedCoreProperties.txt and PropList.txt of the Unicode Character
-Database 18.0.0 (https://www.unicode.org/Public/18.0.0/ucd/). The files themselves are not included. The
+SpecialCasing.txt, CaseFolding.txt, DerivedCoreProperties.txt, PropList.txt and DerivedNormalizationProps.txt of
+the Unicode Character Database 18.0.0 (https://www.unicode.org/Public/18.0.0/ucd/); `tests/normalization_sample.h`
+holds 982 lines of its NormalizationTest.txt (Parts 0, 3 and 5 whole, every 10th line of Parts 2 and 4, every
+40th of Part 1). The files themselves are not included. The
 code that reads the tables is this repository's own.
 
 > UNICODE LICENSE V3

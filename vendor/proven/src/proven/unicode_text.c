@@ -132,7 +132,7 @@ static proven_err_t uni_append(uni_op_t op, proven_case_t rules, proven_allocato
     proven_err_t e = uni_run_text(op, rules, text, (proven_byte_t *)0, &need);
     if (e != PROVEN_OK) return e;
     if (need == 0) return proven_u8str_append_grow(alloc, str, (proven_u8str_view_t){ 0 });
-    if (PROVEN_CKD_ADD(&required, str->internal.len, need) || PROVEN_CKD_ADD(&required, required, 1)) return PROVEN_ERR_OVERFLOW;
+    if (PROVEN_CKD_ADD(&required, str->internal.len, need)) return PROVEN_ERR_OVERFLOW;
     if (required > str->internal.cap) {
         proven_size_t cap = str->internal.cap ? str->internal.cap : 16;
         while (cap < required) if (PROVEN_CKD_MUL(&cap, cap, 2)) { cap = required; break; }
@@ -143,7 +143,6 @@ static proven_err_t uni_append(uni_op_t op, proven_case_t rules, proven_allocato
     e = uni_run_text(op, rules, text, str->internal.ptr + str->internal.len, &wrote);
     if (e != PROVEN_OK || wrote != need) return PROVEN_ERR_INVALID_STATE;      /* measured above */
     str->internal.len += need;
-    str->internal.ptr[str->internal.len] = 0;
     return PROVEN_OK;
 }
 

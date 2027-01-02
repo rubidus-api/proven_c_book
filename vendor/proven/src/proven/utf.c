@@ -444,8 +444,8 @@ proven_err_t proven_utf16_append_to_u8str(proven_allocator_t alloc, proven_u8str
     if (!proven_is_ok(need.err)) return need.err;
     if (need.value == 0) return proven_u8str_append_grow(alloc, dst, (proven_u8str_view_t){ 0 });
 
-    proven_size_t required;   /* old length + text + terminator */
-    if (PROVEN_CKD_ADD(&required, dst->internal.len, need.value) || PROVEN_CKD_ADD(&required, required, 1)) {
+    proven_size_t required;   /* old length + text */
+    if (PROVEN_CKD_ADD(&required, dst->internal.len, need.value)) {
         return PROVEN_ERR_OVERFLOW;
     }
     if (required > dst->internal.cap) {
@@ -458,7 +458,6 @@ proven_err_t proven_utf16_append_to_u8str(proven_allocator_t alloc, proven_u8str
     proven_utf_step_t st = proven_utf16_to_utf8_partial(src, n, at, need.value);
     if (st.err != PROVEN_OK || st.written != need.value) return PROVEN_ERR_INVALID_STATE;   /* validated above */
     dst->internal.len += need.value;
-    dst->internal.ptr[dst->internal.len] = 0;
     return PROVEN_OK;
 }
 
@@ -474,8 +473,8 @@ proven_err_t proven_utf8_append_to_u16str(proven_allocator_t alloc, proven_u16st
     if (need.value == 0) return proven_u16str_append_grow(alloc, dst, (proven_u16str_view_t){ 0 });
 
     proven_size_t old_units = dst->internal.len / sizeof(proven_u16);
-    proven_size_t required_units, required_bytes;   /* old + text + terminator */
-    if (PROVEN_CKD_ADD(&required_units, old_units, need.value) || PROVEN_CKD_ADD(&required_units, required_units, 1) ||
+    proven_size_t required_units, required_bytes;   /* old + text */
+    if (PROVEN_CKD_ADD(&required_units, old_units, need.value) ||
         PROVEN_CKD_MUL(&required_bytes, required_units, sizeof(proven_u16))) {
         return PROVEN_ERR_OVERFLOW;
     }
@@ -493,7 +492,6 @@ proven_err_t proven_utf8_append_to_u16str(proven_allocator_t alloc, proven_u16st
     proven_utf_step_t st = proven_utf8_to_utf16_partial(src, units + old_units, need.value);
     if (st.err != PROVEN_OK || st.written != need.value) return PROVEN_ERR_INVALID_STATE;   /* validated above */
     dst->internal.len += need.value * sizeof(proven_u16);
-    units[old_units + need.value] = 0;
     return PROVEN_OK;
 }
 #endif

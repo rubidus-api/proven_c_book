@@ -70,27 +70,26 @@ cross_reason() {
 }
 
 # vendor: proven 라이브러리 (예제가 <proven/...>을 include하면 자동 연동)
-vinc="$root/vendor/proven/include"
-vsrc="$root/vendor/proven/src/proven"
+# 싣는 것은 기본 라이브러리와 예제가 쓰는 네 모듈(io · fmt · float · fs)이다(VENDOR.md).
+vdir="$root/vendor/proven"
+vinc="-I$vdir/include -I$vdir/io/include -I$vdir/fmt/include -I$vdir/float/include -I$vdir/fs/include"
+# 목적 파일은 컴파일러마다 따로 둔다. 한자리에 두면 clang 교차 검증이 GCC 로 지은 라이브러리를 잇는다.
 vobj="$root/build/vendor-obj"
+[ "$cross" -eq 1 ] && vobj="$vobj-cross"
 vendor_built=0
-vplat="$root/vendor/proven/platform"
 build_vendor() {
     [ "$vendor_built" -eq 1 ] && return 0
     mkdir -p "$vobj"
-    for c in "$vsrc"/*.c; do
-        o="$vobj/$(basename "${c%.c}").o"
-        if [ ! -f "$o" ] || [ "$c" -nt "$o" ]; then
-            $cc -std=c23 -O1 -I"$vinc" -c "$c" -o "$o" || return 1
-        fi
-    done
-    for c in "$vplat"/*.c; do
-        o="$vobj/sys_$(basename "${c%.c}").o"
-        if [ ! -f "$o" ] || [ "$c" -nt "$o" ]; then
-            $cc -std=c23 -O1 -D_DEFAULT_SOURCE -D_POSIX_C_SOURCE=200809L \
-                -I"$vinc" -c "$c" -o "$o" || return 1
-        fi
-    done
+    # 소스나 컴파일러가 바뀌면 통째로 다시 짓는다. 시각만 보면 바뀐 헤더와 사라진 소스의
+    # 낡은 목적 파일을 놓친다(재반입 때 옛 .o 가 함께 이어진다).
+    vkey=$( { $cc --version | head -1; find "$vdir" -name '*.[ch]' | sort | xargs cat; } | sha256sum | cut -d' ' -f1)
+    if [ "$(cat "$vobj/key" 2>/dev/null)" != "$vkey" ]; then
+        rm -f "$vobj"/*.o "$vobj/key"
+        for c in "$vdir"/src/proven/*.c "$vdir"/platform/*.c "$vdir"/*/src/*.c "$vdir"/fs/platform/*.c; do
+            $cc -std=c23 -O1 $vinc -c "$c" -o "$vobj/$(basename "${c%.c}").o" || return 1
+        done
+        echo "$vkey" > "$vobj/key"
+    fi
     vendor_built=1
 }
 
@@ -138,7 +137,7 @@ for src in $(find "$root/$tree" -name '*.c' | sort); do
             fail=1
             continue
         fi
-        extra="-I$vinc $vobj/*.o -lm"
+        extra="$vinc $vobj/*.o"
     fi
 
     if ! $cc $cflags -o "$bin" $srcs $extra 2>"$out.ccerr"; then

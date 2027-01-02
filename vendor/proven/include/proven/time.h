@@ -29,49 +29,6 @@ typedef struct {
 } proven_datetime_t;
 
 /**
- * @brief Locale configuration for time formatting.
- */
-typedef struct {
-    const proven_u8str_view_t *month_names;          /**< Array of 12 full month name views */
-    const proven_u8str_view_t *month_short_names;    /**< Array of 12 short month name views */
-    const proven_u8str_view_t *weekday_names;        /**< Array of 7 full weekday name views */
-    const proven_u8str_view_t *weekday_short_names;  /**< Array of 7 short weekday name views */
-} proven_time_locale_t;
-
-/**
- * @brief Default English locale instance.
- */
-extern const proven_time_locale_t proven_time_locale_en;
-
-/**
- * @brief Formats a datetime struct into a string using a custom format.
- * 
- * Supports dynamic field insertion with formatting specifiers matching `fmt.h`.
- * Keys available:
- * - {year}, {month}, {day}, {hour}, {min}, {sec}, {ms}, {wday_num}
- * - {Month}, {mon} (Requires locale)
- * - {Weekday}, {wday} (Requires locale)
- * 
- * Example:
- *   proven_time_u8_fmt(alloc, &str, dt, &proven_time_locale_en, "{year}-{month:0>2}-{day:0>2} {Weekday}");
- * 
- * @param alloc  Allocator to use for expanding the string.
- * @param str    String to append the formatted text to.
- * @param dt     Datetime struct containing the time data.
- * @param locale Locale to use. If NULL, defaults to `proven_time_locale_en`.
- * @param fmt    The format string layout.
- * @return proven_err_t PROVEN_OK on success.
- */
-proven_err_t proven_time_u8_fmt(proven_allocator_t alloc, proven_u8str_t *str, proven_datetime_t dt, const proven_time_locale_t *locale, const char *fmt);
-
-/**
- * @brief Formats a datetime struct into a u16 string.
- */
-#ifndef PROVEN_NO_U16STR
-proven_err_t proven_time_u16_fmt(proven_allocator_t alloc, proven_u16str_t *str, proven_datetime_t dt, const proven_time_locale_t *locale, const char *fmt);
-#endif
-
-/**
  * @brief The wall clock: nanoseconds since the Unix epoch.
  *
  * This is the clock that has a date. It is also the clock that is set - by NTP, by an
@@ -160,6 +117,33 @@ proven_err_t proven_time_rfc3339_format(proven_time_t t, int offset_min, int dig
  */
 [[nodiscard]]
 proven_err_t proven_time_rfc3339_parse(proven_u8str_view_t text, proven_time_t *out, int *offset_min);
+
+/**
+ * @brief Local UTC offset in minutes east of UTC at instant `t` (DST applied).
+ *
+ * Matches the range and sign convention of proven_time_rfc3339_format (-1439 to 1439;
+ * positive east of UTC). Historical sub-minute LMT offsets are truncated to whole minutes.
+ *
+ * On POSIX, this calls localtime_r / gmtime_r; mutating TZ concurrently from another thread
+ * remains unsafe under POSIX.
+ *
+ * @return PROVEN_OK; PROVEN_ERR_INVALID_ARG if `out` is NULL;
+ *         PROVEN_ERR_UNSUPPORTED in freestanding builds or if the OS rejects `t`.
+ *         `*out` is unchanged on error.
+ */
+[[nodiscard]]
+proven_err_t proven_time_local_offset_min(proven_time_t t, int *out);
+
+/**
+ * @brief Convert UTC timestamp `t` to broken-down local wall-clock time (DST applied).
+ *
+ * @param offset_min  Optional out-parameter (may be NULL): local offset in minutes east of UTC.
+ * @return PROVEN_OK; PROVEN_ERR_INVALID_ARG if `out` is NULL;
+ *         PROVEN_ERR_UNSUPPORTED in freestanding builds or if the OS rejects `t`.
+ *         Outputs are unchanged on error.
+ */
+[[nodiscard]]
+proven_err_t proven_time_to_local_datetime(proven_time_t t, proven_datetime_t *out, int *offset_min);
 
 /**
  * @brief Get the current local time as broken-down structure.

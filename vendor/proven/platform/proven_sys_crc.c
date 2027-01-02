@@ -12,6 +12,11 @@
 #include <immintrin.h>
 
 #define CRC_TARGET __attribute__((target("pclmul,sse2")))
+#if defined(__i386__)
+#define CRC_ALIGN __attribute__((force_align_arg_pointer))
+#else
+#define CRC_ALIGN
+#endif
 
 bool proven_sys_crc_clmul_available(void) {
     __builtin_cpu_init();
@@ -24,7 +29,7 @@ CRC_TARGET static inline __m128i crc_fold(__m128i x, __m128i k, __m128i next) {
 
 #define CRC_LOAD(p) _mm_loadu_si128((const __m128i *)(const void *)(p))
 
-CRC_TARGET bool proven_sys_crc_fold(const uint64_t k[4], uint64_t crc, const uint8_t *p, size_t n, uint8_t out[16]) {
+CRC_TARGET CRC_ALIGN bool proven_sys_crc_fold(const uint64_t k[4], uint64_t crc, const uint8_t *p, size_t n, uint8_t out[16]) {
     const __m128i k4 = _mm_set_epi64x((long long)k[1], (long long)k[0]);
     const __m128i k1 = _mm_set_epi64x((long long)k[3], (long long)k[2]);
     __m128i x0 = _mm_xor_si128(CRC_LOAD(p), _mm_set_epi64x(0, (long long)crc));

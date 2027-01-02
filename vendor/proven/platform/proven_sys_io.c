@@ -1,5 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 #if !defined(_WIN32) && !defined(_WIN64)
+#if defined(__SIZEOF_POINTER__) && __SIZEOF_POINTER__ < 8 && !defined(_FILE_OFFSET_BITS)
+#define _FILE_OFFSET_BITS 64           /* off_t of 64 bits on 32-bit systems too */
+#endif
 #ifndef _DEFAULT_SOURCE
 #define _DEFAULT_SOURCE
 #endif
@@ -69,6 +72,18 @@ proven_sys_io_handle_t proven_sys_io_std_err(void) {
 #endif
 }
 
+#if defined(_WIN32) || defined(_WIN64)
+static proven_err_t io_win_write_err(DWORD e) {
+    if (e == ERROR_DISK_FULL || e == ERROR_HANDLE_DISK_FULL) return PROVEN_ERR_NO_SPACE;
+    return PROVEN_ERR_IO;
+}
+#else
+static proven_err_t io_posix_write_err(int e) {
+    if (e == ENOSPC || e == EDQUOT) return PROVEN_ERR_NO_SPACE;
+    return PROVEN_ERR_IO;
+}
+#endif
+
 proven_sys_result_size_t proven_sys_io_write_once(proven_sys_io_handle_t handle, const void *buf, size_t size) {
 #if defined(_WIN32) || defined(_WIN64)
     if (!handle.handle) return (proven_sys_result_size_t){ PROVEN_ERR_INVALID_ARG, 0 };
@@ -82,7 +97,7 @@ proven_sys_result_size_t proven_sys_io_write_once(proven_sys_io_handle_t handle,
     DWORD to_write = (size > 0x7FFFFFFF) ? 0x7FFFFFFF : (DWORD)size;
     DWORD written = 0;
     if (!WriteFile((HANDLE)handle.handle, buf, to_write, &written, NULL)) {
-        return (proven_sys_result_size_t){ PROVEN_ERR_IO, 0 };
+        return (proven_sys_result_size_t){ io_win_write_err(GetLastError()), 0 };
     }
     if (written == 0) return (proven_sys_result_size_t){ PROVEN_ERR_IO, 0 };
     return (proven_sys_result_size_t){ PROVEN_OK, (size_t)written };
@@ -91,7 +106,7 @@ proven_sys_result_size_t proven_sys_io_write_once(proven_sys_io_handle_t handle,
     do {
         ret = write(handle.fd, buf, size);
     } while (ret < 0 && errno == EINTR);
-    if (ret < 0) return (proven_sys_result_size_t){ PROVEN_ERR_IO, 0 };
+    if (ret < 0) return (proven_sys_result_size_t){ io_posix_write_err(errno), 0 };
     if (ret == 0) return (proven_sys_result_size_t){ PROVEN_ERR_IO, 0 };
     return (proven_sys_result_size_t){ PROVEN_OK, (size_t)ret };
 #endif
@@ -230,7 +245,7 @@ void proven_sys_io_flush(proven_sys_io_handle_t handle) {
 proven_err_t proven_sys_io_sync(proven_sys_io_handle_t handle) {
 #if defined(_WIN32) || defined(_WIN64)
     if (!handle.handle) return PROVEN_ERR_INVALID_ARG;
-    if (!FlushFileBuffers((HANDLE)handle.handle)) return PROVEN_ERR_IO;
+    if (!FlushFileBuffers((HANDLE)handle.handle)) return io_win_write_err(GetLastError());
     return PROVEN_OK;
 #else
     if (handle.fd < 0) return PROVEN_ERR_INVALID_ARG;
@@ -238,7 +253,7 @@ proven_err_t proven_sys_io_sync(proven_sys_io_handle_t handle) {
     do {
         ret = fsync(handle.fd);
     } while (ret < 0 && errno == EINTR);
-    if (ret < 0) return PROVEN_ERR_IO;
+    if (ret < 0) return io_posix_write_err(errno);
     return PROVEN_OK;
 #endif
 }
@@ -250,6 +265,13 @@ proven_err_t proven_sys_io_sync(proven_sys_io_handle_t handle) {
  * answer, asked of the handle type up front. */
 static bool win_handle_is_disk(HANDLE h) {
     return GetFileType(h) == FILE_TYPE_DISK;
+}
+#endif
+
+#if !defined(_WIN32) && !defined(_WIN64)
+/* An offset off_t cannot hold is refused: cast, it would name another place in the file. */
+static bool io_off_fits(uint64_t offset) {
+    return offset <= (uint64_t)INT64_MAX && (int64_t)(off_t)offset == (int64_t)offset;
 }
 #endif
 
@@ -280,6 +302,7 @@ proven_sys_result_u64_t proven_sys_io_seek(proven_sys_io_handle_t handle, int64_
         case PROVEN_SYS_IO_SEEK_END: w = SEEK_END; break;
         default: return (proven_sys_result_u64_t){ PROVEN_ERR_INVALID_ARG, 0 };
     }
+    if ((int64_t)(off_t)offset != offset) return (proven_sys_result_u64_t){ PROVEN_ERR_IO, 0 };
     off_t ret = lseek(handle.fd, (off_t)offset, w);
     if (ret < 0) {
         /* A pipe or a terminal cannot seek. That is not an I/O failure - it is a
@@ -312,18 +335,20 @@ proven_err_t proven_sys_io_truncate(proven_sys_io_handle_t handle, uint64_t leng
     target.QuadPart = (LONGLONG)length;
     if (!SetFilePointerEx((HANDLE)handle.handle, target, NULL, FILE_BEGIN)) return PROVEN_ERR_IO;
     if (!SetEndOfFile((HANDLE)handle.handle)) {
+        DWORD e = GetLastError();
         (void)SetFilePointerEx((HANDLE)handle.handle, saved, NULL, FILE_BEGIN);
-        return PROVEN_ERR_IO;
+        return io_win_write_err(e);
     }
     if (!SetFilePointerEx((HANDLE)handle.handle, saved, NULL, FILE_BEGIN)) return PROVEN_ERR_IO;
     return PROVEN_OK;
 #else
     if (handle.fd < 0) return PROVEN_ERR_INVALID_ARG;
+    if (!io_off_fits(length)) return PROVEN_ERR_IO;
     int ret;
     do {
         ret = ftruncate(handle.fd, (off_t)length);
     } while (ret < 0 && errno == EINTR);
-    if (ret < 0) return PROVEN_ERR_IO;
+    if (ret < 0) return io_posix_write_err(errno);
     return PROVEN_OK;
 #endif
 }
@@ -363,6 +388,7 @@ proven_sys_result_size_t proven_sys_io_pread(proven_sys_io_handle_t handle, void
     if (size == 0) return (proven_sys_result_size_t){ PROVEN_OK, 0 };
     if (!buf) return (proven_sys_result_size_t){ PROVEN_ERR_INVALID_ARG, 0 };
 
+    if (!io_off_fits(offset)) return (proven_sys_result_size_t){ PROVEN_ERR_IO, 0 };
     ssize_t ret;
     do {
         ret = pread(handle.fd, buf, size, (off_t)offset);
@@ -394,9 +420,10 @@ proven_sys_result_size_t proven_sys_io_pwrite(proven_sys_io_handle_t handle, con
     DWORD to_write = (size > 0x7FFFFFFF) ? 0x7FFFFFFF : (DWORD)size;
     DWORD put = 0;
     BOOL ok = WriteFile(h, buf, to_write, &put, &ov);
+    DWORD e = ok ? 0 : GetLastError();
     (void)SetFilePointerEx(h, saved, NULL, FILE_BEGIN);
     if (!ok) {
-        return (proven_sys_result_size_t){ PROVEN_ERR_IO, 0 };
+        return (proven_sys_result_size_t){ io_win_write_err(e), 0 };
     }
     if (put == 0) return (proven_sys_result_size_t){ PROVEN_ERR_IO, 0 };
     return (proven_sys_result_size_t){ PROVEN_OK, (size_t)put };
@@ -405,13 +432,14 @@ proven_sys_result_size_t proven_sys_io_pwrite(proven_sys_io_handle_t handle, con
     if (size == 0) return (proven_sys_result_size_t){ PROVEN_OK, 0 };
     if (!buf) return (proven_sys_result_size_t){ PROVEN_ERR_INVALID_ARG, 0 };
 
+    if (!io_off_fits(offset)) return (proven_sys_result_size_t){ PROVEN_ERR_IO, 0 };
     ssize_t ret;
     do {
         ret = pwrite(handle.fd, buf, size, (off_t)offset);
     } while (ret < 0 && errno == EINTR);
     if (ret < 0) {
         if (errno == ESPIPE) return (proven_sys_result_size_t){ PROVEN_ERR_UNSUPPORTED, 0 };
-        return (proven_sys_result_size_t){ PROVEN_ERR_IO, 0 };
+        return (proven_sys_result_size_t){ io_posix_write_err(errno), 0 };
     }
     if (ret == 0) return (proven_sys_result_size_t){ PROVEN_ERR_IO, 0 };
     return (proven_sys_result_size_t){ PROVEN_OK, (size_t)ret };

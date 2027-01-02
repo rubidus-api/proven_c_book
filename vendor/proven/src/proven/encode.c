@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "proven/encode.h"
+#include "proven_internal_hex.h"
 
 /*
  * Hex and Base64 (RFC 4648). Pure computation: no allocation, no OS, no libc. The decoders
@@ -12,14 +13,6 @@
 // -------------------------------------------------------------
 
 static const char HEX_DIGITS[] = "0123456789abcdef";
-
-/* -1 for a non-hex byte; 0..15 otherwise. Upper and lower case both decode. */
-static int hex_value(proven_byte_t c) {
-    if (c >= '0' && c <= '9') return c - '0';
-    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
-    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
-    return -1;
-}
 
 /*
  * The exact hex output size, or false when it does not fit in a proven_size_t.
@@ -76,10 +69,10 @@ proven_err_t proven_hex_decode(proven_mem_view_t text, proven_byte_t *out, prove
     /* Validate the WHOLE input before writing a single byte, so a stray character near the end
      * does not leave a half-decoded prefix the caller might use. */
     for (proven_size_t i = 0; i < text.size; ++i) {
-        if (hex_value(text.ptr[i]) < 0) return PROVEN_ERR_INVALID_ENCODING;
+        if (proven_hex_digit(text.ptr[i]) < 0) return PROVEN_ERR_INVALID_ENCODING;
     }
     for (proven_size_t i = 0; i < need; ++i) {
-        out[i] = (proven_byte_t)((hex_value(text.ptr[2 * i]) << 4) | hex_value(text.ptr[2 * i + 1]));
+        out[i] = (proven_byte_t)((proven_hex_digit(text.ptr[2 * i]) << 4) | proven_hex_digit(text.ptr[2 * i + 1]));
     }
     if (written_out) *written_out = need;
     return PROVEN_OK;

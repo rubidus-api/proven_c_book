@@ -14,12 +14,19 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
+#if defined(__i386__) && (defined(__GNUC__) || defined(__clang__))
+#define THREAD_ALIGN_STACK __attribute__((force_align_arg_pointer))
+#else
+#define THREAD_ALIGN_STACK
+#endif
+
 typedef struct {
     proven_sys_thread_fn routine;
     void *arg;
 } proven_win_thread_start_t;
 
-static DWORD WINAPI proven_win_thread_trampoline(LPVOID p) {
+/* Win32 x86 threads enter with 4-byte stack alignment; realign for SSE/AES-NI callers. */
+THREAD_ALIGN_STACK static DWORD WINAPI proven_win_thread_trampoline(LPVOID p) {
     proven_win_thread_start_t *start = (proven_win_thread_start_t *)p;
     proven_sys_thread_fn routine = start->routine;
     void *arg = start->arg;

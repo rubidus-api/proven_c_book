@@ -45,6 +45,14 @@ static inline void proven_sys_time_now_local(proven_sys_datetime_t *out_dt) {
     }
 }
 
+static inline int proven_sys_time_utc_to_local(long long sec, int ms, proven_sys_datetime_t *out_dt, int *out_offset_min) {
+    (void)sec;
+    (void)ms;
+    (void)out_dt;
+    (void)out_offset_min;
+    return -1;
+}
+
 static inline void proven_sys_time_sleep_ms(unsigned int ms) {
     (void)ms;
 }
@@ -82,6 +90,14 @@ long long proven_sys_time_process_ns(void);
  * @brief Get the current local wall-clock time broken down.
  */
 void proven_sys_time_now_local(proven_sys_datetime_t *out_dt);
+
+/**
+ * @brief Convert UTC seconds since Unix epoch (+ milliseconds [0, 999]) to local wall-clock
+ *        time and UTC offset in minutes east of UTC (DST applied).
+ *
+ * Returns 0 on success, -1 on failure or unsupported target. Outputs are untouched on failure.
+ */
+int proven_sys_time_utc_to_local(long long sec, int ms, proven_sys_datetime_t *out_dt, int *out_offset_min);
 
 /**
  * @brief Sleep the current thread.

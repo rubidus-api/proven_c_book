@@ -11,7 +11,7 @@
 
 /**
  * @file u8str.h
- * @brief String wrappers enforcing Unsigned 8-bit (encoding-agnostic) logic and null-termination guarantees.
+ * @brief Counted bytes. Only [0, len) is readable. No terminator is stored.
  * v26.05.08n
  *
  * Length is calculated in units of u8. Encoding assumptions (like UTF-8) are deferred to higher layers.
@@ -87,10 +87,9 @@ typedef struct {
 /**
  * @brief Wraps caller-owned memory as a fixed-capacity string (no allocation).
  *
- * The returned string borrows `[buf, buf+cap)`; `cap` is the total byte
- * capacity *including* the NUL terminator, so it can hold `cap - 1` content
- * bytes. It starts empty and NUL-terminated. No ownership is taken: the caller
- * keeps `buf` alive for the string's lifetime, and proven_u8str_destroy on it
+ * The returned string borrows `[buf, buf+cap)`; `cap` counts all usable
+ * bytes. It starts empty without writing to buf.
+ * The caller keeps `buf` alive for the string's lifetime, and proven_u8str_destroy on it
  * is a no-op.
  *
  * The fixed-capacity operations (append, append_partial, replace_at, insert,
@@ -107,7 +106,7 @@ typedef struct {
  * @brief Truncates a string to empty, keeping its buffer and capacity.
  *
  * Lets an owned or borrowed string be reused (e.g. rebuilt each frame) without
- * reallocating. Returns PROVEN_ERR_INVALID_ARG for a null or capacity-0 string.
+ * reallocating. A zero-capacity string is already empty. A null handle is invalid.
  */
 [[nodiscard]] proven_err_t proven_u8str_reset(proven_u8str_t *str);
 
@@ -136,7 +135,7 @@ typedef struct {
  * @brief Appends data to a string as much as possible.
  * CATEGORY: Best-Effort/Truncating
  * 
- * Partial modification is allowed. Always ensures valid null-termination.
+ * Partial modification is allowed. The length counts all stored bytes.
  * If the full data cannot be appended, it returns PROVEN_ERR_OUT_OF_BOUNDS but 
  * populates the result with the actual number of bytes written.
  */
@@ -318,13 +317,6 @@ typedef struct {
 [[nodiscard]] bool proven_u8str_view_is_well_formed(proven_u8str_view_t s);
 
 /**
- * @brief Zero-cost extraction of a standard C string pointer inherently guaranteed by internal structure.
- */
-static inline const char* proven_u8str_as_cstr(const proven_u8str_t *str) {
-    return (const char*)str->internal.ptr;
-}
-
-/**
  * @brief Converts a read-only u8-string view to a generic read-only memory view.
  */
 static inline proven_mem_view_t proven_mem_view_from_u8(proven_u8str_view_t view) {
@@ -333,7 +325,7 @@ static inline proven_mem_view_t proven_mem_view_from_u8(proven_u8str_view_t view
 
 /**
  * @brief Allocates and creates a null-terminated C-string from an arbitrary u8str view slicing block.
- * Requires an explicit allocator (Arena or Heap).
+ * Rejects embedded zeros. Free the copy with the same allocator.
  */
 [[nodiscard]] proven_result_cstr_t proven_u8str_view_to_cstr(proven_u8str_view_t view, proven_allocator_t alloc);
 

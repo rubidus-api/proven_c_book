@@ -49,6 +49,14 @@ typedef struct {
 [[nodiscard]] proven_err_t proven_array_pop(proven_array_t *arr, void *out_element);
 
 /**
+ * @brief Pop the last element only if `arr->elem_size == expected_elem_size`.
+ *
+ * Refuses with PROVEN_ERR_INVALID_ARG before modifying `arr->len` or writing to `out_element`
+ * when the element size does not match.
+ */
+[[nodiscard]] proven_err_t proven_array_pop_sized(proven_array_t *arr, proven_size_t expected_elem_size, void *out_element);
+
+/**
  * @brief A pointer into the container's storage. It dies the next time the container grows.
  *
  * @warning The returned pointer is INVALIDATED by any operation that may reallocate -
@@ -116,10 +124,18 @@ void proven_array_clear(proven_array_t *arr);
     proven_array_push((arr_ptr), (type[]){(value)})
 
 /**
- * @brief Pops the last element. Can pass NULL for out_ptr to just discard.
+ * @brief Pops the last element into a writable `type *` (or NULL to discard).
+ *
+ * Checks at compile time that `out_ptr` is a writable `type *` or a null pointer constant
+ * (`NULL`, `0`, `nullptr`), evaluating `arr_ptr` and `out_ptr` once, and checks at run time
+ * that `arr->elem_size == sizeof(type)` before mutating length or writing to `out_ptr`
+ * (`PROVEN_ERR_INVALID_ARG` on mismatch). Because `proven_array_t` erases the element type
+ * after creation, distinct types with the same `sizeof` cannot be told apart by the size
+ * check alone.
  */
 #define PROVEN_ARRAY_POP(arr_ptr, type, out_ptr) \
-    proven_array_pop((arr_ptr), (out_ptr))
+    ((void)sizeof(_Generic(1 ? (type *)0 : (out_ptr), type *: 0)), \
+     proven_array_pop_sized((arr_ptr), sizeof(type), (out_ptr)))
 
 /**
  * @brief Retrieves a typed pointer to an element in the array.

@@ -54,9 +54,9 @@ int main(void)
                    PROVEN_ARG(a), PROVEN_ARG(a));
 
     /* ── ⑥ 세 갈래의 형식화 — 거부 / 자름 / 성장 ─────────────── */
-    proven_u8str_t small = proven_u8str_borrow(buf, 8);   /* 내용 7바이트까지 */
+    proven_u8str_t small = proven_u8str_borrow(buf, 8);   /* 내용 8바이트까지 */
 
-    proven_fmt_result_t r1 = proven_u8str_append_fmt(&small, "{}", PROVEN_ARG("abcdefgh"));
+    proven_fmt_result_t r1 = proven_u8str_append_fmt(&small, "{}", PROVEN_ARG("abcdefghi"));
     proven_println("append_fmt        err={} written={} required={}",
                    PROVEN_ARG((int)r1.err), PROVEN_ARG(r1.written), PROVEN_ARG(r1.required));
 

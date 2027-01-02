@@ -283,11 +283,9 @@ proven_err_t proven_u16str_view_parse_i32(view_t s, unsigned base, proven_size_t
 
 proven_result_size_t proven_u16str_view_copy_to(proven_u16 *buf, proven_size_t cap, view_t view) {
     view = view_or_empty(view);
-    if (cap == 0) return (proven_result_size_t){ .err = PROVEN_ERR_OUT_OF_BOUNDS, .value = 0 };
-    if (!buf) return (proven_result_size_t){ .err = PROVEN_ERR_INVALID_ARG, .value = 0 };
-    proven_size_t n = view.size < cap - 1 ? view.size : cap - 1;
+    if (cap && !buf) return (proven_result_size_t){ .err = PROVEN_ERR_INVALID_ARG, .value = 0 };
+    proven_size_t n = view.size < cap ? view.size : cap;
     for (proven_size_t i = 0; i < n; ++i) buf[i] = view.ptr[i];
-    buf[n] = 0;
     return (proven_result_size_t){ .err = n == view.size ? PROVEN_OK : PROVEN_ERR_OUT_OF_BOUNDS, .value = n };
 }
 

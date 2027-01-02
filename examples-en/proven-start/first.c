@@ -47,8 +47,13 @@ int main(void)
     proven_println("line   = {}", PROVEN_ARG(v));
     proven_println("length = {} bytes", PROVEN_ARG(v.size));
 
-    /* the meeting point with old APIs that need NUL termination (no copy, no allocation) */
-    proven_println("as C string = {}", PROVEN_ARG(proven_u8str_as_cstr(&line)));
+    /* the meeting point with old APIs that need NUL termination — make a copy, and
+       give it back through the same allocator */
+    proven_result_cstr_t c = proven_u8str_view_to_cstr(v, alloc);
+    if (proven_is_ok(c.err)) {
+        proven_println("as C string = {}", PROVEN_ARG(c.value));
+        alloc.free_fn(alloc.ctx, (void *)c.value);
+    }
 
     proven_u8str_destroy(alloc, &line);     /* through the very allocator it was made with */
 

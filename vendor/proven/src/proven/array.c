@@ -138,15 +138,23 @@ proven_err_t proven_array_pop(proven_array_t *arr, void *out_element) {
     if (!proven_array_is_valid(arr)) return PROVEN_ERR_INVALID_ARG;
     if (arr->len == 0) return PROVEN_ERR_OUT_OF_BOUNDS;
 
-    arr->len--;
+    proven_size_t last = arr->len - 1u;
+    proven_size_t offset = 0;
+    if (out_element && PROVEN_CKD_MUL(&offset, last, arr->elem_size)) {
+        return PROVEN_ERR_OUT_OF_BOUNDS;
+    }
+    arr->len = last;
     if (out_element) {
-        proven_size_t offset;
-        if (PROVEN_CKD_MUL(&offset, arr->len, arr->elem_size)) {
-            return PROVEN_ERR_OUT_OF_BOUNDS;
-        }
         proven_sys_mem_copy(out_element, arr->data + offset, arr->elem_size);
     }
     return PROVEN_OK;
+}
+
+proven_err_t proven_array_pop_sized(proven_array_t *arr, proven_size_t expected_elem_size, void *out_element) {
+    if (!proven_array_is_valid(arr) || arr->elem_size != expected_elem_size) {
+        return PROVEN_ERR_INVALID_ARG;
+    }
+    return proven_array_pop(arr, out_element);
 }
 
 void* proven_array_get_mut(proven_array_t *arr, proven_size_t index) {

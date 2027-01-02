@@ -7,20 +7,17 @@
 
 proven_result_u8str_t proven_u8str_create(proven_allocator_t alloc, proven_size_t limit) {
     proven_result_u8str_t res = {0};
-    proven_size_t cap;
-    if (PROVEN_CKD_ADD(&cap, limit, 1)) {
-        res.err = PROVEN_ERR_OVERFLOW;
+    if (limit == 0) {
+        if (!proven_alloc_is_valid(alloc)) res.err = PROVEN_ERR_INVALID_ARG;
         return res;
     }
-    
-    proven_result_buf_t buf_res = proven_buf_create(alloc, cap);
+    proven_result_buf_t buf_res = proven_buf_create(alloc, limit);
     
     if (!proven_is_ok(buf_res.err)) {
         res.err = buf_res.err;
         return res;
     }
     
-    buf_res.value.ptr[0] = 0;
     res.err = PROVEN_OK;
     res.value.internal = buf_res.value;
     
@@ -42,7 +39,6 @@ proven_u8str_t proven_u8str_borrow(proven_byte_t *buf, proven_size_t cap) {
     proven_u8str_t s = {0};
     s.borrowed = true;
     if (!buf || cap == 0) return s;     /* empty (cap 0) borrowed string */
-    buf[0] = 0;
     s.internal.ptr = buf;
     s.internal.len = 0;
     s.internal.cap = cap;
@@ -50,9 +46,8 @@ proven_u8str_t proven_u8str_borrow(proven_byte_t *buf, proven_size_t cap) {
 }
 
 proven_err_t proven_u8str_reset(proven_u8str_t *str) {
-    if (!str || !str->internal.ptr) return PROVEN_ERR_INVALID_ARG;
+    if (!str || (str->internal.cap && !str->internal.ptr)) return PROVEN_ERR_INVALID_ARG;
     str->internal.len = 0;
-    str->internal.ptr[0] = 0;
     return PROVEN_OK;
 }
 
@@ -60,8 +55,7 @@ bool proven_u8str_is_valid(const proven_u8str_t *str) {
     if (!str) return false;
     if (str->internal.cap > 0) {
         if (!str->internal.ptr) return false;
-        if (str->internal.len >= str->internal.cap) return false;
-        if (str->internal.ptr[str->internal.len] != '\0') return false;
+        if (str->internal.len > str->internal.cap) return false;
     } else {
         if (str->internal.len > 0) return false;
     }
@@ -69,7 +63,7 @@ bool proven_u8str_is_valid(const proven_u8str_t *str) {
 }
 
 proven_err_t proven_u8str_append(proven_u8str_t *str, proven_u8str_view_t data) {
-    if (!str || !str->internal.ptr) return PROVEN_ERR_INVALID_ARG;
+    if (!str || (str->internal.cap && !str->internal.ptr)) return PROVEN_ERR_INVALID_ARG;
     if (data.size == 0) return PROVEN_OK;
     if (!data.ptr) return PROVEN_ERR_INVALID_ARG;
 
@@ -80,9 +74,6 @@ proven_err_t proven_u8str_append(proven_u8str_t *str, proven_u8str_view_t data) 
     if (PROVEN_CKD_ADD(&required, current_len, data.size)) {
         return PROVEN_ERR_OVERFLOW;
     }
-    if (PROVEN_CKD_ADD(&required, required, 1)) {
-        return PROVEN_ERR_OVERFLOW;
-    }
     
     if (required > cap) {
         return PROVEN_ERR_OUT_OF_BOUNDS;
@@ -90,14 +81,13 @@ proven_err_t proven_u8str_append(proven_u8str_t *str, proven_u8str_view_t data) 
     
     proven_sys_mem_move(str->internal.ptr + current_len, data.ptr, data.size);
     str->internal.len += data.size;
-    str->internal.ptr[str->internal.len] = 0;
     
     return PROVEN_OK;
 }
 
 proven_result_size_t proven_u8str_append_partial(proven_u8str_t *str, proven_u8str_view_t data) {
     proven_result_size_t res = { .err = PROVEN_OK, .value = 0 };
-    if (!str || !str->internal.ptr) {
+    if (!str || (str->internal.cap && !str->internal.ptr)) {
         res.err = PROVEN_ERR_INVALID_ARG;
         return res;
     }
@@ -110,23 +100,17 @@ proven_result_size_t proven_u8str_append_partial(proven_u8str_t *str, proven_u8s
     proven_size_t current_len = str->internal.len;
     proven_size_t cap = str->internal.cap;
     
-    if (current_len >= cap) {
+    if (current_len > cap) {
         res.err = PROVEN_ERR_INVALID_ARG;
         return res;
     }
 
-    proven_size_t needed_for_term;
-    if (PROVEN_CKD_ADD(&needed_for_term, current_len, 1)) {
-        res.err = PROVEN_ERR_OVERFLOW;
-        return res;
-    }
-
-    if (needed_for_term >= cap) {
+    if (current_len == cap) {
         res.err = PROVEN_ERR_OUT_OF_BOUNDS;
         return res;
     }
     
-    proven_size_t available = cap - current_len - 1;
+    proven_size_t available = cap - current_len;
     proven_size_t to_copy = data.size;
     if (to_copy > available) {
         to_copy = available;
@@ -135,7 +119,6 @@ proven_result_size_t proven_u8str_append_partial(proven_u8str_t *str, proven_u8s
     
     proven_sys_mem_move(str->internal.ptr + current_len, data.ptr, to_copy);
     str->internal.len += to_copy;
-    str->internal.ptr[str->internal.len] = 0;
     res.value = to_copy;
     
     return res;
@@ -152,12 +135,6 @@ proven_err_t proven_u8str_reserve(proven_allocator_t alloc, proven_u8str_t *str,
 
     str->internal.ptr = (proven_byte_t*)new_mem.value.ptr;
     str->internal.cap = new_cap;
-    /* Re-seal the terminator. Reserving on a zero-initialized string performs
-     * the first allocation, and allocators do not hand back zeroed memory, so
-     * without this ptr[len] is whatever the block last held - and
-     * proven_u8str_as_cstr is documented to be readable without a second
-     * thought. */
-    str->internal.ptr[str->internal.len] = 0;
     return PROVEN_OK;
 }
 
@@ -167,7 +144,6 @@ proven_err_t proven_u8str_append_grow(proven_allocator_t alloc, proven_u8str_t *
     
     proven_size_t required;
     if (PROVEN_CKD_ADD(&required, str->internal.len, data.size)) return PROVEN_ERR_OVERFLOW;
-    if (PROVEN_CKD_ADD(&required, required, 1)) return PROVEN_ERR_OVERFLOW;
 
     if (required > str->internal.cap) {
         if (str->borrowed) return PROVEN_ERR_OUT_OF_BOUNDS;   /* cannot reallocate caller memory */
@@ -196,18 +172,6 @@ proven_err_t proven_u8str_append_grow(proven_allocator_t alloc, proven_u8str_t *
         str->internal.ptr = (proven_byte_t*)new_mem.value.ptr;
         str->internal.cap = new_cap;
 
-        /*
-         * Seal the terminator the moment the block exists.
-         *
-         * proven_u8str_append returns early on an empty view - correctly, there is
-         * nothing to copy - so a grow that was asked to append NOTHING left a freshly
-         * allocated, never-initialised block with no NUL in it. as_cstr() is documented
-         * as always NUL-terminated ("guaranteed by internal structure"), and it walked
-         * straight off the end of the heap block. reserve() has always sealed here; this
-         * path did not. It is one store, on the growth path only.
-         */
-        str->internal.ptr[str->internal.len] = 0;
-
         if (alias_ref.valid) {
             data.ptr = (const proven_byte_t*)proven_bufref_rebase_const(alias_ref, str->internal.ptr);
         }
@@ -232,6 +196,12 @@ proven_result_cstr_t proven_u8str_view_to_cstr(proven_u8str_view_t view, proven_
         return res;
     }
     
+    proven_size_t cap;
+    if (PROVEN_CKD_ADD(&cap, view.size, 1)) {
+        res.err = PROVEN_ERR_OVERFLOW;
+        return res;
+    }
+
     // Check for interior NUL
     for (proven_size_t i = 0; i < view.size; ++i) {
         if (view.ptr[i] == 0) {
@@ -240,13 +210,6 @@ proven_result_cstr_t proven_u8str_view_to_cstr(proven_u8str_view_t view, proven_
         }
     }
     
-    // Allocate exact View length + 1 (for implicitly enforced '\0')
-    proven_size_t cap;
-    if (PROVEN_CKD_ADD(&cap, view.size, 1)) {
-        res.err = PROVEN_ERR_OVERFLOW;
-        return res;
-    }
-
     proven_result_mem_mut_t mem = alloc.alloc_fn(alloc.ctx, cap, PROVEN_DEFAULT_ALIGNMENT);
     if (!proven_is_ok(mem.err)) {
         res.err = mem.err;
@@ -565,7 +528,7 @@ proven_u8str_view_t proven_u8str_view_slice(proven_u8str_view_t str, proven_size
 }
 
 proven_err_t proven_u8str_replace_at(proven_u8str_t *str, proven_size_t index, proven_size_t old_len, proven_u8str_view_t data) {
-    if (!str || !str->internal.ptr) return PROVEN_ERR_INVALID_ARG;
+    if (!str || (str->internal.cap && !str->internal.ptr)) return PROVEN_ERR_INVALID_ARG;
     if (data.size > 0 && !data.ptr) return PROVEN_ERR_INVALID_ARG;
     if (index > str->internal.len) return PROVEN_ERR_OUT_OF_BOUNDS; // index must be <= len, allow append at the exact end.
     
@@ -585,11 +548,7 @@ proven_err_t proven_u8str_replace_at(proven_u8str_t *str, proven_size_t index, p
         return PROVEN_ERR_OVERFLOW;
     }
 
-    proven_size_t required;
-    if (PROVEN_CKD_ADD(&required, new_total_len, 1)) {
-        return PROVEN_ERR_OVERFLOW;
-    }
-    if (required > str->internal.cap) {
+    if (new_total_len > str->internal.cap) {
         return PROVEN_ERR_OUT_OF_BOUNDS;
     }
     
@@ -614,7 +573,6 @@ proven_err_t proven_u8str_replace_at(proven_u8str_t *str, proven_size_t index, p
     }
     
     str->internal.len = new_total_len;
-    base[new_total_len] = 0; // Null-terminator sealing guarantee
     
     return PROVEN_OK;
 }
@@ -624,12 +582,12 @@ proven_err_t proven_u8str_insert(proven_u8str_t *str, proven_size_t index, prove
 }
 
 proven_err_t proven_u8str_replace_at_grow(proven_allocator_t alloc, proven_u8str_t *str, proven_size_t index, proven_size_t old_len, proven_u8str_view_t data) {
-    if (!str || !str->internal.ptr) return PROVEN_ERR_INVALID_ARG;
+    if (!str || (str->internal.cap && !str->internal.ptr)) return PROVEN_ERR_INVALID_ARG;
     if (data.size > 0 && !data.ptr) return PROVEN_ERR_INVALID_ARG;
     if (index > str->internal.len) return PROVEN_ERR_OUT_OF_BOUNDS;
 
     /* Clamp old_len the same way replace_at does, then size the grow to the
-       exact post-edit byte length (plus the NUL seal). */
+       exact post-edit byte length. */
     proven_size_t actual_old = old_len;
     proven_size_t total_end;
     if (PROVEN_CKD_ADD(&total_end, index, old_len) || total_end > str->internal.len) {
@@ -639,8 +597,7 @@ proven_err_t proven_u8str_replace_at_grow(proven_allocator_t alloc, proven_u8str
     proven_size_t new_total_len;
     if (PROVEN_CKD_SUB(&new_total_len, str->internal.len, actual_old)) return PROVEN_ERR_OVERFLOW;
     if (PROVEN_CKD_ADD(&new_total_len, new_total_len, data.size)) return PROVEN_ERR_OVERFLOW;
-    proven_size_t required;
-    if (PROVEN_CKD_ADD(&required, new_total_len, 1)) return PROVEN_ERR_OVERFLOW;
+    const proven_size_t required = new_total_len;
 
     if (required > str->internal.cap) {
         if (str->borrowed) return PROVEN_ERR_OUT_OF_BOUNDS;   /* cannot reallocate caller memory */

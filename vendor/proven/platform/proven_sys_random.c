@@ -1,5 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 #if !defined(_WIN32) && !defined(_WIN64)
+#if defined(__SIZEOF_POINTER__) && __SIZEOF_POINTER__ < 8 && !defined(_FILE_OFFSET_BITS)
+#define _FILE_OFFSET_BITS 64           /* off_t of 64 bits on 32-bit systems too */
+#endif
 #ifndef _DEFAULT_SOURCE
 #define _DEFAULT_SOURCE
 #endif
@@ -178,6 +181,11 @@ bool proven_sys_random_bytes(void *buf, size_t len) {
 
 #define KS_SSE __attribute__((target("sse2")))
 #define KS_AVX __attribute__((target("avx2")))
+#if defined(__i386__)
+#define KS_ALIGN __attribute__((force_align_arg_pointer))
+#else
+#define KS_ALIGN
+#endif
 
 int proven_sys_chacha_keystream_width(void) {
     static _Atomic int width = -1;   /* -1: not yet looked; the answer is the same on every thread */
@@ -214,7 +222,7 @@ static void ks_forget(void *p, size_t n) {
         v2 = _mm_unpacklo_epi64(t2, t3); v3 = _mm_unpackhi_epi64(t2, t3);            \
     } while (0)
 
-KS_SSE static void ks4(uint32_t ctr, const uint32_t s[16], uint8_t *out) {
+KS_SSE KS_ALIGN static void ks4(uint32_t ctr, const uint32_t s[16], uint8_t *out) {
     __m128i in_[16], x[16];
     for (int j = 0; j < 16; ++j) in_[j] = _mm_set1_epi32((int)s[j]);
     in_[12] = _mm_add_epi32(_mm_set1_epi32((int)ctr), _mm_set_epi32(3, 2, 1, 0));
@@ -282,7 +290,7 @@ KS_AVX static void ks8(uint32_t ctr, const uint32_t s[16], uint8_t *out) {
 
 /* One block, its four rows in four vectors: a column round on the rows as they stand, then the
  * rows turned so that the diagonals line up as columns, and turned back. */
-KS_SSE void proven_sys_chacha_keystream1(const uint32_t state[16], uint8_t *out) {
+KS_SSE KS_ALIGN void proven_sys_chacha_keystream1(const uint32_t state[16], uint8_t *out) {
     const __m128i s0 = _mm_loadu_si128((const __m128i *)state), s1 = _mm_loadu_si128((const __m128i *)(state + 4));
     const __m128i s2 = _mm_loadu_si128((const __m128i *)(state + 8)), s3 = _mm_loadu_si128((const __m128i *)(state + 12));
     __m128i a = s0, b = s1, c = s2, d = s3;

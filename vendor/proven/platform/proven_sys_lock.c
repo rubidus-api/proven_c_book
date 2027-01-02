@@ -28,11 +28,18 @@
 #include <process.h>
 #include <stdatomic.h>
 
+#if defined(__i386__) && (defined(__GNUC__) || defined(__clang__))
+#define LOCK_ALIGN_STACK __attribute__((force_align_arg_pointer))
+#else
+#define LOCK_ALIGN_STACK
+#endif
+
 typedef struct { SRWLOCK srw; atomic_ulong owner; } win_lock_t;
 _Static_assert(sizeof(win_lock_t) <= PROVEN_SYS_MUTEX_BYTES && _Alignof(win_lock_t) <= 8, "proven_mutex_t holds it");
 _Static_assert(sizeof(CONDITION_VARIABLE) <= PROVEN_SYS_COND_BYTES, "proven_cond_t holds it");
 
-static unsigned __stdcall win_run(void *p) {
+/* Win32 x86 threads enter with 4-byte stack alignment; realign for SSE/AES-NI callers. */
+LOCK_ALIGN_STACK static unsigned __stdcall win_run(void *p) {
     const proven_sys_lock_start_t *s = p;
     s->run(s->arg);
     return 0;

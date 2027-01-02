@@ -47,8 +47,12 @@ int main(void)
     proven_println("line   = {}", PROVEN_ARG(v));
     proven_println("length = {} bytes", PROVEN_ARG(v.size));
 
-    /* NUL 종단이 필요한 옛 API 와 만나는 자리 (복사·할당 없음) */
-    proven_println("as C string = {}", PROVEN_ARG(proven_u8str_as_cstr(&line)));
+    /* NUL 종단이 필요한 옛 API 와 만나는 자리 — 복사본을 만들고, 같은 할당자로 돌려준다 */
+    proven_result_cstr_t c = proven_u8str_view_to_cstr(v, alloc);
+    if (proven_is_ok(c.err)) {
+        proven_println("as C string = {}", PROVEN_ARG(c.value));
+        alloc.free_fn(alloc.ctx, (void *)c.value);
+    }
 
     proven_u8str_destroy(alloc, &line);     /* 만들 때 준 그 할당자로 */
 

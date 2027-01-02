@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "proven/url.h"
 #include "proven/utf.h"
+#include "proven_internal_hex.h"
 
 /*
  * RFC 3986, for URLs that have an authority. Plain byte code throughout: no C library call and
@@ -9,15 +10,6 @@
 
 static bool url_is_alpha(proven_byte_t c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); }
 static bool url_is_digit(proven_byte_t c) { return c >= '0' && c <= '9'; }
-
-static int url_hex(proven_byte_t c) {
-    if (c >= '0' && c <= '9') return c - '0';
-    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
-    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
-    return -1;
-}
-
-
 
 static proven_u8str_view_t url_sub(proven_u8str_view_t s, proven_size_t from, proven_size_t to) {
     return (proven_u8str_view_t){ .ptr = s.ptr + from, .size = to - from };
@@ -30,7 +22,7 @@ static bool url_text_ok(proven_u8str_view_t s) {
         if (c <= 0x20 || c >= 0x7f) return false;
         if (c == '%') {
             if (s.size - i < 3) return false;
-            if (url_hex(s.ptr[i + 1]) < 0 || url_hex(s.ptr[i + 2]) < 0) return false;
+            if (proven_hex_digit(s.ptr[i + 1]) < 0 || proven_hex_digit(s.ptr[i + 2]) < 0) return false;
         }
     }
     return true;
@@ -84,7 +76,7 @@ proven_err_t proven_url_parse(proven_u8str_view_t text, proven_url_t *out) {
         for (proven_size_t k = host_start + 1; k < close; ++k) {
             proven_byte_t c = p[k];
             if (!zone) {
-                if (url_hex(c) >= 0 || c == ':' || c == '.') continue;
+                if (proven_hex_digit(c) >= 0 || c == ':' || c == '.') continue;
                 if (c == '%' && close - k > 3 && p[k + 1] == '2' && p[k + 2] == '5') { zone = true; k += 2; continue; }
                 return PROVEN_ERR_INVALID_FORMAT;
             }
@@ -224,7 +216,7 @@ static proven_err_t url_decode(proven_u8str_view_t in, proven_mem_mut_t out, pro
         proven_byte_t c = in.ptr[i];
         if (c == '%') {
             if (in.size - i < 3) return PROVEN_ERR_INVALID_FORMAT;
-            int hi = url_hex(in.ptr[i + 1]), lo = url_hex(in.ptr[i + 2]);
+            int hi = proven_hex_digit(in.ptr[i + 1]), lo = proven_hex_digit(in.ptr[i + 2]);
             if (hi < 0 || lo < 0) return PROVEN_ERR_INVALID_FORMAT;
             c = (proven_byte_t)((hi << 4) | lo);
             i += 2;
@@ -468,7 +460,7 @@ proven_err_t proven_url_path_resolve(proven_u8str_view_t raw_path, proven_mem_mu
         proven_byte_t c = raw_path.ptr[i];
         if (c == '%') {
             if (raw_path.size - i < 3) return PROVEN_ERR_INVALID_FORMAT;
-            int hi = url_hex(raw_path.ptr[i + 1]), lo = url_hex(raw_path.ptr[i + 2]);
+            int hi = proven_hex_digit(raw_path.ptr[i + 1]), lo = proven_hex_digit(raw_path.ptr[i + 2]);
             if (hi < 0 || lo < 0) return PROVEN_ERR_INVALID_FORMAT;
             c = (proven_byte_t)((hi << 4) | lo);
             i += 2;

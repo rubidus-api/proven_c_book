@@ -13,7 +13,7 @@
  * @file u16str.h
  * @brief String wrappers enforcing Unsigned 16-bit (encoding-agnostic) logic.
  * 
- * Length is calculated in units of u16, and the null terminator is a u16 0.
+ * Length counts u16 units. No terminator is written or required.
  * Encoding assumptions (like UTF-16) are deferred to higher layers.
  */
 
@@ -234,14 +234,11 @@ typedef struct {
 [[nodiscard]] proven_err_t proven_u16str_view_parse_i32(proven_u16str_view_t s, unsigned base, proven_size_t *used, proven_i32 *out);
 
 /**
- * @brief Copy a view into a caller's buffer of `cap` units and end it with a 0 unit: wcsncpy
- *        made safe.
+ * @brief Copy up to cap units, without a terminator. The buffers must not overlap.
  * CATEGORY: Best-Effort/Truncating, into plain memory
  *
- * At most `cap - 1` units are copied, and when `cap > 0` the copy always ends with a 0 unit.
- * `value` is the number of units copied (without the 0). When the view does not fit, the copy
- * is cut at a unit - a surrogate pair may be cut in two - and `err` is PROVEN_ERR_OUT_OF_BOUNDS;
- * `cap == 0` copies nothing and is OUT_OF_BOUNDS. `buf` and the view must not overlap.
+ * value counts units copied. A short buffer reports PROVEN_ERR_OUT_OF_BOUNDS
+ * and may split a surrogate pair. buf may be NULL when cap is zero.
  */
 [[nodiscard]] proven_result_size_t proven_u16str_view_copy_to(proven_u16 *buf, proven_size_t cap, proven_u16str_view_t view);
 
